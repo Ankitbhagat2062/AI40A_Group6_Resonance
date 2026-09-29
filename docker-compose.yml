@@ -1,0 +1,15 @@
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: resonance
+      MYSQL_ROOT_PASSWORD: password
+    ports:
+      - "3306:3306"
+    command: --default-authentication-plugin=caching_sha2_password
+    volumes:
+      - resonance_mysql:/var/lib/mysql
+
+volumes:
+  resonance_mysql:

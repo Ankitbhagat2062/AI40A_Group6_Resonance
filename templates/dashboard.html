@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Kennel{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-6xl px-4 py-12">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="uppercase tracking-[0.2em] text-xs text-copper font-semibold">Kennel ledger</p>
+      <h1 class="font-display text-4xl mt-1">{{ current_user.display_name or 'Guardian' }}</h1>
+    </div>
+    <a href="{{ url_for('main.pet_new') }}" class="rounded-full bg-copper text-paper px-4 py-2 font-semibold">Add a dog</a>
+  </div>
+
+  {% if not cards %}
+    <p class="mt-10 rounded-2xl bg-paper border border-dashed border-forest-700/20 p-8 text-bark">No dogs yet. Add one to start the weight ledger, caloric map, and growth fit.</p>
+  {% else %}
+    <div class="mt-8 grid md:grid-cols-2 gap-6">
+      {% for card in cards %}
+        {% set pet = card.pet %}
+        {% set a = card.analytics %}
+        <a href="{{ url_for('main.pet_detail', pet_id=pet.id) }}" class="block rounded-2xl bg-paper border border-forest-700/10 p-6 hover:border-copper/50">
+          <div class="flex justify-between gap-3">
+            <div>
+              <p class="font-display text-2xl">{{ pet.name }}</p>
+              <p class="text-sm text-bark">{{ pet.breed or 'Breed unlisted' }} · {{ pet.sex }}</p>
+            </div>
+            <p class="text-sm text-bark">{{ pet.weight_records|length }} weigh-ins</p>
+          </div>
+          {% if a %}
+            <dl class="mt-4 grid grid-cols-3 gap-3 text-sm">
+              <div>
+                <dt class="text-bark">MER</dt>
+                <dd class="font-semibold">{{ a.calories.mer_kcal }} kcal</dd>
+              </div>
+              <div>
+                <dt class="text-bark">RER</dt>
+                <dd class="font-semibold">{{ a.calories.rer_kcal }} kcal</dd>
+              </div>
+              <div>
+                <dt class="text-bark">Human-eq.</dt>
+                <dd class="font-semibold">{% if a.age %}{{ a.age.human_equivalent_years }} y{% else %}—{% endif %}</dd>
+              </div>
+            </dl>
+          {% else %}
+            <p class="mt-4 text-sm text-bark">Log a weight to unlock analytics.</p>
+          {% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}{{ pet.name }}{% endblock %}
+{% block content %}
+<section class="mx-auto max-w-6xl px-4 py-12">
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <p class="uppercase tracking-[0.2em] text-xs text-copper font-semibold">Subject</p>
+      <h1 class="font-display text-4xl mt-1">{{ pet.name }}</h1>
+      <p class="text-bark mt-1">{{ pet.breed or 'Breed unlisted' }} · {{ pet.sex }} · {{ pet.reproductive_status }} · {{ pet.activity_level }}</p>
+    </div>
+    <div class="flex gap-2">
+      <a href="{{ url_for('main.pet_edit', pet_id=pet.id) }}" class="rounded-full border border-forest-700/20 px-4 py-2 text-sm font-semibold">Edit</a>
+      <form method="post" action="{{ url_for('main.pet_delete', pet_id=pet.id) }}" onsubmit="return confirm('Delete {{ pet.name }} and every weigh-in?');">
+        <button class="rounded-full border border-copper/40 text-copper px-4 py-2 text-sm font-semibold">Delete</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="mt-10 grid lg:grid-cols-5 gap-8">
+    <div class="lg:col-span-3 rounded-2xl bg-paper border border-forest-700/10 p-4">
+      {% if analytics %}
+        {{ analytics.chart_svg | safe }}
+        <p class="text-xs text-bark px-2 pb-2">Steel line: observed mass. Copper dashes: winning sigmoid (when four or more points fit).</p>
+      {% else %}
+        <p class="p-8 text-bark">Log a weigh-in to draw the trajectory.</p>
+      {% endif %}
+    </div>
+    <div class="lg:col-span-2 space-y-4">
+      {% if calc_error %}
+        <p class="rounded-xl bg-copper/10 text-copper px-3 py-2 text-sm">{{ calc_error }}</p>
+      {% endif %}
+      {% if analytics %}
+        <article class="rounded-2xl bg-forest-700 text-parchment p-5">
+          <p class="text-xs uppercase tracking-widest text-parchment/70">Energy</p>
+          <p class="font-display text-3xl mt-1">{{ analytics.calories.mer_kcal }} <span class="text-lg">kcal/day</span></p>
+          <p class="text-sm mt-2 text-parchment/80">RER {{ analytics.calories.rer_kcal }} × factor {{ analytics.calories.factor }}</p>
+          {% if analytics.calories.target_rer_kcal %}
+            <p class="text-sm mt-1">Target-weight RER {{ analytics.calories.target_rer_kcal }} kcal</p>
+          {% endif %}
+        </article>
+        <article class="rounded-2xl bg-paper border border-forest-700/10 p-5">
+          <p class="text-xs uppercase tracking-widest text-copper">Age</p>
+          {% if analytics.age %}
+            <p class="font-display text-3xl mt-1">{{ analytics.age.human_equivalent_years }} human-eq. years</p>
+            <p class="text-sm text-bark mt-1">Chronological {{ analytics.age.dog_years }} y · {{ analytics.age.life_stage }}</p>
+          {% else %}
+            <p class="text-sm text-bark mt-2">Add a birth date to run the epigenetic clock.</p>
+          {% endif %}
+        </article>
+        <article class="rounded-2xl bg-paper border border-forest-700/10 p-5">
+          <p class="text-xs uppercase tracking-widest text-copper">Growth</p>
+          {% if analytics.growth.fitted %}
+            <p class="font-display text-2xl mt-1 capitalize">{{ analytics.growth.model }}</p>
+            <p class="text-sm text-bark">R² {{ analytics.growth.r_squared }} · asymptote {{ analytics.growth.adult_asymptote_kg }} kg</p>
+          {% else %}
+            <p class="text-sm text-bark mt-2">{{ analytics.growth.message or 'Need more points.' }}</p>
+          {% endif %}
+        </article>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="mt-10 grid lg:grid-cols-2 gap-8">
+    <form method="post" action="{{ url_for('main.pet_add_weight', pet_id=pet.id) }}" class="rounded-2xl bg-paper border border-forest-700/10 p-6 space-y-3">
+      <h2 class="font-display text-2xl">Log mass</h2>
+      <label class="block text-sm">
+        Date
+        <input type="date" name="recorded_on" required class="mt-1 w-full rounded-xl border border-forest-700/20 px-3 py-2" />
+      </label>
+      <label class="block text-sm">
+        Weight (kg)
+        <input type="number" step="0.01" min="0.1" name="weight_kg" required class="mt-1 w-full rounded-xl border border-forest-700/20 px-3 py-2" />
+      </label>
+      <button class="rounded-full bg-forest-700 text-parchment px-4 py-2 text-sm font-semibold">Record</button>
+    </form>
+    <div class="rounded-2xl bg-paper border border-forest-700/10 p-6">
+      <h2 class="font-display text-2xl">History</h2>
+      {% if not pet.weight_records %}
+        <p class="text-sm text-bark mt-3">Empty ledger.</p>
+      {% else %}
+        <ul class="mt-3 divide-y divide-forest-700/10">
+          {% for row in pet.weight_records|reverse %}
+            <li class="py-2 flex items-center justify-between gap-3 text-sm">
+              <span>{{ row.recorded_on.isoformat() }} · <strong>{{ '%.2f'|format(row.weight_kg) }} kg</strong></span>
+              <form method="post" action="{{ url_for('main.pet_delete_weight', pet_id=pet.id, record_id=row.id) }}">
+                <button class="text-copper">Remove</button>
+              </form>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
