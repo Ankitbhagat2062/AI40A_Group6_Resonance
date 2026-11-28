@@ -6,6 +6,26 @@ def create_app():
     # STEP 1: Create the Flask application
     app = Flask(__name__)
 
+    @app.route('/')
+    def home():
+        return render_template('home.html')
+   
+    @app.route('/privacy')
+    def privacy():
+        return render_template('privacy.html')
+
+    @app.route('/terms')
+    def terms():
+        return render_template('terms.html')
+
+    @app.route('/contact')
+    def contact():
+        return render_template('contact.html')
+
+    @app.route('/about')
+    def about():
+        return render_template('about.html')
+
     @app.errorhandler(403)
     def forbidden(e):
         return render_template("errors/403.html"), 403
