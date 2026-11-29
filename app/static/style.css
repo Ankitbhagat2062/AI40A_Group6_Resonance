@@ -314,4 +314,8 @@ footer > p:last-of-type {
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
         }
+<<<<<<< HEAD
     
+=======
+    
+>>>>>>> bcef5de93c8b79519839f312e86d592741ca7cc5
