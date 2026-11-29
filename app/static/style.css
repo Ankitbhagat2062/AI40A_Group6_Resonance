@@ -1,0 +1,189 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, system-ui, "Segoe UI", sans-serif;
+    color: #111827;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ---------- Navbar ---------- */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    min-height: 80px;
+    padding: 16px max(24px, calc((100% - 1232px) / 2));
+    background: #e9e9e9;
+}
+
+/* Logo in navbar and footer */
+nav > a:first-child,
+footer > div:first-child > a:first-child {
+    font-family: Poppins, Inter, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+}
+
+nav ul a {
+    font-weight: 600;
+}
+
+nav ul a:hover {
+    color: #3b82f6;
+}
+
+/* "Start Calculating" button */
+nav > a:last-child {
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: #3b82f6;
+    color: #fff;
+    font-weight: 600;
+}
+
+nav > a:last-child:hover {
+    background: #2563eb;
+}
+
+/* ---------- Page content ---------- */
+main {
+    flex: 1;
+    min-height: 120px;
+    padding: 40px max(24px, calc((100% - 1232px) / 2));
+}
+
+main h1 {
+    margin-bottom: 16px;
+}
+
+main p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 40px 32px;
+    padding: 64px max(24px, calc((100% - 1232px) / 2)) 40px;
+    background: #f9fafb;
+}
+
+footer > div:first-child > a:first-child {
+    display: block;
+    width: fit-content;
+}
+
+footer > div:first-child p {
+    max-width: 280px;
+    margin: 16px 0 24px;
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* Website, Email, Chat links */
+footer > div:first-child > a:not(:first-child) {
+    display: inline-block;
+    margin-right: 16px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+footer h3 {
+    margin-bottom: 16px;
+    font-size: 16px;
+}
+
+footer li {
+    margin-bottom: 12px;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+footer li a:hover,
+footer > div:first-child > a:not(:first-child):hover {
+    color: #3b82f6;
+}
+
+/* Divider line above the bottom text */
+footer::after {
+    content: "";
+    order: 1;
+    grid-column: 1 / -1;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* Copyright and disclaimer */
+footer > p {
+    order: 2;
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+footer > p:last-of-type {
+    justify-self: end;
+    text-align: right;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 960px) {
+    nav ul {
+        order: 3;
+        width: 100%;
+    }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+    nav > a:first-child {
+        font-size: 20px;
+    }
+
+    nav > a:last-child {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+    nav ul {
+        gap: 12px 20px;
+    }
+
+    footer {
+        grid-template-columns: 1fr;
+    }
+
+    footer > p:last-of-type {
+        justify-self: start;
+        margin-top: -28px;
+        text-align: left;
+    }
+}
