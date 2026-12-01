@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %} About | Resonance{% endblock %}
+
+{% block content %}
+<section class="about-hero" aria-labelledby="about-heading">
+    <div class="about-hero__overlay"></div>
+    <div class="about-hero__content">
+        <p class="about-hero__eyebrow">OUR STORY</p>
+        <h1 id="about-heading">About Us</h1>
+        <p class="about-hero__text">
+            We believe every dog deserves the best care. Resonance empowers<br class="desktop-break">
+            owners with expert-backed data, intuitive calculators, and<br class="desktop-break">
+            comprehensive guides to make confident decisions for their furry family<br class="desktop-break">
+            members.
+        </p>
+    </div>
+</section>
+
+<style>
+    .about-hero {
+        position: relative;
+        width: 100%;
+        min-height: 370px;
+        height: calc(100vh - 58px);
+        max-height: 535px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background-image: url("https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1600&q=88");
+        background-size: cover;
+        background-position: center 43%;
+        color: #fff;
+    }
+
+    .about-hero__overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(20, 28, 24, 0.18);
+    }
+
+    .about-hero__content {
+        position: relative;
+        z-index: 1;
+        width: 90%;
+        max-width: 760px;
+        margin-top: 18px;
+        text-align: center;
+        text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .about-hero__eyebrow {
+        margin: 0 0 14px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 11px;
+        line-height: 1;
+        font-weight: 700;
+        letter-spacing: 3.2px;
+    }
+
+    .about-hero h1 {
+        margin: 0 0 12px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(42px, 4vw, 62px);
+        line-height: 1.05;
+        font-weight: 400;
+        letter-spacing: -1.5px;
+    }
+
+    .about-hero__text {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        line-height: 1.55;
+        font-weight: 400;
+    }
+
+    @media (max-width: 700px) {
+        .about-hero {
+            min-height: 420px;
+            height: 68vh;
+            background-position: 55% center;
+        }
+
+        .about-hero__content {
+            margin-top: 0;
+        }
+
+        .desktop-break {
+            display: none;
+        }
+
+        .about-hero__text {
+            max-width: 520px;
+            margin: 0 auto;
+            font-size: 14px;
+        }
+    }
+</style>
+{% endblock %}
