@@ -32,7 +32,7 @@ nav {
     gap: 16px 24px;
     min-height: 80px;
     padding: 16px max(24px, calc((100% - 1232px) / 2));
-    background: #e9e9e9;
+    background: #e8f9f4;
 }
 
 /* Logo in navbar and footer */
@@ -74,6 +74,10 @@ nav > a:last-child:hover {
 main {
     flex: 1;
     min-height: 120px;
+}
+
+/* Plain pages (About, Terms...) keep side padding; the home page is full width */
+main:not(:has(.hero-section)) {
     padding: 40px max(24px, calc((100% - 1232px) / 2));
 }
 
@@ -188,130 +192,274 @@ footer > p:last-of-type {
     }
 }
 
-        :root {
-            color-scheme: dark;
-            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            background: #10101a;
-            color: #f7f5ff;
-        }
 
-        * { box-sizing: border-box; }
+/* =========================================================
+   HOME PAGE
+   ========================================================= */
 
-        body {
-            min-height: 100vh;
-            margin: 0;
-            display: grid;
-            place-items: center;
-            padding: 24px;
-            overflow-x: hidden;
-            background:
-                radial-gradient(ellipse at 18% 18%, rgba(128, 83, 255, .19), transparent 38%),
-                radial-gradient(ellipse at 88% 82%, rgba(35, 202, 190, .12), transparent 34%),
-                #10101a;
-        }
+/* ---------- Hero ---------- */
+.hero-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: min(52rem, calc(100vh - 80px));
+    padding: 64px max(24px, calc((100% - 1232px) / 2)) 96px;
+    background: #20c997;
+    color: #fff;
+}
 
-        .page { width: min(100%, 680px); text-align: center; }
+.hero-container {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    width: 100%;
+}
 
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 34px;
-            color: #fff;
-            font-size: 1.05rem;
-            font-weight: 750;
-            letter-spacing: .04em;
-        }
+.hero-title {
+    max-width: 36rem;
+    font-family: Poppins, Inter, sans-serif;
+    font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+}
 
-        .brand-mark {
-            display: grid;
-            width: 34px;
-            height: 34px;
-            place-items: center;
-            border-radius: 11px;
-            color: #fff;
-            background: linear-gradient(135deg, #a67aff, #6e52ed);
-            box-shadow: 0 6px 22px rgba(128, 83, 255, .35);
-        }
+.hero-description {
+    max-width: 32rem;
+    margin-top: 28px;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    line-height: 1.6;
+    opacity: .95;
+}
 
-        .card {
-            padding: clamp(30px, 7vw, 58px);
-            border: 1px solid rgba(255, 255, 255, .1);
-            border-radius: 26px;
-            background: rgba(25, 25, 39, .82);
-            box-shadow: 0 24px 80px rgba(0, 0, 0, .3);
-            backdrop-filter: blur(14px);
-        }
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 36px;
+}
 
-        .icon {
-            width: 72px;
-            height: 72px;
-            display: grid;
-            place-items: center;
-            margin: 0 auto 24px;
-            border: 1px solid rgba(166, 122, 255, .3);
-            border-radius: 22px;
-            color: #c2a7ff;
-            background: rgba(128, 83, 255, .12);
-        }
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 28px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: transform .2s, background .2s;
+}
 
-        .code {
-            margin: 0;
-            color: #ae8cff;
-            font-size: clamp(4.5rem, 17vw, 7.5rem);
-            font-weight: 850;
-            letter-spacing: -.08em;
-            line-height: .95;
-        }
+.btn:hover {
+    transform: translateY(-2px);
+}
 
-        h1 { margin: 20px 0 10px; font-size: clamp(1.45rem, 5vw, 2rem); }
+.btn-primary {
+    background: #fff;
+    color: #111827;
+}
 
-        .message {
-            max-width: 430px;
-            margin: 0 auto;
-            color: #aaa9bb;
-            font-size: 1rem;
-            line-height: 1.7;
-        }
+.btn-primary:hover {
+    background: #f3f4f6;
+}
 
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 30px;
-        }
+.btn-secondary {
+    background: #111827;
+    color: #fff;
+}
 
-        .button {
-            min-height: 46px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0 20px;
-            border: 1px solid rgba(255, 255, 255, .16);
-            border-radius: 12px;
-            color: #f7f5ff;
-            font: inherit;
-            font-size: .95rem;
-            font-weight: 650;
-            text-decoration: none;
-            transition: transform .18s ease, background .18s ease;
-        }
+.btn-secondary:hover {
+    background: #1f2937;
+}
 
-        .button:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .08); }
-        .button:focus-visible { outline: 3px solid #c2a7ff; outline-offset: 3px; }
-        .button.primary { border-color: transparent; background: #8053ff; }
-        .button.primary:hover { background: #916dff; }
+.breed-finder-link {
+    display: inline-block;
+    margin-top: 28px;
+    font-size: .875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
 
-        @media (max-width: 420px) {
-            body { padding: 16px; }
-            .brand { margin-bottom: 24px; }
-            .card { border-radius: 20px; }
-            .actions { flex-direction: column; }
-            .button { width: 100%; }
-        }
+.hero-image {
+    display: flex;
+    justify-content: center;
+}
 
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-        }
-    
+.puppy-img {
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+    filter: drop-shadow(0 24px 32px rgba(0, 0, 0, .18));
+}
+
+/* Round scroll-down button */
+.scroll-indicator {
+    position: absolute;
+    left: 50%;
+    bottom: 32px;
+    transform: translateX(-50%);
+}
+
+.scroll-indicator a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .3);
+    color: #fff;
+    font-size: 1.25rem;
+    transition: background .2s;
+}
+
+.scroll-indicator a:hover {
+    background: rgba(255, 255, 255, .5);
+}
+
+/* ---------- Advertisement strip ---------- */
+.ad-space {
+    padding: 14px 24px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f9fafb;
+    color: #9ca3af;
+    font-size: .6875rem;
+    letter-spacing: .1em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* ---------- Featured calculators ---------- */
+.calculators {
+    padding: 96px max(24px, calc((100% - 1232px) / 2));
+    background: #f9fafb;
+    text-align: center;
+}
+
+.calculators h2 {
+    font-family: Poppins, Inter, sans-serif;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+}
+
+.calculators-intro {
+    max-width: 32rem;
+    margin: 16px auto 0;
+    color: #4b5563;
+    line-height: 1.6;
+}
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+    text-align: left;
+}
+
+.calculator-card {
+    padding: 24px;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(17, 24, 39, .05);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.calculator-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(17, 24, 39, .1);
+}
+
+/* Coloured icon square (replace with a real icon later) */
+.calculator-card::before {
+    content: "";
+    display: block;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 24px;
+    border-radius: 12px;
+    background: var(--tint);
+}
+
+.calculator-card h3 {
+    font-family: Poppins, Inter, sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 700;
+}
+
+.calculator-card p {
+    margin-top: 12px;
+    color: #4b5563;
+    font-size: .875rem;
+    line-height: 1.6;
+}
+
+.calculator-card a {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--accent);
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.calculator-card a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.calculator-card:nth-child(1) { --tint: #e6f8f3; --accent: #20c997; }
+.calculator-card:nth-child(2) { --tint: #e8f0fe; --accent: #3b82f6; }
+.calculator-card:nth-child(3) { --tint: #fef3c7; --accent: #ca8a04; }
+.calculator-card:nth-child(4) { --tint: #f3e8ff; --accent: #a855f7; }
+.calculator-card:nth-child(5) { --tint: #fce7f3; --accent: #ec4899; }
+.calculator-card:nth-child(6) { --tint: #dcfce7; --accent: #22c55e; }
+
+/* ---------- Home page: tablet ---------- */
+@media (max-width: 960px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-title,
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        order: -1;
+    }
+
+    .puppy-img {
+        max-width: 18rem;
+    }
+
+    .calculator-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Home page: mobile ---------- */
+@media (max-width: 600px) {
+    .hero-section {
+        padding-bottom: 88px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .calculators {
+        padding-top: 64px;
+        padding-bottom: 64px;
+    }
+
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+}
