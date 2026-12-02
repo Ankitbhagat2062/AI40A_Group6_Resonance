@@ -4,6 +4,12 @@
 
 {% block content %}
     
+{% extends "base.html" %}
+
+{% block title %}Home | Resonance{% endblock %}
+
+{% block content %}
+
 <!-- Hero Section -->
 <section class="hero-section">
 
@@ -12,13 +18,7 @@
         <!-- Left Content -->
         <div class="hero-content">
 
-            <h1 class="hero-title">
-                Everything You<br>
-                Need to<br>
-                Understand<br>
-                Your Dog's<br>
-                Growth
-            </h1>
+            <h1 class="hero-title">Everything You Need to Understand Your Dog's Growth</h1>
 
             <p class="hero-description">
                 Accurate calculators, expert advice, and personalized
@@ -27,46 +27,82 @@
 
             <!-- Hero Buttons -->
             <div class="hero-buttons">
-
-                <a href="#dog-age-calculator" class="btn btn-primary">
-                    Calculate Dog's Age
-                </a>
-
-                <a href="#puppy-growth" class="btn btn-secondary">
-                    Track Puppy Growth
-                </a>
-
+                <a href="#calculators" class="btn btn-primary">Calculate Dog's Age</a>
+                <a href="#calculators" class="btn btn-secondary">Track Puppy Growth</a>
             </div>
 
             <!-- Breed Finder Link -->
-            <a href="#breed-finder" class="breed-finder-link">
-                Find Best Dog Breed For You
-            </a>
+            <a href="#calculators" class="breed-finder-link">Find Best Dog Breed For You</a>
 
         </div>
-
 
         <!-- Right Puppy Image -->
         <div class="hero-image">
-
             <img
-                src="your-puppy-image.png"
+                src="{{ url_for('static', filename='puppy.png') }}"
                 alt="Golden retriever puppy playing with a colorful ball"
                 class="puppy-img"
             >
-
         </div>
 
     </div>
 
-
     <!-- Scroll Down Indicator -->
     <div class="scroll-indicator">
-        <a href="#featured-calculators" aria-label="Scroll down">
-            ↓
-        </a>
+        <a href="#calculators" aria-label="Scroll down">↓</a>
     </div>
 
 </section>
+
+<!-- Advertisement -->
+<aside class="ad-space">
+    <p>Advertisement Space</p>
+</aside>
+
+<!-- Featured Calculators -->
+<section id="calculators" class="calculators">
+    <h2>Featured Calculators</h2>
+    <p class="calculators-intro">Essential tools to help you understand your dog's needs, from age conversion to diet planning.</p>
+
+    <div class="calculator-grid">
+        <article class="calculator-card">
+            <h3>Dog Age Calculator</h3>
+            <p>Convert your dog's age to human years accurately based on their breed and size.</p>
+            <a href="#">Try it now →</a>
+        </article>
+
+        <article class="calculator-card">
+            <h3>Puppy Weight Calculator</h3>
+            <p>Predict your puppy's adult weight based on their current age and breed size.</p>
+            <a href="#">Try it now →</a>
+        </article>
+
+        <article class="calculator-card">
+            <h3>Dog Food Calculator</h3>
+            <p>Determine exactly how much you should be feeding your dog daily for optimal health.</p>
+            <a href="#">Try it now →</a>
+        </article>
+
+        <article class="calculator-card">
+            <h3>Dog Pregnancy Calculator</h3>
+            <p>Track your dog's pregnancy timeline and estimate the exact due date for puppies.</p>
+            <a href="#">Try it now →</a>
+        </article>
+
+        <article class="calculator-card">
+            <h3>Dog Name Generator</h3>
+            <p>Find the perfect name for your new best friend based on personality and breed.</p>
+            <a href="#">Try it now →</a>
+        </article>
+
+        <article class="calculator-card">
+            <h3>Dog Growth Calculator</h3>
+            <p>Chart your puppy's growth curve against healthy breed standards month by month.</p>
+            <a href="#">Try it now →</a>
+        </article>
+    </div>
+</section>
+
+{% endblock %}
 
 {% endblock %}
