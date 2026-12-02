@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+<!-- {% extends "base.html" %}
 
 {% block title %} About | Resonance{% endblock %}
 
@@ -98,4 +98,183 @@
         }
     }
 </style>
+{% endblock %} -->
+
+{% extends "base.html" %}
+
+{% block title %} About | Resonance{% endblock %}
+
+{% block content %}
+
+<section class="about-details" aria-label="Our mission and expertise">
+    <div class="about-details__inner">
+        <div class="about-details__copy">
+            <article class="about-details__item">
+                <h1>Our Mission</h1>
+                <p>To simplify the complexities of pet care through precise data and<br class="about-details__break">
+                    boundless love. We translate complex nutritional, medical, and<br class="about-details__break">
+                    behavioral science into easy-to-use tools that anyone can<br class="about-details__break">
+                    understand.</p>
+            </article>
+
+            <article class="about-details__item about-details__item--trust">
+                <h2>Why Trust Us?</h2>
+                <p>Every calculator algorithm and care guide on Resonance is<br class="about-details__break">
+                    meticulously reviewed by our panel of certified veterinarians and<br class="about-details__break">
+                    canine nutritionists. We don't guess when it comes to your pet's<br class="about-details__break">
+                    health.</p>
+                <div class="about-details__review" aria-label="Expert reviewed by our panel">
+                    <div class="about-details__avatars" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=80&h=80&q=80" alt="">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=80&h=80&q=80" alt="">
+                        <span class="about-details__count">+12</span>
+                    </div>
+                    <span class="about-details__label">Expert reviewed</span>
+                </div>
+            </article>
+        </div>
+
+        <div class="about-details__image" role="img" aria-label="A care expert looking toward the camera"></div>
+    </div>
+</section>
+
+<style>
+    .about-details {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 64px 8%;
+        background: #fcfaf7;
+        color: #292724;
+    }
+
+    .about-details *,
+    .about-details *::before,
+    .about-details *::after {
+        box-sizing: border-box;
+    }
+
+    .about-details__inner {
+        width: 100%;
+        max-width: 1120px;
+        min-height: 486px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: stretch;
+        gap: 52px;
+    }
+
+    .about-details__copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+    }
+
+    .about-details__item h1,
+    .about-details__item h2 {
+        margin: 0 0 10px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 30px;
+        line-height: 1.2;
+        font-weight: 400;
+        letter-spacing: -0.5px;
+    }
+
+    .about-details__item p {
+        margin: 0;
+        color: #747d88;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        line-height: 1.58;
+        font-weight: 400;
+    }
+
+    .about-details__item--trust {
+        margin-top: 26px;
+        padding-top: 25px;
+        border-top: 1px solid #e9e5e0;
+    }
+
+    .about-details__review {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 18px;
+    }
+
+    .about-details__avatars {
+        display: flex;
+        align-items: center;
+        padding-left: 1px;
+    }
+
+    .about-details__avatars img,
+    .about-details__count {
+        width: 38px;
+        height: 38px;
+        margin-left: -5px;
+        border: 2px solid #fcfaf7;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .about-details__count {
+        display: grid;
+        place-items: center;
+        background: #f0f1f2;
+        color: #53565a;
+        font: 700 10px Arial, Helvetica, sans-serif;
+    }
+
+    .about-details__label {
+        color: #737b86;
+        font: 11px/1 Arial, Helvetica, sans-serif;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .about-details__image {
+        min-height: 486px;
+        border-radius: 20px;
+        background: #282724 url("https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&h=1200&q=88") center 38% / cover no-repeat;
+    }
+
+    @media (max-width: 760px) {
+        .about-details {
+            padding: 42px 7%;
+        }
+
+        .about-details__inner {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .about-details__image {
+            min-height: min(105vw, 480px);
+            grid-row: 1;
+            background-position: center 35%;
+        }
+
+        .about-details__copy {
+            grid-row: 2;
+        }
+
+        .about-details__break {
+            display: none;
+        }
+    }
+
+    @media (max-width: 420px) {
+        .about-details__item h1,
+        .about-details__item h2 {
+            font-size: 27px;
+        }
+
+        .about-details__item p {
+            font-size: 14px;
+        }
+    }
+</style>
+
 {% endblock %}
