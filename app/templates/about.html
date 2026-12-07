@@ -100,7 +100,7 @@
 </style>
 {% endblock %} -->
 
-{% extends "base.html" %}
+<!-- {% extends "base.html" %}
 
 {% block title %} About | Resonance{% endblock %}
 
@@ -274,6 +274,167 @@
         .about-details__item p {
             font-size: 14px;
         }
+    }
+</style> -->
+
+{% endblock %}
+
+{% extends "base.html" %}
+
+{% block title %} About | Resonance{% endblock %}
+
+{% block content %}
+<section class="offers" aria-labelledby="offers-title">
+    <header class="offers__header">
+        <h1 id="offers-title">What We Offer</h1>
+        <p>Tools designed to take the guesswork out of daily dog care.</p>
+    </header>
+
+    <div class="offers__grid">
+        <article class="offer-card">
+            <div class="offer-card__art offer-card__art--care" aria-hidden="true">
+                <span class="offer-card__emoji">🐶</span>
+                <span class="offer-card__emoji offer-card__emoji--calculator">🧮</span>
+            </div>
+            <h2>Dog-Care Calculators</h2>
+            <p>Precise tools for daily calories, chocolate toxicity, age conversion, and growth tracking.</p>
+            <a href="/calculators">Explore calculators</a>
+        </article>
+
+        <article class="offer-card">
+            <div class="offer-card__art offer-card__art--guides" aria-hidden="true">
+                <span class="offer-card__emoji offer-card__emoji--book">📖</span>
+            </div>
+            <h2>Comprehensive Guides</h2>
+            <p>In-depth articles covering nutrition, training, health issues, and breed-specific care.</p>
+            <a href="/guides">Read guides</a>
+        </article>
+
+        <article class="offer-card">
+            <div class="offer-card__art offer-card__art--quiz" aria-hidden="true">
+                <span class="offer-card__emoji offer-card__emoji--puzzle">🧩</span>
+            </div>
+            <h2>Breed Match Quiz</h2>
+            <p>Find your perfect companion based on your lifestyle, living situation, and experience level.</p>
+            <a href="/breed-quiz">Take the quiz</a>
+        </article>
+    </div>
+</section>
+
+<style>
+    .offers {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 70px 16px 46px;
+        background: #fff;
+        color: #34312e;
+    }
+
+    .offers *,
+    .offers *::before,
+    .offers *::after {
+        box-sizing: border-box;
+    }
+
+    .offers__header {
+        margin: 0 auto 29px;
+        text-align: center;
+    }
+
+    .offers__header h1 {
+        margin: 0 0 7px;
+        font: 400 20px/1.3 Georgia, "Times New Roman", serif;
+    }
+
+    .offers__header p {
+        margin: 0;
+        color: #89909a;
+        font: 9px/1.5 Arial, Helvetica, sans-serif;
+    }
+
+    .offers__grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .offer-card {
+        min-width: 0;
+        text-align: center;
+    }
+
+    .offer-card__art {
+        height: clamp(190px, 38vw, 251px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        border-radius: 9px;
+    }
+
+    .offer-card__art--care { background: #f4f4f4; }
+    .offer-card__art--guides { background: #f0ece3; }
+    .offer-card__art--quiz { background: #e9eee8; }
+
+    .offer-card__emoji {
+        display: inline-block;
+        font-size: clamp(55px, 8vw, 78px);
+        line-height: 1;
+        filter: drop-shadow(0 5px 3px rgba(70, 55, 40, .1));
+    }
+
+    .offer-card__emoji--calculator {
+        margin: 55px 0 0 -12px;
+        font-size: clamp(36px, 5vw, 48px);
+        transform: rotate(12deg);
+    }
+
+    .offer-card__emoji--book {
+        font-size: clamp(72px, 10vw, 100px);
+    }
+
+    .offer-card__emoji--puzzle {
+        font-size: clamp(72px, 10vw, 100px);
+        filter: hue-rotate(35deg) saturate(.55);
+    }
+
+    .offer-card h2 {
+        margin: 12px 0 3px;
+        font: 400 10px/1.4 Georgia, "Times New Roman", serif;
+    }
+
+    .offer-card p {
+        max-width: 260px;
+        min-height: 27px;
+        margin: 0 auto 7px;
+        color: #78818d;
+        font: 7px/1.45 Arial, Helvetica, sans-serif;
+    }
+
+    .offer-card a {
+        color: #899a82;
+        font: 6px/1.4 Arial, Helvetica, sans-serif;
+        letter-spacing: .8px;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    .offer-card a:hover,
+    .offer-card a:focus-visible {
+        color: #53694c;
+        text-decoration: underline;
+    }
+
+    @media (max-width: 560px) {
+        .offers { padding: 48px 18px 36px; }
+        .offers__grid { grid-template-columns: 1fr; gap: 28px; max-width: 360px; }
+        .offer-card__art { height: min(68vw, 250px); }
+        .offer-card h2 { font-size: 13px; }
+        .offer-card p { min-height: 0; font-size: 10px; }
+        .offer-card a { font-size: 8px; }
     }
 </style>
 
