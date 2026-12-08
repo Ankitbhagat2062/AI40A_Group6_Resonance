@@ -1,65 +1,276 @@
 {% extends "base.html" %}
-
-{% block title %} About | Resonance{% endblock %}
+{% block title %}About — Resonance{% endblock %}
 
 {% block content %}
-<section class="about-hero" aria-labelledby="about-heading">
-    <div class="about-hero__overlay"></div>
-    <div class="about-hero__content">
-        <p class="about-hero__eyebrow">OUR STORY</p>
-        <h1 id="about-heading">About Us</h1>
-        <p class="about-hero__text">
-            We believe every dog deserves the best care. Resonance empowers<br class="desktop-break">
-            owners with expert-backed data, intuitive calculators, and<br class="desktop-break">
-            comprehensive guides to make confident decisions for their furry family<br class="desktop-break">
-            members.
+<!-- templates/includes/about_hero.html -->
+<section class="relative w-full min-h-[420px] sm:min-h-[480px] lg:min-h-[540px] flex items-center justify-center overflow-hidden bg-[#2A241E] text-white">
+
+  <!-- Background Image -->
+  <img
+    src="{{ url_for('static', filename='images/about-bg.png') }}"
+    alt="Dog owner smiling affectionately at a golden retriever indoors"
+    class="absolute inset-0 w-full h-full object-cover object-[55%_25%] sm:object-center select-none"
+  />
+
+  <!-- Soft Scrim Overlay for High Contrast & Depth -->
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 bg-gradient-to-b from-black/45 via-black/35 to-black/50"
+  ></div>
+
+  <!-- Centered Content -->
+  <div class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 text-center">
+    <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-white/90 drop-shadow-xs">
+      OUR STORY
+    </p>
+
+    <h1 class="mt-2.5 sm:mt-3 font-serif text-4xl sm:text-6xl lg:text-[64px] font-normal tracking-tight leading-[1.08] text-white drop-shadow-xs">
+      About Us
+    </h1>
+
+    <p class="mt-4 sm:mt-5 text-sm sm:text-[15.5px] leading-[1.65] text-white/95 max-w-md sm:max-w-lg mx-auto drop-shadow-xs">
+      We believe every dog deserves the best care. Resonance empowers owners with expert-backed data, intuitive calculators, and comprehensive guides to make confident decisions for their furry family members.
+    </p>
+  </div>
+
+</section>
+
+<!-- templates/includes/mission_trust.html -->
+<section class="w-full bg-[#FCFBF9] border-b border-[#EFECE6] py-14 sm:py-20 lg:py-24">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 sm:gap-12 lg:gap-14">
+
+      <!-- Left Column: Our Mission & Why Trust Us -->
+      <div class="lg:col-span-6 space-y-8 sm:space-y-9">
+
+        <!-- Our Mission -->
+        <div>
+          <h2 class="font-serif text-3xl sm:text-[36px] font-normal tracking-tight text-[#2B2B2B]">
+            Our Mission
+          </h2>
+          <p class="mt-3.5 text-sm sm:text-[15.5px] leading-[1.7] text-[#6E6A63]">
+            To simplify the complexities of pet care through precise data and boundless love. We translate complex nutritional, medical, and behavioral science into easy-to-use tools that anyone can understand.
+          </p>
+        </div>
+
+        <!-- Subtle Horizontal Divider -->
+        <hr class="border-t border-[#ECE8E1]" />
+
+        <!-- Why Trust Us -->
+        <div>
+          <h2 class="font-serif text-3xl sm:text-[36px] font-normal tracking-tight text-[#2B2B2B]">
+            Why Trust Us?
+          </h2>
+          <p class="mt-3.5 text-sm sm:text-[15.5px] leading-[1.7] text-[#6E6A63]">
+            Every calculator algorithm and care guide on Resonance is meticulously reviewed by our panel of certified veterinarians and canine nutritionists. We don't guess when it comes to your pet's health.
+          </p>
+
+          <!-- Overlapping Expert Avatars + Badge -->
+          <div class="mt-6 flex items-center gap-3.5">
+            <div class="flex items-center -space-x-2.5">
+              <img
+                src="{{ url_for('static', filename='images/about-profile1.png') }}"
+                alt="Certified veterinarian on the Resonance review panel"
+                class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-[#FCFBF9] bg-[#E5E7EB]"
+              />
+              <img
+                src="{{ url_for('static', filename='images/about-profile2.png') }}"
+                alt="Canine nutritionist on the Resonance review panel"
+                class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-[#FCFBF9] bg-[#E5E7EB]"
+              />
+              <span
+                aria-label="12 additional experts"
+                class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-[#E5E7EB] ring-2 ring-[#FCFBF9] text-[11px] font-semibold text-[#4B5563]"
+              >
+                +12
+              </span>
+            </div>
+
+            <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#78746C]">
+              EXPERT REVIEWED
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Feature Portrait Image -->
+      <div class="lg:col-span-6 flex justify-center lg:justify-end">
+        <div class="w-full max-w-[460px] sm:max-w-[500px] lg:max-w-[520px] rounded-2xl overflow-hidden bg-[#18181B] shadow-[0_18px_40px_-14px_rgba(17,24,39,0.22)]">
+          <img
+            src="{{ url_for('static', filename='images/about-mission.jpg') }}"
+            alt="Resonance mission portrait"
+            class="w-full h-[380px] sm:h-[460px] lg:h-[520px] object-cover object-top block"
+          />
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<!-- templates/includes/what_we_offer.html -->
+<section class="w-full bg-white py-14 sm:py-20 lg:py-24">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Section Header -->
+    <div class="text-center max-w-xl mx-auto mb-10 sm:mb-14">
+      <h2 class="font-serif text-3xl sm:text-[40px] font-normal tracking-tight text-[#2B2B2B]">
+        What We Offer
+      </h2>
+      <p class="mt-2.5 text-sm sm:text-[15.5px] text-[#6E6A63]">
+        Tools designed to take the guesswork out of daily dog care.
+      </p>
+    </div>
+
+    <!-- 3-Column Feature Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-9 lg:gap-10">
+
+      <!-- Card 1: Dog-Care Calculators -->
+      <a href="{{ url_for('calculators.home') }}" class="group flex flex-col items-center text-center">
+        <div class="w-full aspect-square rounded-2xl bg-[#F3F2F0] flex items-center justify-center p-8 sm:p-10 overflow-hidden transition-all duration-300 group-hover:shadow-[0_14px_30px_-10px_rgba(17,24,39,0.12)]">
+          <!-- 3D Puppy in Bowl + Calculator Illustration -->
+          <svg class="w-44 h-44 sm:w-48 sm:h-48 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="110" cy="176" rx="68" ry="12" fill="#E4E2DD" />
+            <!-- Dog Bowl -->
+            <path d="M36 124C36 118 46 114 78 114C110 114 120 118 120 124L112 162C110 168 96 171 78 171C60 171 46 168 44 162L36 124Z" fill="#E89F7E" />
+            <ellipse cx="78" cy="124" rx="42" ry="8" fill="#F2B89C" />
+            <ellipse cx="78" cy="124" rx="34" ry="5.5" fill="#C97D5D" />
+            <!-- Puppy Body & Head -->
+            <path d="M58 124C58 106 67 96 80 96C93 96 102 106 102 124H58Z" fill="#E4A76E" />
+            <ellipse cx="80" cy="76" rx="23" ry="20" fill="#EBB27B" />
+            <!-- Floppy Ears -->
+            <path d="M58 68C49 71 47 86 52 96C56 102 62 98 62 90L62 72Z" fill="#C8864B" />
+            <path d="M102 68C111 71 113 86 108 96C104 102 98 98 98 90L98 72Z" fill="#C8864B" />
+            <!-- Face & Muzzle -->
+            <ellipse cx="80" cy="82" rx="11" ry="8.5" fill="#FCE7CE" />
+            <circle cx="72" cy="74" r="2.8" fill="#231F20" />
+            <circle cx="88" cy="74" r="2.8" fill="#231F20" />
+            <circle cx="71" cy="73" r="1" fill="#FFFFFF" />
+            <circle cx="87" cy="73" r="1" fill="#FFFFFF" />
+            <ellipse cx="80" cy="79" rx="3.4" ry="2.4" fill="#231F20" />
+            <path d="M76.5 83.5C78 85.5 82 85.5 83.5 83.5" stroke="#231F20" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Calculator -->
+            <rect x="122" y="98" width="54" height="74" rx="9" fill="#9CB4CC" />
+            <rect x="127" y="103" width="44" height="64" rx="6" fill="#DCE6F0" />
+            <rect x="132" y="109" width="34" height="12" rx="3" fill="#EEF4F8" stroke="#B7C8D8" stroke-width="1.5" />
+            <rect x="132" y="127" width="8" height="7" rx="2" fill="#E57373" />
+            <rect x="145" y="127" width="8" height="7" rx="2" fill="#7D98B3" />
+            <rect x="158" y="127" width="8" height="7" rx="2" fill="#7D98B3" />
+            <rect x="132" y="138" width="8" height="7" rx="2" fill="#7D98B3" />
+            <rect x="145" y="138" width="8" height="7" rx="2" fill="#7D98B3" />
+            <rect x="158" y="138" width="8" height="7" rx="2" fill="#7D98B3" />
+            <rect x="132" y="149" width="8" height="7" rx="2" fill="#7D98B3" />
+            <rect x="145" y="149" width="8" height="7" rx="2" fill="#7D98B3" />
+            <rect x="158" y="149" width="8" height="7" rx="2" fill="#7D98B3" />
+          </svg>
+        </div>
+
+        <h3 class="mt-5 font-serif text-xl sm:text-[21px] font-normal text-[#2B2B2B] group-hover:text-[#111827] transition-colors">
+          Dog-Care Calculators
+        </h3>
+        <p class="mt-2 text-xs sm:text-[13.5px] leading-relaxed text-[#6E6A63] max-w-xs">
+          Precise tools for daily calories, chocolate toxicity, age conversion, and growth tracking.
         </p>
-    </div>
-</section>
+        <span class="mt-4 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#8A857C] group-hover:text-[#2B2B2B] transition-colors">
+          EXPLORE CALCULATORS
+        </span>
+      </a>
 
-<section class="about-details" aria-label="Our mission and expertise">
-    <div class="about-details__inner">
-        <div class="about-details__copy">
-            <article class="about-details__item">
-                <h1>Our Mission</h1>
-                <p>To simplify the complexities of pet care through precise data and<br class="about-details__break">
-                    boundless love. We translate complex nutritional, medical, and<br class="about-details__break">
-                    behavioral science into easy-to-use tools that anyone can<br class="about-details__break">
-                    understand.</p>
-            </article>
-
-            <article class="about-details__item about-details__item--trust">
-                <h2>Why Trust Us?</h2>
-                <p>Every calculator algorithm and care guide on Resonance is<br class="about-details__break">
-                    meticulously reviewed by our panel of certified veterinarians and<br class="about-details__break">
-                    canine nutritionists. We don't guess when it comes to your pet's<br class="about-details__break">
-                    health.</p>
-                <div class="about-details__review" aria-label="Expert reviewed by our panel">
-                    <div class="about-details__avatars" aria-hidden="true">
-                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=80&h=80&q=80" alt="">
-                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=80&h=80&q=80" alt="">
-                        <span class="about-details__count">+12</span>
-                    </div>
-                    <span class="about-details__label">Expert reviewed</span>
-                </div>
-            </article>
+      <!-- Card 2: Comprehensive Guides -->
+      <a href="{{ url_for('blog.index') }}" class="group flex flex-col items-center text-center">
+        <div class="w-full aspect-square rounded-2xl bg-[#EFEBE0] flex items-center justify-center p-8 sm:p-10 overflow-hidden transition-all duration-300 group-hover:shadow-[0_14px_30px_-10px_rgba(17,24,39,0.12)]">
+          <!-- Open Book Illustration -->
+          <svg class="w-44 h-44 sm:w-48 sm:h-48 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="110" cy="154" rx="74" ry="11" fill="#DFD8C8" />
+            <!-- Book Cover -->
+            <path d="M34 94L110 107L186 94V142L110 156L34 142V94Z" fill="#B8332A" />
+            <!-- Left & Right Pages -->
+            <path d="M40 90C64 85 90 88 110 102V148C90 135 64 132 40 137V90Z" fill="#FAF7F0" stroke="#D6CFC2" stroke-width="1.5" />
+            <path d="M180 90C156 85 130 88 110 102V148C130 135 156 132 180 137V90Z" fill="#F5F1E8" stroke="#D6CFC2" stroke-width="1.5" />
+            <!-- Page Lines -->
+            <g stroke="#9CA3AF" stroke-width="1.6" stroke-linecap="round" opacity="0.75">
+              <line x1="50" y1="99" x2="98" y2="105" />
+              <line x1="50" y1="106" x2="98" y2="112" />
+              <line x1="50" y1="113" x2="96" y2="119" />
+              <line x1="50" y1="120" x2="92" y2="125" />
+              <line x1="122" y1="105" x2="170" y2="99" />
+              <line x1="122" y1="112" x2="170" y2="106" />
+              <line x1="124" y1="119" x2="170" y2="113" />
+              <line x1="128" y1="125" x2="170" y2="120" />
+            </g>
+            <!-- Red Bookmark Ribbon -->
+            <path d="M106 105H114V146L110 141L106 146V105Z" fill="#DC2626" />
+          </svg>
         </div>
 
-        <div class="about-details__image" role="img" aria-label="A care expert looking toward the camera"></div>
-    </div>
+        <h3 class="mt-5 font-serif text-xl sm:text-[21px] font-normal text-[#2B2B2B] group-hover:text-[#111827] transition-colors">
+          Comprehensive Guides
+        </h3>
+        <p class="mt-2 text-xs sm:text-[13.5px] leading-relaxed text-[#6E6A63] max-w-xs">
+          In-depth articles covering nutrition, training, health issues, and breed-specific care.
+        </p>
+        <span class="mt-4 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#8A857C] group-hover:text-[#2B2B2B] transition-colors">
+          READ GUIDES
+        </span>
+      </a>
 
-<section class="cta" aria-labelledby="cta-title">
-    <div class="cta__inner">
-        <h2 id="cta-title">Ready to give your dog<br>the best care possible?</h2>
-        <p>Start utilizing our expert tools today.</p>
-        <div class="cta__actions">
-            <a class="cta__button cta__button--primary" href="/calculators">Explore calculations</a>
-            <a class="cta__button cta__button--secondary" href="/breed-quiz">Take the quiz</a>
+      <!-- Card 3: Breed Match Quiz -->
+      <a href="{{ url_for('quiz.home') }}" class="group flex flex-col items-center text-center">
+        <div class="w-full aspect-square rounded-2xl bg-[#E8EDE4] flex items-center justify-center p-8 sm:p-10 overflow-hidden transition-all duration-300 group-hover:shadow-[0_14px_30px_-10px_rgba(17,24,39,0.12)]">
+          <!-- Frosted Puzzle Piece with Dog Silhouette -->
+          <svg class="w-44 h-44 sm:w-48 sm:h-48 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="110" cy="154" rx="66" ry="9" fill="#D5DEC9" />
+            <!-- Puzzle Piece Shape -->
+            <path d="M58 84H98C98 76 103 71 110 71C117 71 122 76 122 84H162V104C170 104 175 109 175 116C175 123 170 128 162 128V148H122C122 140 117 135 110 135C103 135 98 140 98 148H58V128C50 128 45 123 45 116C45 109 50 104 58 104V84Z" fill="#B8D49E" fill-opacity="0.82" stroke="#D9E8CA" stroke-width="2" />
+            <!-- Dog Silhouette -->
+            <path d="M126 126V113L131 108V101L135 98L137 101L141 102L143 105L139 107L137 113L138 126H134.5V117H130V126H126Z" fill="#3B6E2C" />
+          </svg>
         </div>
-    </div>
-</section>
 
-<style>
-  
-</style>
+        <h3 class="mt-5 font-serif text-xl sm:text-[21px] font-normal text-[#2B2B2B] group-hover:text-[#111827] transition-colors">
+          Breed Match Quiz
+        </h3>
+        <p class="mt-2 text-xs sm:text-[13.5px] leading-relaxed text-[#6E6A63] max-w-xs">
+          Find your perfect companion based on your lifestyle, living situation, and experience level.
+        </p>
+        <span class="mt-4 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#8A857C] group-hover:text-[#2B2B2B] transition-colors">
+          TAKE THE QUIZ
+        </span>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+<!-- templates/includes/cta_care_tools.html -->
+<section class="w-full bg-[#F7F7F6] py-16 sm:py-24 lg:py-28">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+
+    <!-- Serif Heading -->
+    <h2 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-normal tracking-tight leading-[1.15] text-[#262626]">
+      Ready to give your dog<br class="hidden sm:inline" /> the best care possible?
+    </h2>
+
+    <!-- Subcopy -->
+    <p class="mt-4 sm:mt-5 text-sm sm:text-[15.5px] leading-relaxed text-[#6E6A63]">
+      Start utilizing our expert tools today.
+    </p>
+
+    <!-- Action Buttons -->
+    <div class="mt-7 sm:mt-9 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5">
+      <a href="{{ url_for('calculators.home') }}"
+         class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 bg-[#262626] hover:bg-[#111111] active:scale-[0.99] text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all duration-200">
+        EXPLORE CALCULATORS
+      </a>
+
+      <a href="{{ url_for('quiz.home') }}"
+         class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 bg-white hover:bg-[#EFEFED] active:scale-[0.99] border border-[#D4D4D2] text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[#262626] transition-all duration-200">
+        TAKE THE QUIZ
+      </a>
+    </div>
+
+  </div>
+</section>
 {% endblock %}
