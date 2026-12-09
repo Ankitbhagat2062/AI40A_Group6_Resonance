@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Create Account — Resonance{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="split-asymmetric">
+      <div>
+        <p class="kicker">Member Registration</p>
+        <h1 class="display-hero">Create your Resonance account.</h1>
+        <p class="lead mt-3">
+          Unlock all six canine calculators, save your dog's growth and weight milestones, read complete care guides, and receive your personalized Top 3 Breed Match report.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2 class="display-h3 mb-3">Sign Up</h2>
+        <form method="post" action="{{ url_for('auth.signup') }}" class="form-stack" novalidate>
+          {{ form.csrf_token }}
+
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" class="input" value="{{ form.name.data or '' }}" required autocomplete="name" />
+            {% for err in form.name.errors %}<span class="field-error">{{ err }}</span>{% endfor %}
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" class="input" value="{{ form.email.data or '' }}" required autocomplete="email" />
+            {% for err in form.email.errors %}<span class="field-error">{{ err }}</span>{% endfor %}
+          </div>
+
+          <div class="field">
+            <label for="password">Password (minimum 8 characters)</label>
+            <input id="password" name="password" type="password" class="input" required autocomplete="new-password" />
+            {% for err in form.password.errors %}<span class="field-error">{{ err }}</span>{% endfor %}
+          </div>
+
+          <div class="field">
+            <label for="confirm_password">Confirm Password</label>
+            <input id="confirm_password" name="confirm_password" type="password" class="input" required autocomplete="new-password" />
+            {% for err in form.confirm_password.errors %}<span class="field-error">{{ err }}</span>{% endfor %}
+          </div>
+
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+
+        <p style="font-size: 0.9rem; color: var(--ink-secondary); margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-hairline);">
+          Already registered? <a href="{{ url_for('auth.login') }}" style="color: var(--accent); font-weight: 600; text-decoration: underline;">Sign in here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
