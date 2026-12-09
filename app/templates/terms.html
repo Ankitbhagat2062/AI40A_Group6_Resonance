@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Terms and Conditions | Resonance{% endblock %}
+
+{% block content %}
+<style>
+  .terms-page {
+    min-height: 100vh;
+    background: #ffffff;
+    color: #35557a;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .terms-container {
+    max-width: 760px;
+    margin: 0;
+    padding: 36px 0 60px 60px;
+  }
+
+  .terms-page h1 {
+    margin: 0 0 11px;
+    color: #1d2d46;
+    font-size: 36px;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+
+  .terms-updated {
+    margin: 0 0 24px;
+    color: #7b93aa;
+    font-size: 12px;
+  }
+
+  .terms-intro {
+    max-width: 660px;
+    margin: 0;
+    color: #35557a;
+    font-size: 14px;
+    line-height: 1.72;
+  }
+
+  @media (max-width: 700px) {
+    .terms-container {
+      padding: 28px 24px 50px;
+    }
+
+    .terms-page h1 {
+      font-size: 30px;
+    }
+  }
+</style>
+
+<div class="terms-page">
+  <div class="terms-container">
+    <h1>Terms &amp; Conditions</h1>
+    <p class="terms-updated">Last Updated: October 24, 2023</p>
+
+    <p class="terms-intro">
+      Welcome to Resonance. Please read these Terms and Conditions carefully before using our<br>
+      website<br>
+      and digital tools. By accessing or using any part of the site, you agree to be bound by these<br>
+      Terms<br>
+      of Service.
+    </p>
+  </div>
+</div>
+{% endblock %}
