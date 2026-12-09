@@ -1,293 +1,270 @@
-<<<<<<< HEAD
 {% extends "base.html" %}
-
-{% block title %}Terms and Conditions | Resonance{% endblock %}
+{% block title %}Terms of Use — Resonance{% endblock %}
 
 {% block content %}
-<style>
-  .terms-page {
-    min-height: 100vh;
-    background: #ffffff;
-    color: #35557a;
-    font-family: Arial, Helvetica, sans-serif;
-  }
+<!-- Top Terms & Conditions Header Block -->
+  <section class="w-full bg-[#FAFBFD] border-b border-[#F1F5F9] py-12 sm:py-16 lg:py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
 
-  .terms-container {
-    max-width: 760px;
-    margin: 0;
-    padding: 36px 0 60px 60px;
-  }
+      <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-[#0B1120] leading-[1.12]">
+        Terms &amp; Conditions
+      </h1>
 
-  .terms-page h1 {
-    margin: 0 0 11px;
-    color: #1d2d46;
-    font-size: 36px;
-    line-height: 1.15;
-    font-weight: 700;
-  }
+      <p class="mt-3 sm:mt-4 text-xs sm:text-sm font-medium text-[#6B7280]">
+        Last Updated: October 24, 2023
+      </p>
 
-  .terms-updated {
-    margin: 0 0 24px;
-    color: #7b93aa;
-    font-size: 12px;
-  }
+      <p class="mt-5 sm:mt-6 text-sm sm:text-base lg:text-[17px] leading-[1.65] text-[#4B5563] max-w-3xl">
+        Welcome to Resonance. Please read these Terms and Conditions carefully before using our website and digital tools. By accessing or using any part of the site, you agree to be bound by these Terms of Service.
+      </p>
 
-  .terms-intro {
-    max-width: 660px;
-    margin: 0;
-    color: #35557a;
-    font-size: 14px;
-    line-height: 1.72;
-  }
+    </div>
+  </section>
+<!-- Main Terms Content Section (Place directly below the Terms & Conditions Header in templates/public/terms.html) -->
+<section class="w-full bg-white py-12 sm:py-16 lg:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10">
 
-  @media (max-width: 700px) {
-    .terms-container {
-      padding: 28px 24px 50px;
-    }
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-    .terms-page h1 {
-      font-size: 30px;
-    }
-  }
-</style>
+      <!-- Left Sticky Sidebar: "ON THIS PAGE" -->
+      <aside class="lg:col-span-3 lg:sticky lg:top-24">
+        <div class="bg-[#F9FAFB] lg:bg-transparent border border-[#F1F5F9] lg:border-0 rounded-xl p-5 lg:p-0">
+          <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9CA3AF] mb-3.5">
+            ON THIS PAGE
+          </p>
 
-<div class="terms-page">
-  <div class="terms-container">
-    <h1>Terms &amp; Conditions</h1>
-    <p class="terms-updated">Last Updated: October 24, 2023</p>
+          <ul id="terms-toc" class="space-y-2 text-xs sm:text-[13px]">
+            <li>
+              <a href="#acceptance-of-terms" data-terms-toc class="block pl-3 py-0.5 border-l-2 border-[#10B981] text-[#10B981] font-semibold transition-colors">
+                1. Acceptance of Terms
+              </a>
+            </li>
+            <li>
+              <a href="#use-of-calculators" data-terms-toc class="block pl-3 py-0.5 border-l-2 border-transparent text-[#6B7280] hover:text-[#111827] transition-colors">
+                2. Use of Calculators
+              </a>
+            </li>
+            <li>
+              <a href="#educational-information" data-terms-toc class="block pl-3 py-0.5 border-l-2 border-transparent text-[#6B7280] hover:text-[#111827] transition-colors">
+                3. Educational Information
+              </a>
+            </li>
+            <li>
+              <a href="#no-veterinary-advice" data-terms-toc class="block pl-3 py-0.5 border-l-2 border-transparent text-[#6B7280] hover:text-[#111827] transition-colors">
+                4. No Veterinary Advice
+              </a>
+            </li>
+            <li>
+              <a href="#website-availability" data-terms-toc class="block pl-3 py-0.5 border-l-2 border-transparent text-[#6B7280] hover:text-[#111827] transition-colors">
+                5. Website Availability
+              </a>
+            </li>
+            <li>
+              <a href="#intellectual-property" data-terms-toc class="block pl-3 py-0.5 border-l-2 border-transparent text-[#6B7280] hover:text-[#111827] transition-colors">
+                6. Intellectual Property
+              </a>
+            </li>
+            <li>
+              <a href="#user-submissions" data-terms-toc class="block pl-3 py-0.5 border-l-2 border-transparent text-[#6B7280] hover:text-[#111827] transition-colors">
+                7. User Submissions
+              </a>
+            </li>
+            <li>
+              <a href="#third-party-links" data-terms-toc class="block pl-3 py-0.5 border-l-2 border-transparent text-[#6B7280] hover:text-[#111827] transition-colors">
+                8. Third-Party Links
+              </a>
+            </li>
+            <li>
+              <a href="#limitation-of-liability" data-terms-toc class="block pl-3 py-0.5 border-l-2 border-transparent text-[#6B7280] hover:text-[#111827] transition-colors">
+                9. Limitation of Liability
+              </a>
+            </li>
+            <li>
+              <a href="#changes-to-terms" data-terms-toc class="block pl-3 py-0.5 border-l-2 border-transparent text-[#6B7280] hover:text-[#111827] transition-colors">
+                10. Changes to Terms
+              </a>
+            </li>
+            <li>
+              <a href="#contact-us" data-terms-toc class="block pl-3 py-0.5 border-l-2 border-transparent text-[#6B7280] hover:text-[#111827] transition-colors">
+                11. Contact Us
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
 
-    <p class="terms-intro">
-      Welcome to Resonance. Please read these Terms and Conditions carefully before using our<br>
-      website<br>
-      and digital tools. By accessing or using any part of the site, you agree to be bound by these<br>
-      Terms<br>
-      of Service.
-    </p>
-  </div>
-</div>
-{% endblock %}
-=======
+      <!-- Right Column: 11 Clauses + Bottom Legal Links -->
+      <div class="lg:col-span-9 max-w-3xl">
+        <article class="space-y-9 sm:space-y-10 text-sm sm:text-[15px] leading-[1.7] text-[#4B5563]">
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms and Conditions - Resonance</title>
-
-</head>
-
-<body>
-
-<div class="container">
-
-    <!-- Sidebar Navigation -->
-
-    <aside class="sidebar">
-        <h4>ON THIS PAGE</h4>
-
-        <ul>
-            <li class="active"><a href="#acceptance">1. Acceptance of Terms</a></li>
-            <li><a href="#calculators">2. Use of Calculators</a></li>
-            <li><a href="#education">3. Educational Information</a></li>
-            <li><a href="#veterinary">4. No Veterinary Advice</a></li>
-            <li><a href="#availability">5. Website Availability</a></li>
-            <li><a href="#property">6. Intellectual Property</a></li>
-            <li><a href="#submissions">7. User Submissions</a></li>
-            <li><a href="#links">8. Third-Party Links</a></li>
-            <li><a href="#liability">9. Limitation of Liability</a></li>
-            <li><a href="#changes">10. Changes to Terms</a></li>
-            <li><a href="#contact">11. Contact Us</a></li>
-        </ul>
-    </aside>
-
-
-    <!-- Main Content -->
-
-    <main class="content">
-
-        <section id="acceptance">
-            <h2>1. Acceptance of Terms</h2>
-
+          <!-- 1. Acceptance of Terms -->
+          <section id="acceptance-of-terms" class="scroll-mt-24 space-y-3">
+            <h2 class="text-lg sm:text-xl font-bold text-[#111827] tracking-tight">
+              1. Acceptance of Terms
+            </h2>
             <p>
-                By accessing or using Resonance's Website, you agree that you
-                have read, understood, and agree to be bound by these Terms
-                and Conditions. These terms apply to all visitors, users,
-                and others who access the Service.
+              By accessing or using Resonance ("Website", "we", "us", or "our"), you signify that you have read, understood, and agree to be bound by these Terms and Conditions. These terms apply to all visitors, users, and others who access the Service.
             </p>
-
             <p>
-                If you disagree with any part of these terms, then you may
-                not access the Website or use any of its services.
+              If you disagree with any part of the terms, then you may not access the Website or use any of its services, including calculators, guides, and quizzes.
             </p>
-        </section>
+          </section>
 
-
-        <section id="calculators">
-            <h2>2. Use of Calculators</h2>
-
+          <!-- 2. Use of Calculators -->
+          <section id="use-of-calculators" class="scroll-mt-24 space-y-3">
+            <h2 class="text-lg sm:text-xl font-bold text-[#111827] tracking-tight">
+              2. Use of Calculators
+            </h2>
             <p>
-                Our calculators (including Dog Age, Puppy Weight, and Growth
-                Tracker) are designed for informational purposes only.
-                Results are generated based on average and standard breed
-                metrics provided by the user.
+              Our calculators (including Dog Age, Puppy Weight, and Growth Tracker) are designed for informational purposes only. Results are generated based on averages and standard breed metrics provided by the user.
             </p>
-
-            <ul>
-                <li>Results are estimates and should not be used as definitive biological facts.</li>
-                <li>We do not guarantee the 100% accuracy of predictions for individual dogs.</li>
-                <li>Users are responsible for providing accurate weight, breed, and age data.</li>
+            <ul class="space-y-2 pl-5 list-disc marker:text-[#9CA3AF]">
+              <li>Results are estimates and should not be used as definitive biological facts.</li>
+              <li>We do not guarantee the 100% accuracy of predictions for individual dogs.</li>
+              <li>User is responsible for providing accurate weight, breed, and age data.</li>
             </ul>
-        </section>
+          </section>
 
-
-        <section id="education">
-            <h2>3. Educational Information Disclaimer</h2>
-
+          <!-- 3. Educational Information Disclaimer -->
+          <section id="educational-information" class="scroll-mt-24 space-y-3">
+            <h2 class="text-lg sm:text-xl font-bold text-[#111827] tracking-tight">
+              3. Educational Information Disclaimer
+            </h2>
             <p>
-                All content provided on this website, including articles,
-                blog posts, and guides, is for general educational and
-                informational purposes only. We strive to keep the information
-                up-to-date and correct, but we make no representations or
-                warranties of any kind about the completeness or reliability
-                of the information.
+              All content provided on this website, including articles, blog posts, and guides, is for general educational and informational purposes only. We strive to keep the information up-to-date and correct, but we make no representations or warranties of any kind about the completeness or reliability of the information.
             </p>
-        </section>
+          </section>
 
-
-        <!-- Veterinary Disclaimer Box -->
-
-        <section id="veterinary" class="notice">
-
-            <div class="icon">●</div>
-
-            <h3>4. No Veterinary Advice</h3>
-
-            <p>
-                The content on Resonance does NOT constitute professional
-                veterinary advice, diagnosis, or treatment. Always seek
-                the advice of your veterinarian or other qualified health
-                provider with any questions you may have regarding a
-                medical condition of your pet.
-            </p>
-
-        </section>
-
-
-        <section id="availability">
-            <h2>5. Website Availability</h2>
-
-            <p>
-                We do not guarantee that our Website, or any content on it,
-                will always be available or be uninterrupted. We may suspend
-                or withdraw or restrict the availability of all or any part
-                of our Website for business and operational reasons.
-            </p>
-        </section>
-
-
-        <section id="property">
-            <h2>6. Intellectual Property</h2>
-
-            <p>
-                The Website and its original content, features, and
-                functionality are and will remain the exclusive property
-                of Resonance and its licensors. Our trademarks and trade
-                dress may not be used in connection with any product or
-                service without the prior written consent of Resonance.
-            </p>
-        </section>
-
-
-        <section id="submissions">
-            <h2>7. User Submissions</h2>
-
-            <p>
-                If you submit comments, suggestions, or other content to
-                Resonance, you grant us a non-exclusive, royalty-free,
-                perpetual, and irrevocable right to use, reproduce,
-                modify, adapt, and publish such content throughout the
-                world in any media.
-            </p>
-        </section>
-
-
-        <section id="links">
-            <h2>8. Third-Party Links</h2>
-
-            <p>
-                Our Service may contain links to third-party websites
-                or services that are not owned or controlled by Resonance.
-                We have no control over, and assume no responsibility for,
-                the content, privacy policies, or practices of any third-party
-                websites or services.
-            </p>
-        </section>
-
-
-        <section id="liability">
-            <h2>9. Limitation of Liability</h2>
-
-            <p>
-                In no event shall Resonance, nor its directors, employees,
-                or partners, be liable for any indirect, incidental,
-                special, consequential, or punitive damages, including
-                without limitation, loss of profits, data, use, goodwill,
-                or other intangible losses resulting from your access to
-                or use of the Service.
-            </p>
-        </section>
-
-
-        <section id="changes">
-            <h2>10. Changes to Terms</h2>
-
-            <p>
-                We reserve the right, at our sole discretion, to modify
-                or replace these Terms at any time. If a revision is
-                material, we will try to provide at least 30 days' notice
-                prior to any new terms taking effect. What constitutes
-                a material change will be determined at our sole discretion.
-            </p>
-        </section>
-
-
-        <section id="contact">
-            <h2>11. Contact Us</h2>
-
-            <p>
-                If you have any questions about these Terms, please contact us:
-            </p>
-
-            <div class="contact-details">
-                <p><span>✉</span> legal@resonance.com</p>
-                <p><span>📍</span> 123 Puppy Lane, Pet City, PC 90210</p>
+          <!-- 4. No Veterinary Advice (Mint Highlight Box) -->
+          <section id="no-veterinary-advice" class="scroll-mt-24">
+            <div class="rounded-2xl bg-[#DCFCE7]/80 border border-[#BBF7D0] p-5 sm:p-6">
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-5 h-5 rounded-full bg-[#16A34A] text-white inline-flex items-center justify-center text-xs font-bold shrink-0">
+                  !
+                </span>
+                <h2 class="text-base sm:text-lg font-bold text-[#0F172A] tracking-tight">
+                  4. No Veterinary Advice
+                </h2>
+              </div>
+              <p class="pl-0 sm:pl-7 text-xs sm:text-[14px] leading-relaxed text-[#1F2937]">
+                The content on Resonance does NOT constitute professional veterinary advice, diagnosis, or treatment. Always seek the advice of your veterinarian or other qualified health provider with any questions you may have regarding a medical condition of your pet.
+              </p>
             </div>
-        </section>
+          </section>
 
+          <!-- 5. Website Availability -->
+          <section id="website-availability" class="scroll-mt-24 space-y-3">
+            <h2 class="text-lg sm:text-xl font-bold text-[#111827] tracking-tight">
+              5. Website Availability
+            </h2>
+            <p>
+              We do not guarantee that our Website, or any content on it, will always be available or be uninterrupted. We may suspend or withdraw or restrict the availability of all or any part of our Website for business and operational reasons.
+            </p>
+          </section>
 
-        <!-- Footer -->
+          <!-- 6. Intellectual Property -->
+          <section id="intellectual-property" class="scroll-mt-24 space-y-3">
+            <h2 class="text-lg sm:text-xl font-bold text-[#111827] tracking-tight">
+              6. Intellectual Property
+            </h2>
+            <p>
+              The Website and its original content, features, and functionality are and will remain the exclusive property of Resonance and its licensors. Our trademarks and trade dress may not be used in connection with any product or service without the prior written consent of Resonance.
+            </p>
+          </section>
 
-        <footer>
+          <!-- 7. User Submissions -->
+          <section id="user-submissions" class="scroll-mt-24 space-y-3">
+            <h2 class="text-lg sm:text-xl font-bold text-[#111827] tracking-tight">
+              7. User Submissions
+            </h2>
+            <p>
+              If you submit comments, suggestions, or other content to Resonance, you grant us a non-exclusive, royalty-free, perpetual, and irrevocable right to use, reproduce, modify, adapt, and publish such content throughout the world in any media.
+            </p>
+          </section>
 
-            <div class="footer-links">
-                <p>Related Legal Documents</p>
+          <!-- 8. Third-Party Links -->
+          <section id="third-party-links" class="scroll-mt-24 space-y-3">
+            <h2 class="text-lg sm:text-xl font-bold text-[#111827] tracking-tight">
+              8. Third-Party Links
+            </h2>
+            <p>
+              Our Service may contain links to third-party web sites or services that are not owned or controlled by Resonance. We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third-party web sites.
+            </p>
+          </section>
 
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms</a>
+          <!-- 9. Limitation of Liability -->
+          <section id="limitation-of-liability" class="scroll-mt-24 space-y-3">
+            <h2 class="text-lg sm:text-xl font-bold text-[#111827] tracking-tight">
+              9. Limitation of Liability
+            </h2>
+            <p>
+              In no event shall Resonance, nor its directors, employees, or partners, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the Service.
+            </p>
+          </section>
+
+          <!-- 10. Changes to Terms -->
+          <section id="changes-to-terms" class="scroll-mt-24 space-y-3">
+            <h2 class="text-lg sm:text-xl font-bold text-[#111827] tracking-tight">
+              10. Changes to Terms
+            </h2>
+            <p>
+              We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material, we will try to provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.
+            </p>
+          </section>
+
+          <!-- 11. Contact Us -->
+          <section id="contact-us" class="scroll-mt-24 space-y-3">
+            <h2 class="text-lg sm:text-xl font-bold text-[#111827] tracking-tight">
+              11. Contact Us
+            </h2>
+            <p>
+              If you have any questions about these Terms, please contact us:
+            </p>
+
+            <div class="pt-1 space-y-2.5 text-xs sm:text-sm text-[#374151]">
+              <div class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-[#10B981] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                </svg>
+                <a href="mailto:legal@Resonance.com" class="font-medium hover:text-[#10B981] transition-colors">
+                  legal@Resonance.com
+                </a>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-[#10B981] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                </svg>
+                <span class="font-medium">123 Puppy Lane, Pet City, PC 90210</span>
+              </div>
             </div>
+          </section>
 
-            <button class="support-btn"
-                onclick="window.location.href='mailto:support@resonance.com'">
-                Contact Support
-            </button>
+        </article>
 
-        </footer>
+        <!-- Bottom Related Legal Documents & Contact Support CTA -->
+        <div class="mt-12 pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold text-[#111827]">Related Legal Documents</p>
+            <div class="mt-1 flex items-center gap-4 text-xs font-semibold">
+              <a href="{{ url_for('public.privacy') }}" class="text-[#2563EB] hover:underline">
+                Privacy Policy
+              </a>
+              <a href="{{ url_for('public.terms') }}" class="text-[#2563EB] hover:underline">
+                Terms
+              </a>
+            </div>
+          </div>
 
-    </main>
+          <a href="{{ url_for('public.contact') }}"
+             class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#0B1120] hover:bg-[#1E293B] active:scale-95 text-xs sm:text-[13px] font-semibold text-white shadow-xs transition-all self-start sm:self-auto">
+            Contact Support
+          </a>
+        </div>
+      </div>
 
-</div>
-
-</body>
-</html>
->>>>>>> 73ace8e5d92fe1767582ca1cad31290cb6ffb3a6
+    </div>
+  </div>
+</section>
+{% endblock %}
