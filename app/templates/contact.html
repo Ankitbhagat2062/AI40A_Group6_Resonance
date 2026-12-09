@@ -1,0 +1,243 @@
+<<<<<<< HEAD
+=======
+{% extends "base.html" %}
+{% block title %}Contact — Resonance{% endblock %}
+
+{% block content %}
+<!-- templates/includes/contact_hero.html -->
+<section class="w-full bg-[#24C68E] text-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 lg:py-20">
+    <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-8 sm:gap-10 lg:gap-12">
+
+      <!-- Left Column: Heading & Description -->
+      <div class="md:col-span-7 text-left">
+        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.1] text-white">
+          Contact Us
+        </h1>
+        <p class="mt-4 sm:mt-5 text-base sm:text-[17px] leading-[1.6] text-white/95 max-w-md lg:max-w-lg">
+          Have questions about our tools or want to partner with us? Our team of pet lovers is here to help you and your furry companions.
+        </p>
+      </div>
+
+      <!-- Right Column: Puppy Illustration -->
+      <div class="md:col-span-5 flex items-center justify-center md:justify-end">
+        <img
+          src="{{ url_for('static', filename='images/puppy.png') }}"
+          alt="Happy golden puppy playing with a colorful ball"
+          class="w-full max-w-[240px] sm:max-w-[290px] lg:max-w-[330px] h-auto object-contain drop-shadow-[0_16px_26px_rgba(0,0,0,0.12)] select-none"
+        />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- templates/includes/contact_main.html -->
+<section class="w-full bg-[#FAFBFD] py-12 sm:py-16 lg:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-start gap-8 sm:gap-10 lg:gap-12">
+
+      <!-- Left Column: Message Form Card (Keeps existing WTForms fields, names, values, and errors) -->
+      <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-9 lg:p-10 shadow-[0_12px_36px_-10px_rgba(15,23,42,0.07)] border border-[#F1F5F9]">
+        <h2 class="text-2xl sm:text-[26px] font-bold tracking-tight text-[#111827] mb-6 sm:mb-7">
+          Send us a message
+        </h2>
+
+        <form method="post" action="{{ url_for('public.contact') }}" class="space-y-5" novalidate>
+          {{ form.csrf_token }}
+
+          <!-- Name & Email Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div>
+              <label for="name" class="block text-xs sm:text-[13px] font-semibold text-[#1F2937] mb-2">
+                Your Name
+              </label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Buddy Smith"
+                value="{{ form.name.data or '' }}"
+                required
+                class="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border {{ 'border-red-400 focus:border-red-500 focus:ring-red-500/20' if form.name.errors else 'border-[#E5E7EB] focus:border-[#3B82F6] focus:ring-[#3B82F6]/20' }} text-sm text-[#111827] placeholder-[#9CA3AF] focus:bg-white focus:outline-none focus:ring-3 transition-all"
+              />
+              {% for err in form.name.errors %}
+                <span class="mt-1.5 block text-xs font-medium text-red-600">{{ err }}</span>
+              {% endfor %}
+            </div>
+
+            <div>
+              <label for="email" class="block text-xs sm:text-[13px] font-semibold text-[#1F2937] mb-2">
+                Email Address
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="hello@example.com"
+                value="{{ form.email.data or '' }}"
+                required
+                class="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border {{ 'border-red-400 focus:border-red-500 focus:ring-red-500/20' if form.email.errors else 'border-[#E5E7EB] focus:border-[#3B82F6] focus:ring-[#3B82F6]/20' }} text-sm text-[#111827] placeholder-[#9CA3AF] focus:bg-white focus:outline-none focus:ring-3 transition-all"
+              />
+              {% for err in form.email.errors %}
+                <span class="mt-1.5 block text-xs font-medium text-red-600">{{ err }}</span>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Subject -->
+          <div>
+            <label for="subject" class="block text-xs sm:text-[13px] font-semibold text-[#1F2937] mb-2">
+              Subject
+            </label>
+            <input
+              id="subject"
+              name="subject"
+              type="text"
+              placeholder="General Inquiry"
+              value="{{ form.subject.data or '' }}"
+              required
+              class="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border {{ 'border-red-400 focus:border-red-500 focus:ring-red-500/20' if form.subject.errors else 'border-[#E5E7EB] focus:border-[#3B82F6] focus:ring-[#3B82F6]/20' }} text-sm text-[#111827] placeholder-[#9CA3AF] focus:bg-white focus:outline-none focus:ring-3 transition-all"
+            />
+            {% for err in form.subject.errors %}
+              <span class="mt-1.5 block text-xs font-medium text-red-600">{{ err }}</span>
+            {% endfor %}
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label for="message" class="block text-xs sm:text-[13px] font-semibold text-[#1F2937] mb-2">
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="How can we help you?"
+              required
+              class="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border {{ 'border-red-400 focus:border-red-500 focus:ring-red-500/20' if form.message.errors else 'border-[#E5E7EB] focus:border-[#3B82F6] focus:ring-[#3B82F6]/20' }} text-sm text-[#111827] placeholder-[#9CA3AF] focus:bg-white focus:outline-none focus:ring-3 transition-all resize-y min-h-[130px]"
+            >{{ form.message.data or '' }}</textarea>
+            {% for err in form.message.errors %}
+              <span class="mt-1.5 block text-xs font-medium text-red-600">{{ err }}</span>
+            {% endfor %}
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-xl bg-[#0B1120] hover:bg-[#1E293B] active:scale-[0.99] text-sm font-semibold text-white shadow-sm transition-all duration-200 cursor-pointer"
+          >
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Column: Get in Touch + Popular Calculators -->
+      <div class="lg:col-span-5 space-y-6 sm:space-y-8">
+
+        <!-- Get in Touch Block -->
+        <div class="pt-1 sm:pt-2 px-1">
+          <h2 class="text-xl sm:text-[22px] font-bold tracking-tight text-[#111827] mb-5">
+            Get in Touch
+          </h2>
+
+          <div class="space-y-5">
+            <!-- Email Support -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-[#DDF6EC] text-[#10B981] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div class="text-xs sm:text-[13px] leading-snug">
+                <p class="font-bold text-[#111827]">Email Support</p>
+                <a href="mailto:support@Resonance.com" class="mt-0.5 block text-[#4B5563] hover:text-[#111827] break-all">
+                  support@Resonance.com
+                </a>
+                <p class="mt-0.5 text-[11px] text-[#9CA3AF]">Response within 24 hours</p>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-[#DCE8FC] text-[#3B82F6] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                </svg>
+              </div>
+              <div class="text-xs sm:text-[13px] leading-snug">
+                <p class="font-bold text-[#111827]">Phone</p>
+                <a href="tel:+15551234567" class="mt-0.5 block text-[#4B5563] hover:text-[#111827]">
+                  +1 (555) 123-4567
+                </a>
+                <p class="mt-0.5 text-[11px] text-[#9CA3AF]">Mon - Fri, 9am - 5pm EST</p>
+              </div>
+            </div>
+
+            <!-- Office Hours -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-[#EDE9FE] text-[#8B5CF6] flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+                </svg>
+              </div>
+              <div class="text-xs sm:text-[13px] leading-snug">
+                <p class="font-bold text-[#111827]">Office Hours</p>
+                <p class="mt-0.5 text-[#4B5563]">Monday to Friday</p>
+                <p class="mt-0.5 text-[11px] text-[#9CA3AF]">Weekend: Closed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Popular Calculators Card -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-[0_10px_30px_-10px_rgba(15,23,42,0.06)] border border-[#F1F5F9]">
+          <h3 class="text-base sm:text-[17px] font-bold tracking-tight text-[#111827] mb-4">
+            Popular Calculators
+          </h3>
+
+          <div class="space-y-2.5">
+            <a href="{{ url_for('calculators.show', calculatorname='dogage') }}"
+               class="group flex items-center justify-between px-4 py-3 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#F1F5F9] text-xs sm:text-[13px] font-medium text-[#374151] hover:text-[#111827] transition-colors">
+              <span>Dog Age Calculator</span>
+              <svg class="w-4 h-4 text-[#9CA3AF] group-hover:text-[#374151] group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7" />
+              </svg>
+            </a>
+
+            <a href="{{ url_for('calculators.show', calculatorname='puppyweight') }}"
+               class="group flex items-center justify-between px-4 py-3 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#F1F5F9] text-xs sm:text-[13px] font-medium text-[#374151] hover:text-[#111827] transition-colors">
+              <span>Puppy Weight Predictor</span>
+              <svg class="w-4 h-4 text-[#9CA3AF] group-hover:text-[#374151] group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7" />
+              </svg>
+            </a>
+
+            <a href="{{ url_for('calculators.show', calculatorname='dogpregnancy') }}"
+               class="group flex items-center justify-between px-4 py-3 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#F1F5F9] text-xs sm:text-[13px] font-medium text-[#374151] hover:text-[#111827] transition-colors">
+              <span>Dog Pregnancy Predictor</span>
+              <svg class="w-4 h-4 text-[#9CA3AF] group-hover:text-[#374151] group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7" />
+              </svg>
+            </a>
+
+            <a href="{{ url_for('calculators.show', calculatorname='doggrowth') }}"
+               class="group flex items-center justify-between px-4 py-3 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#F1F5F9] text-xs sm:text-[13px] font-medium text-[#374151] hover:text-[#111827] transition-colors">
+              <span>Dog Growth Tracker</span>
+              <svg class="w-4 h-4 text-[#9CA3AF] group-hover:text-[#374151] group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+>>>>>>> 70cf74be8c2eeaa0b5e9bc8784ff3e349c976a83
