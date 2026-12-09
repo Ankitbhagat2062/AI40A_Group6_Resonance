@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Sign In — Resonance{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="split-asymmetric">
+      <div>
+        <p class="kicker">Member Access</p>
+        <h1 class="display-hero">Sign in to Resonance.</h1>
+        <p class="lead mt-3">
+          Access all six canine health calculators, your Breed Matching Quiz report, the full Care Journal, and your personal dog companion profile.
+        </p>
+
+        <div class="card mt-4">
+          <h3 class="display-h3">Quick Demo Access</h3>
+          <p style="font-size: 0.92rem; color: var(--ink-secondary); margin-top: 8px;">
+            Explore immediately using the seeded member account (<span class="tabular-nums">demo@resonance.pet</span>).
+          </p>
+          <button type="button" id="fill-demo-credentials" class="btn btn-secondary btn-sm mt-3">Fill Demo Credentials</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="display-h3 mb-3">Account Sign In</h2>
+        <form method="post" action="{{ url_for('auth.login') }}" class="form-stack" novalidate>
+          {{ form.csrf_token }}
+          <input type="hidden" name="next" value="{{ next_url }}" />
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" class="input" value="{{ form.email.data or '' }}" required autocomplete="email" />
+            {% for err in form.email.errors %}<span class="field-error">{{ err }}</span>{% endfor %}
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" class="input" required autocomplete="current-password" />
+            {% for err in form.password.errors %}<span class="field-error">{{ err }}</span>{% endfor %}
+          </div>
+
+          <button type="submit" class="btn btn-primary">Sign In</button>
+        </form>
+
+        <p style="font-size: 0.9rem; color: var(--ink-secondary); margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-hairline);">
+          New to Resonance? <a href="{{ url_for('auth.signup') }}" style="color: var(--accent); font-weight: 600; text-decoration: underline;">Create a free account</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
