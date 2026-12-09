@@ -1,0 +1,231 @@
+<<<<<<< HEAD
+=======
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>403 — Restricted Frequency | Resonance</title>
+
+  <!-- Google Fonts: Space Grotesk (Display), Inter (Body), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/errors/403.css') }}" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#07080F',
+            cyanGlow: '#06B6D4',
+            violetGlow: '#8B5CF6',
+            crimsonGlow: '#F43F5E',
+            amberGlow: '#F59E0B',
+          },
+          boxShadow: {
+            cyan: '0 0 25px rgba(6, 182, 212, 0.35)',
+            violet: '0 0 30px rgba(139, 92, 246, 0.3)',
+            crimson: '0 0 28px rgba(244, 63, 94, 0.32)',
+            glass: '0 24px 60px rgba(0, 0, 0, 0.72)',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-crimsonGlow/25 selection:text-crimsonGlow relative acoustic-grid">
+
+  <!-- Full-Viewport Interactive Phase-Inversion Barrier Canvas -->
+  <canvas
+    id="barrierCanvas"
+    class="fixed inset-0 w-full h-full pointer-events-auto z-0"
+    aria-label="Interactive phase-locked acoustic firewall visualizer"
+  ></canvas>
+
+  <!-- Vignette overlay for crisp text legibility -->
+  <div class="fixed inset-0 pointer-events-none z-0 bg-gradient-to-b from-obsidian/75 via-transparent to-obsidian/85"></div>
+
+  <!-- Top Navigation / Brand Header -->
+  <header class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 flex items-center justify-between">
+    <a
+      href="{{ url_for('public.home') }}"
+      class="group inline-flex items-center gap-3 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/10 backdrop-blur-md hover:border-cyanGlow/40 transition-all"
+      aria-label="Resonance Home"
+    >
+      <!-- Custom SVG Acoustic Lock Brand Mark -->
+      <span class="relative flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-crimsonGlow/30 via-violetGlow/25 to-cyanGlow/20 border border-crimsonGlow/40 shadow-crimson">
+        <svg class="w-4 h-4 text-crimsonGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </span>
+      <span class="font-display font-bold tracking-wider text-base sm:text-lg text-white group-hover:text-cyanGlow transition-colors">
+        RESONANCE
+      </span>
+    </a>
+
+    <!-- Web Audio Synthesizer Toggle (Muted by Default) -->
+    <button
+      id="audioToggleBtn"
+      type="button"
+      class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-crimsonGlow/40 backdrop-blur-md text-xs sm:text-sm font-mono text-slate-300 transition-all focus:outline-none focus:ring-2 focus:ring-crimsonGlow/50"
+      aria-pressed="false"
+      title="Toggle live Web Audio sub-bass carrier and barrier pulse"
+    >
+      <span id="audioIndicatorDot" class="w-2 h-2 rounded-full bg-slate-500 transition-colors"></span>
+      <svg id="audioIconMuted" class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg id="audioIconActive" class="w-4 h-4 text-crimsonGlow hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <span id="audioBtnLabel">AUDIO: MUTED</span>
+    </button>
+  </header>
+
+  <!-- Main Centered Glassmorphic Content Card -->
+  <main class="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-8 pointer-events-none">
+    <section
+      id="glassCard"
+      class="pointer-events-auto w-full max-w-xl rounded-3xl resonance-glass shadow-glass p-6 sm:p-9 md:p-10 text-center transition-all duration-300"
+    >
+      <!-- Status Badge Pill -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-crimsonGlow/15 border border-crimsonGlow/35 mb-5">
+        <span id="statusPulse" class="w-2 h-2 rounded-full bg-crimsonGlow animate-pulse"></span>
+        <span id="statusBadgeText" class="font-mono text-[11px] sm:text-xs tracking-widest uppercase text-crimsonGlow font-semibold">
+          ACCESS_RESTRICTED
+        </span>
+      </div>
+
+      <!-- Large Stylized 403 Numeral -->
+      <div class="my-1 select-none">
+        <h1
+          id="hero403"
+          class="phase-403 font-display font-bold text-7xl sm:text-8xl md:text-9xl tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyanGlow via-white to-crimsonGlow leading-none"
+        >
+          403
+        </h1>
+      </div>
+
+      <!-- Headline & Concise Copy -->
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-3 tracking-tight">
+        Restricted Frequency.
+      </h2>
+      <p class="font-sans text-sm sm:text-base text-slate-400 mt-2.5 max-w-md mx-auto leading-relaxed">
+        Your current clearance level cannot demodulate this channel. The signal is phase-locked behind an encrypted perimeter.
+      </p>
+
+      <!-- Live Cryptographic Telemetry Readout -->
+      <div class="mt-6 px-3.5 py-3 rounded-xl bg-black/55 border border-white/[0.08] font-mono text-[11px] sm:text-xs flex flex-col gap-1.5">
+        <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+          <span id="telemetryPrimary" class="text-crimsonGlow font-semibold">ERR_PHASE_LOCKED</span>
+          <span class="text-slate-600">//</span>
+          <span class="text-cyanGlow">403.00 Hz</span>
+          <span class="text-slate-600">//</span>
+          <span id="telemetryClearance" class="text-amberGlow font-semibold">CLEARANCE: DENIED</span>
+        </div>
+        <div class="text-[10px] sm:text-[11px] text-slate-400 truncate max-w-full px-2">
+          TARGET_NODE: <span id="targetPathDisplay" class="text-violetGlow">/restricted/channel</span>
+        </div>
+      </div>
+
+      <!-- Interactive Clearance Ping Diagnostic Control -->
+      <div class="mt-5 p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+        <div class="flex items-start gap-3">
+          <span class="mt-0.5 flex items-center justify-center w-8 h-8 rounded-lg bg-violetGlow/15 border border-violetGlow/30 text-violetGlow shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </span>
+          <div>
+            <p class="font-mono text-xs font-semibold text-slate-200 uppercase tracking-wider">
+              Phase-Inversion Firewall
+            </p>
+            <p id="pingStatusSubtext" class="font-mono text-[11px] text-slate-400 mt-0.5">
+              Tap shield or test handshake key
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="pingClearanceBtn"
+          type="button"
+          class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-crimsonGlow/15 hover:bg-crimsonGlow/25 text-crimsonGlow border border-crimsonGlow/40 hover:border-crimsonGlow font-mono text-xs font-semibold tracking-wide transition-all active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-crimsonGlow/50"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          Test Phase Key
+        </button>
+      </div>
+
+      <!-- Primary & Secondary Navigation CTAs -->
+      <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a
+          href="{{ url_for('public.home') }}"
+          id="homeBtn"
+          class="relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-cyanGlow text-obsidian font-display font-bold text-sm sm:text-base tracking-wide shadow-cyan hover:bg-[#22d3ee] hover:scale-[1.02] active:scale-[0.99] transition-all focus:outline-none focus:ring-2 focus:ring-cyanGlow/60"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          Return to Home
+        </a>
+
+        <a
+          href="{{ url_for('auth.login') }}"
+          id="loginBtn"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/15 hover:border-violetGlow/60 font-display font-semibold text-sm sm:text-base transition-all focus:outline-none focus:ring-2 focus:ring-violetGlow/50"
+        >
+          <svg class="w-4 h-4 text-violetGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+            <polyline points="10 17 15 12 10 7"></polyline>
+            <line x1="15" y1="12" x2="3" y2="12"></line>
+          </svg>
+          Sign In / Switch Account
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Acoustic Footer -->
+  <footer class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pb-5 text-center sm:flex sm:items-center sm:justify-between font-mono text-[11px] text-slate-500">
+    <p>RESONANCE PERIMETER GUARD // NODE_403</p>
+    <p class="mt-1 sm:mt-0">CLICK BARRIER OR TEST PHASE KEY TO INSPECT DEFLECTION</p>
+  </footer>
+
+  <!-- Toast Banner (Clean replacement for alert()) -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#131724]/95 border border-crimsonGlow/45 text-crimsonGlow font-mono text-xs shadow-crimson backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 translate-y-2"
+  >
+    KEY_HANDSHAKE_FAILED // INSUFFICIENT_PRIVILEGES
+  </div>
+
+  <!-- Optional Flask Jinja2 Safe Path Bridge (Executes cleanly in both Flask & static HTML) -->
+  <script id="flaskContext" type="application/json">
+    {"requestPath": "{{ request.path if request is defined else '' }}"}
+  </script>
+ <script src="{{ url_for('static', filename='js/errors/403.js') }}"></script>
+</body>
+</html>
+>>>>>>> 5a448e4d37a2d8f986549dd380e453e9b22fe71d

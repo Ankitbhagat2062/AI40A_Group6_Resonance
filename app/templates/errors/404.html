@@ -1,0 +1,220 @@
+<<<<<<< HEAD
+=======
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Signal Lost | Resonance</title>
+
+  <!-- Google Fonts: Space Grotesk (Display), Inter (Body), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/errors/404.css') }}" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#090A0F',
+            cyanGlow: '#00F5D4',
+            violetGlow: '#9D4EDD',
+            violetDeep: '#7B2CBF',
+          },
+          boxShadow: {
+            cyan: '0 0 25px rgba(0, 245, 212, 0.35)',
+            violet: '0 0 35px rgba(157, 78, 221, 0.25)',
+            glass: '0 20px 50px rgba(0, 0, 0, 0.65)',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-cyanGlow/25 selection:text-cyanGlow relative acoustic-grid">
+
+  <!-- Full-Viewport Interactive Acoustic Canvas Background -->
+  <canvas
+    id="resonanceCanvas"
+    class="fixed inset-0 w-full h-full pointer-events-auto z-0"
+    aria-label="Interactive acoustic interference waveform visualizer"
+  ></canvas>
+
+  <!-- Subtle vignette overlay for readability -->
+  <div class="fixed inset-0 pointer-events-none z-0 bg-gradient-to-b from-obsidian/70 via-transparent to-obsidian/85"></div>
+
+  <!-- Top Navigation / Brand Header -->
+  <header class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 flex items-center justify-between">
+    <a
+      href="{{ url_for('public.home') }}"
+      class="group inline-flex items-center gap-3 px-3 py-2 rounded-xl bg-white/[0.03] border border-white/10 backdrop-blur-md hover:border-cyanGlow/40 transition-all"
+      aria-label="Resonance Home"
+    >
+      <!-- Custom SVG Acoustic Brand Mark -->
+      <span class="relative flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-violetDeep/40 to-cyanGlow/20 border border-cyanGlow/40 shadow-cyan">
+        <svg width="25" height="22" viewBox="0 0 25 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12.375 9.28125C16.0781 9.28125 21.375 15.0469 21.375 18.7031C21.375 20.3438 20.1094 21.2812 18 21.2812C15.7031 21.2812 14.2031 20.1094 12.375 20.1094C10.5 20.1094 9 21.2812 6.70312 21.2812C4.59375 21.2812 3.375 20.3438 3.375 18.7031C3.375 15.0469 8.625 9.28125 12.375 9.28125ZM5.4375 8.71875C5.95312 10.3594 5.20312 11.9062 3.84375 12.2344C2.48438 12.5625 0.984375 11.5312 0.515625 9.89062C0 8.25 0.75 6.70312 2.10938 6.375C3.46875 6.04688 4.96875 7.07812 5.4375 8.71875ZM9.42188 7.73438C7.96875 8.10938 6.32812 6.79688 5.76562 4.73438C5.25 2.71875 5.95312 0.75 7.40625 0.375C8.85938 0 10.5 1.3125 11.0625 3.375C11.5781 5.39062 10.875 7.35938 9.42188 7.73438ZM22.5938 6.375C23.9531 6.70312 24.7031 8.25 24.1875 9.89062C23.7188 11.5312 22.2188 12.5625 20.8594 12.2344C19.5 11.9062 18.75 10.3594 19.2656 8.71875C19.7344 7.07812 21.2344 6.04688 22.5938 6.375ZM15.2812 7.73438C13.8281 7.35938 13.125 5.39062 13.6406 3.375C14.2031 1.3125 15.8438 0 17.2969 0.375C18.75 0.75 19.4531 2.71875 18.9375 4.73438C18.375 6.79688 16.7344 8.10938 15.2812 7.73438Z" fill="#20C997"/>
+        </svg>
+      </span>
+      <span class="font-display font-bold tracking-wider text-base sm:text-lg text-white group-hover:text-cyanGlow transition-colors">
+        RESONANCE
+      </span>
+    </a>
+
+    <!-- Audio Synthesis Toggle (Muted by Default) -->
+    <button
+      id="audioToggleBtn"
+      type="button"
+      class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-cyanGlow/40 backdrop-blur-md text-xs sm:text-sm font-mono text-slate-300 transition-all focus:outline-none focus:ring-2 focus:ring-cyanGlow/50"
+      aria-pressed="false"
+      title="Toggle live Web Audio harmonic synthesizer"
+    >
+      <span id="audioIndicatorDot" class="w-2 h-2 rounded-full bg-slate-500 transition-colors"></span>
+      <svg id="audioIconMuted" class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <svg id="audioIconActive" class="w-4 h-4 text-cyanGlow hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <span id="audioBtnLabel">AUDIO: MUTED</span>
+    </button>
+  </header>
+
+  <!-- Main Centered Glassmorphism Content Card -->
+  <main class="relative z-10 flex-1 flex items-center justify-center px-4 sm:px-6 py-8 pointer-events-none">
+    <section
+      class="pointer-events-auto w-full max-w-xl rounded-3xl bg-[#0D1018]/75 border border-white/10 backdrop-blur-xl shadow-glass p-6 sm:p-9 md:p-10 text-center transition-all duration-300"
+      id="glassCard"
+    >
+      <!-- Status Pill -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violetDeep/20 border border-violetGlow/30 mb-5">
+        <span id="statusPulse" class="w-2 h-2 rounded-full bg-violetGlow animate-pulse"></span>
+        <span id="statusBadgeText" class="font-mono text-[11px] sm:text-xs tracking-widest uppercase text-violetGlow">
+          Phase Desynchronized
+        </span>
+      </div>
+
+      <!-- Large Stylized 404 Numeral -->
+      <div class="my-1 select-none">
+        <h1
+          id="hero404"
+          class="glitch-404 font-display font-bold text-7xl sm:text-8xl md:text-9xl tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyanGlow via-white to-violetGlow leading-none"
+        >
+          404
+        </h1>
+      </div>
+
+      <!-- Headline & Subtext -->
+      <h2 id="headlineText" class="font-display font-bold text-2xl sm:text-3xl text-white mt-3 tracking-tight">
+        Signal Lost in the Static
+      </h2>
+      <p class="font-sans text-sm sm:text-base text-slate-400 mt-2.5 max-w-md mx-auto leading-relaxed">
+        The page you're looking for has drifted beyond our acoustic range or no longer resonates here.
+      </p>
+
+      <!-- Live Telemetry Status Readout -->
+      <div class="mt-6 px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/[0.07] font-mono text-[11px] sm:text-xs text-cyanGlow/90 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+        <span id="telemetryCode" class="text-violetGlow font-semibold">ERR_FREQUENCY_MISMATCH</span>
+        <span class="text-slate-600">//</span>
+        <span id="telemetryFreq">404.00 Hz</span>
+        <span class="text-slate-600">//</span>
+        <span id="telemetrySignal" class="text-cyanGlow font-semibold">SIGNAL: 0%</span>
+      </div>
+
+      <!-- Interactive Frequency Tuner Control -->
+      <div class="mt-6 p-4 rounded-2xl bg-white/[0.03] border border-white/10 text-left">
+        <div class="flex items-center justify-between mb-2.5">
+          <label for="frequencySlider" class="font-mono text-xs uppercase tracking-wider text-slate-300 flex items-center gap-2">
+            <svg class="w-3.5 h-3.5 text-cyanGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            Frequency Tuner
+          </label>
+          <span class="font-mono text-xs text-slate-400">
+            Target: <strong class="text-cyanGlow">440.00 Hz</strong>
+          </span>
+        </div>
+
+        <input
+          id="frequencySlider"
+          type="range"
+          min="380"
+          max="500"
+          step="0.5"
+          value="404"
+          class="tuner-slider w-full"
+          aria-label="Tune wave frequency towards 440 Hz resonance"
+        />
+
+        <div class="flex items-center justify-between mt-2 font-mono text-[10px] sm:text-[11px] text-slate-500">
+          <span>380 Hz</span>
+          <span id="tunerHint" class="text-slate-400">Drag slider or move cursor to align waves</span>
+          <span>500 Hz</span>
+        </div>
+      </div>
+
+      <!-- Primary & Secondary Call-To-Action Buttons -->
+      <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a
+          href="{{ url_for('public.home') }}"
+          id="homeBtn"
+          class="relative overflow-hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-cyanGlow text-obsidian font-display font-bold text-sm sm:text-base tracking-wide shadow-cyan hover:bg-[#26ffe2] hover:scale-[1.02] active:scale-[0.99] transition-all focus:outline-none focus:ring-2 focus:ring-cyanGlow/60"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          Return to Home
+        </a>
+
+        <button
+          type="button"
+          id="backBtn"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/15 hover:border-violetGlow/60 font-display font-semibold text-sm sm:text-base transition-all focus:outline-none focus:ring-2 focus:ring-violetGlow/50"
+        >
+          <svg class="w-4 h-4 text-violetGlow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Go Back
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subtle Acoustic Footer -->
+  <footer class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pb-5 text-center sm:flex sm:items-center sm:justify-between font-mono text-[11px] text-slate-500">
+    <p>RESONANCE ACOUSTIC ENGINE // NODE_404</p>
+    <p class="mt-1 sm:mt-0">TIP: DRAG ON WAVEFORM OR SLIDE TO 440 HZ TO LOCK HARMONY</p>
+  </footer>
+
+  <!-- Toast Notification Banner (Replaces alert() cleanly) -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#131724]/95 border border-cyanGlow/40 text-cyanGlow font-mono text-xs shadow-cyan backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 translate-y-2"
+  >
+    Harmonic Lock Achieved — 440.00 Hz Resonance
+  </div>
+ <script src="{{ url_for('static', filename='js/errors/404.js') }}"></script>
+</body>
+</html>
+>>>>>>> 5a448e4d37a2d8f986549dd380e453e9b22fe71d
