@@ -32,11 +32,6 @@
   box-sizing: border-box;
 }
 
-body {
-  font-family: 'Inter', sans-serif;
-  scroll-behavior: smooth;
-}
-
 .font-editorial {
   font-family: 'Newsreader', Georgia, serif;
 }
@@ -68,6 +63,7 @@ body {
   color: var(--ink-primary);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
 }
 
 img {
