@@ -205,6 +205,7 @@
         .about-details__break {
             display: none;
         }
+<<<<<<< HEAD
     }
 
     @media (max-width: 420px) {
@@ -437,3 +438,7 @@
             font-size: 8px;
         }
     }
+=======
+    
+    
+>>>>>>> 949207ad8fb118dce4eed8a778ecf962726357bb
