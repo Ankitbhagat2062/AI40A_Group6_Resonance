@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Resonance — Canine Health Calculators & Breed Match{% endblock %}</title>
+    <meta name="description" content="Measure canine biological age, nutrition, growth, pregnancy, and puppy adult weight, match your ideal dog breed, and read veterinary care articles." />
+     <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/favicon-32x32.png') }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='images/favicon-16x16.png') }}">
+<link rel="manifest" href="{{ url_for('static', filename='images/site.webmanifest') }}">
+    <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Inter) for clean typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&family=Newsreader:opsz,wght@6..72,500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+
+  <body>
+  
+    <!-- templates/includes/navbar.html -->
+<header class="w-full bg-[#F1FAF7] border-b border-[#E3F4EE] sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+    <div class="flex items-center justify-between h-20">
+      
+      <!-- Brand Logo -->
+      <a href="{{ url_for('public.home') }}" class="flex items-center gap-2.5 shrink-0">
+        <svg width="25" height="22" viewBox="0 0 25 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12.375 9.28125C16.0781 9.28125 21.375 15.0469 21.375 18.7031C21.375 20.3438 20.1094 21.2812 18 21.2812C15.7031 21.2812 14.2031 20.1094 12.375 20.1094C10.5 20.1094 9 21.2812 6.70312 21.2812C4.59375 21.2812 3.375 20.3438 3.375 18.7031C3.375 15.0469 8.625 9.28125 12.375 9.28125ZM5.4375 8.71875C5.95312 10.3594 5.20312 11.9062 3.84375 12.2344C2.48438 12.5625 0.984375 11.5312 0.515625 9.89062C0 8.25 0.75 6.70312 2.10938 6.375C3.46875 6.04688 4.96875 7.07812 5.4375 8.71875ZM9.42188 7.73438C7.96875 8.10938 6.32812 6.79688 5.76562 4.73438C5.25 2.71875 5.95312 0.75 7.40625 0.375C8.85938 0 10.5 1.3125 11.0625 3.375C11.5781 5.39062 10.875 7.35938 9.42188 7.73438ZM22.5938 6.375C23.9531 6.70312 24.7031 8.25 24.1875 9.89062C23.7188 11.5312 22.2188 12.5625 20.8594 12.2344C19.5 11.9062 18.75 10.3594 19.2656 8.71875C19.7344 7.07812 21.2344 6.04688 22.5938 6.375ZM15.2812 7.73438C13.8281 7.35938 13.125 5.39062 13.6406 3.375C14.2031 1.3125 15.8438 0 17.2969 0.375C18.75 0.75 19.4531 2.71875 18.9375 4.73438C18.375 6.79688 16.7344 8.10938 15.2812 7.73438Z" fill="#20C997"/>
+        </svg>
+        <span class="text-xl font-bold tracking-tight text-[#111827]">Resonance</span>
+      </a>
+
+      <!-- Navigation Links Array (Cleaner & DRY) -->
+      {% set nav_items = [
+        ('Home', 'public.home', 'public.home'),
+        ('Calculators', 'calculators.home', 'calculators.'),
+        ('Blog', 'blog.index', 'blog.'),
+        ('Quiz', 'quiz.home', 'quiz.'),
+        ('About', 'public.about', 'public.about'),
+        ('Contact', 'public.contact', 'public.contact')
+      ] %}
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-8">
+        {% for label, endpoint, active_prefix in nav_items %}
+          {% set is_active = (request.endpoint == endpoint) if active_prefix.startswith('public.') else (request.endpoint and request.endpoint.startswith(active_prefix)) %}
+          <a href="{{ url_for(endpoint) }}" 
+             class="text-[15px] transition-colors {{ 'text-[#3B82F6] font-semibold' if is_active else 'text-[#1F2937] font-medium hover:text-[#3B82F6]' }}">
+            {{ label }}
+          </a>
+        {% endfor %}
+      </nav>
+
+      <!-- Right Side: Auth Actions (Always Visible) + Mobile Hamburger Button -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        {% if current_user %}
+          <!-- Profile Icon Button -->
+          <a href="{{ url_for('auth.profile') }}" 
+             title="Profile"
+             aria-label="User Profile"
+             class="inline-flex items-center justify-center w-10 h-10 rounded-full transition-all duration-200 {{ 'bg-[#3B82F6] text-white ring-2 ring-[#3B82F6]/30' if request.endpoint == 'auth.profile' else 'bg-[#E2F4EE] text-[#1F2937] hover:bg-[#3B82F6] hover:text-white' }}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+            </svg>
+          </a>
+        {% else %}
+          <!-- Login Link -->
+          <a href="{{ url_for('auth.login') }}" 
+             class="text-sm sm:text-[15px] transition-colors {{ 'text-[#3B82F6] font-semibold' if request.endpoint == 'auth.login' else 'text-[#1F2937] font-medium hover:text-[#3B82F6]' }}">
+            Login
+          </a>
+          <!-- Sign Up Button -->
+          <a href="{{ url_for('auth.signup') }}" 
+             class="inline-flex items-center justify-center px-4 py-2 sm:px-6 sm:py-2.5 text-sm sm:text-[15px] font-semibold text-white bg-[#3B82F6] hover:bg-[#2563EB] active:scale-95 rounded-xl shadow-xs transition-all duration-200 {{ 'ring-2 ring-offset-2 ring-[#3B82F6]' if request.endpoint == 'auth.signup' }}">
+            Sign Up
+          </a>
+        {% endif %}
+
+        <!-- Hamburger Toggle Button (Mobile/Tablet) -->
+        <button 
+          id="menu-btn" 
+          type="button" 
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#1F2937] hover:bg-[#E2F4EE] focus:outline-none transition-colors"
+        >
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Smooth Accordion Mobile Menu -->
+  <div 
+    id="mobile-menu" 
+    class="md:hidden grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-in-out bg-[#F1FAF7]"
+  >
+    <div class="overflow-hidden">
+      <nav class="flex flex-col px-6 pt-2 pb-6 space-y-1 border-t border-[#E3F4EE]">
+        {% for label, endpoint, active_prefix in nav_items %}
+          {% set is_active = (request.endpoint == endpoint) if active_prefix.startswith('public.') else (request.endpoint and request.endpoint.startswith(active_prefix)) %}
+          <a href="{{ url_for(endpoint) }}" 
+             class="py-2.5 px-3 rounded-lg text-base transition-colors {{ 'bg-[#E2F4EE] text-[#3B82F6] font-semibold' if is_active else 'text-[#1F2937] font-medium hover:bg-[#E2F4EE] hover:text-[#3B82F6]' }}">
+            {{ label }}
+          </a>
+        {% endfor %}
+      </nav>
+    </div>
+  </div>
+</header>
+<script>
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.contains('grid-rows-[1fr]');
+    mobileMenu.classList.toggle('grid-rows-[1fr]', !isOpen);
+    mobileMenu.classList.toggle('grid-rows-[0fr]', isOpen);
+    iconOpen.classList.toggle('hidden', !isOpen);
+    iconClose.classList.toggle('hidden', isOpen);
+    menuBtn.setAttribute('aria-expanded', String(!isOpen));
+  });
+
+</script>
+
+    <main id="main-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="container flash-wrap" role="status" aria-live="polite">
+            {% for category, msg in messages %}
+              <div class="flash-banner flash-{{ 'error' if category == 'error' else ('success' if category == 'success' else 'info') }}">
+                <span class="flash-tag">{{ 'Error' if category == 'error' else ('Saved' if category == 'success' else 'Notice') }}</span>
+                <span>{{ msg }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+
+      <!-- Shared Discovery & Interlinking Band present on every page -->
+{% if active_nav != 'home' and active_nav != 'calculators' and active_nav != 'about' and active_nav != 'privacy' %}
+<section class="w-full py-14 sm:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Section Heading -->
+    <div class="text-center max-w-xl mx-auto mb-10 sm:mb-14">
+      <h2 class="text-2xl sm:text-[34px] font-bold tracking-tight text-[#111827]">
+        Featured Calculators
+      </h2>
+      <p class="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#6B7280]">
+        Essential tools to help you understand your dog's needs, from age conversion to diet planning.
+      </p>
+    </div>
+
+    <!-- Responsive 3-Column Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+      {% for calc in most_used_calculators %}
+        {% set calc_title = calc.name.lower().strip() | lower %}
+
+        {% if 'age' in calc_title %}
+          {% set icon_bg = 'bg-[#D8F6EC] text-[#10B981]' %}
+          {% set cta_color = 'text-[#10B981] group-hover:text-[#059669]' %}
+          {% set icon_type = 'age' %}
+        {% elif 'puppy' in calc_title and 'weight' in calc_title %}
+          {% set icon_bg = 'bg-[#DCE8FC] text-[#3B82F6]' %}
+          {% set cta_color = 'text-[#3B82F6] group-hover:text-[#2563EB]' %}
+          {% set icon_type = 'puppy_weight' %}
+        {% elif 'food' in calc_title %}
+          {% set icon_bg = 'bg-[#FEF3C7] text-[#D97706]' %}
+          {% set cta_color = 'text-[#D97706] group-hover:text-[#B45309]' %}
+          {% set icon_type = 'food' %}
+        {% elif 'pregnan' in calc_title %}
+          {% set icon_bg = 'bg-[#EDE9FE] text-[#A855F7]' %}
+          {% set cta_color = 'text-[#A855F7] group-hover:text-[#9333EA]' %}
+          {% set icon_type = 'pregnancy' %}
+        {% elif 'name' in calc_title %}
+          {% set icon_bg = 'bg-[#FCE7F3] text-[#EC4899]' %}
+          {% set cta_color = 'text-[#EC4899] group-hover:text-[#DB2777]' %}
+          {% set icon_type = 'name' %}
+        {% elif 'growth' in calc_title %}
+          {% set icon_bg = 'bg-[#DCFCE7] text-[#16A34A]' %}
+          {% set cta_color = 'text-[#16A34A] group-hover:text-[#15803D]' %}
+          {% set icon_type = 'growth' %}
+        {% else %}
+          {% set icon_bg = 'bg-[#E0F2FE] text-[#0284C7]' %}
+          {% set cta_color = 'text-[#0284C7] group-hover:text-[#0369A1]' %}
+          {% set icon_type = 'default' %}
+        {% endif %}
+
+        <a href="{{ url_for('calculators.show', calculatorname=calc.slug) }}"
+           class="group bg-white rounded-2xl p-6 sm:p-7 border border-[#F1F5F9] shadow-[0_6px_24px_-6px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_32px_-8px_rgba(15,23,42,0.12)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between">
+          
+          <div>
+            <!-- Top Row: Icon Badge + Uses Count -->
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 {{ icon_bg }}">
+                {% if icon_type == 'age' %}
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+                  </svg>
+                {% elif icon_type == 'puppy_weight' %}
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1.5 11.5A2 2 0 0 1 17.51 21H6.49a2 2 0 0 1-1.99-2.5L6 7Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V6a3 3 0 0 1 6 0v1" />
+                  </svg>
+                {% elif icon_type == 'food' %}
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 13h16l-1.5 5a2 2 0 0 1-1.92 1.45H7.42A2 2 0 0 1 5.5 18L4 13Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 10.5c1.2-1.5 2.8-1.5 4 0s2.8 1.5 4 0 2.5-1.5 3.5 0" />
+                  </svg>
+                {% elif icon_type == 'pregnancy' %}
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 20s-7-4.43-9.33-8.88A5.33 5.33 0 0 1 12 5.45a5.33 5.33 0 0 1 9.33 5.67C19 15.57 12 20 12 20Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 12.5h2.2l1.2-2.4 1.6 4.8 1.1-2.4H16.5" />
+                  </svg>
+                {% elif icon_type == 'name' %}
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 9.5a2.5 2.5 0 1 1-3.5 3.5 2.5 2.5 0 0 1 3.5-3.5Zm11 0a2.5 2.5 0 1 1 3.5 3.5 2.5 2.5 0 0 1-3.5-3.5Zm-11 5a2.5 2.5 0 1 0-3.5-3.5 2.5 2.5 0 0 0 3.5 3.5Zm11 0a2.5 2.5 0 1 0 3.5-3.5 2.5 2.5 0 0 0-3.5 3.5ZM7.5 10.5h9l1 3-1 3h-9l-1-3 1-3Z" />
+                  </svg>
+                {% elif icon_type == 'growth' %}
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 15 4-4 3 3 5-6" />
+                  </svg>
+                {% else %}
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="5" y="3" width="14" height="18" rx="2" />
+                    <path stroke-linecap="round" d="M8 7h8M8 11h4m4 0h.01M8 15h.01M12 15h.01M16 15h.01" />
+                  </svg>
+                {% endif %}
+              </div>
+
+              {% if calc.uses is defined and calc.uses is not none %}
+                <span class="text-xs font-medium text-[#9CA3AF]">
+                  {{ calc.uses }} uses
+                </span>
+              {% endif %}
+            </div>
+
+            <!-- Calculator Title -->
+            <h3 class="text-lg font-bold text-[#111827] group-hover:text-[#3B82F6] transition-colors">
+              {{ calc.name }}
+            </h3>
+
+            <!-- Calculator Summary -->
+            <p class="mt-2 text-sm leading-relaxed text-[#6B7280] line-clamp-3">
+              {{ calc.summary }}
+            </p>
+          </div>
+
+          <!-- Footer CTA -->
+          <div class="mt-6 pt-1 inline-flex items-center gap-1.5 text-sm font-semibold transition-colors {{ cta_color }}">
+            <span>Try it now</span>
+            <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </div>
+
+        </a>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endif %}
+
+          <!-- templates/includes/latest_guides.html -->
+{% if active_nav != 'home' and active_nav != 'calculators' and active_nav != 'about' and active_nav != 'privacy' %}
+<section class="w-full py-12 sm:py-16 mt-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+    
+    <!-- Section Header -->
+    <div class="mb-8 sm:mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+        Latest Dog Care Guides
+      </h2>
+      <div class="mt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <p class="text-sm sm:text-base text-[#6B7280]">
+          Expert advice on keeping your dog happy, healthy, and well-fed.
+        </p>
+        <a href="{{ url_for('blog.index') }}" 
+           class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3B82F6] hover:text-[#2563EB] transition-colors shrink-0 self-start sm:self-auto">
+          <span>View all articles</span>
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Responsive Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      {% for article in top_blog_articles %}
+        <article class="group bg-white rounded-2xl border border-[#F1F5F9] shadow-[0_4px_20px_-4px_rgba(15,23,42,0.06)] hover:shadow-[0_12px_28px_-6px_rgba(15,23,42,0.12)] transition-all duration-300 overflow-hidden flex flex-col">
+          
+          <!-- Image Wrapper + Category Pill -->
+          <a href="{{ url_for('blog.article', article_id=article.id) }}" class="relative block aspect-[16/9] w-full overflow-hidden bg-[#F3F4F6]">
+            <img 
+              src="{{ article.image }}" 
+              alt="{{ article.image_alt or article.title }}" 
+              loading="lazy"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+            />
+            {% if article.category %}
+              <span class="absolute top-3.5 left-3.5 inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/95 text-[#1F2937] shadow-xs backdrop-blur-xs">
+                {{ article.category }}
+              </span>
+            {% endif %}
+          </a>
+
+          <!-- Card Content -->
+          <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between">
+            <div>
+              <h3 class="text-lg sm:text-[19px] font-bold leading-snug text-[#111827] group-hover:text-[#3B82F6] transition-colors">
+                <a href="{{ url_for('blog.article', article_id=article.id) }}">
+                  {{ article.title }}
+                </a>
+              </h3>
+
+              {% if article.excerpt %}
+                <p class="mt-2.5 text-sm leading-relaxed text-[#6B7280] line-clamp-2">
+                  {{ article.excerpt }}
+                </p>
+              {% endif %}
+            </div>
+
+            <!-- Footer Meta: Read Time & Reads -->
+            <div class="mt-5 pt-2 flex items-center justify-between gap-4 text-xs sm:text-[13px] font-medium text-[#6B7280]">
+              <div class="inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-[#6B7280] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+                </svg>
+                <span>{{ article.read_time }}</span>
+              </div>
+
+              {% if article.reads is defined and article.reads is not none %}
+                <span class="text-[#9CA3AF]">{{ article.reads }} reads</span>
+              {% endif %}
+            </div>
+          </div>
+
+        </article>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endif %}
+      <!-- Shared Page FAQ Section -->
+      <section class="section section-border" aria-label="Frequently Asked Questions">
+        <div class="container">
+          <div class="split-asymmetric">
+            <div>
+              <p class="kicker">Questions &amp; Methodology</p>
+              <h2 class="display-h2">Frequently Asked Questions</h2>
+              <p class="lead mt-2">Clear answers covering veterinary equations, data privacy, and how Resonance recommends breeds.</p>
+            </div>
+            <div class="faq-list">
+              {% for faq in page_faqs %}
+                <details class="faq-item" {% if loop.first %}open{% endif %}>
+                  <summary>{{ faq.q }}</summary>
+                  <div class="faq-answer">{{ faq.a }}</div>
+                </details>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- templates/includes/footer.html -->
+<footer class="w-full bg-[#F8FAFC] border-t border-[#E5E7EB] text-[#6B7280]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-12 pb-8">
+    
+    <!-- Top Grid: Brand + 3 Link Columns -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-10">
+      
+      <!-- Brand Column -->
+      <div class="lg:col-span-4 space-y-4">
+        <a href="{{ url_for('public.home') }}" class="inline-flex items-center gap-2.5">
+          <svg width="25" height="22" viewBox="0 0 25 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.375 9.28125C16.0781 9.28125 21.375 15.0469 21.375 18.7031C21.375 20.3438 20.1094 21.2812 18 21.2812C15.7031 21.2812 14.2031 20.1094 12.375 20.1094C10.5 20.1094 9 21.2812 6.70312 21.2812C4.59375 21.2812 3.375 20.3438 3.375 18.7031C3.375 15.0469 8.625 9.28125 12.375 9.28125ZM5.4375 8.71875C5.95312 10.3594 5.20312 11.9062 3.84375 12.2344C2.48438 12.5625 0.984375 11.5312 0.515625 9.89062C0 8.25 0.75 6.70312 2.10938 6.375C3.46875 6.04688 4.96875 7.07812 5.4375 8.71875ZM9.42188 7.73438C7.96875 8.10938 6.32812 6.79688 5.76562 4.73438C5.25 2.71875 5.95312 0.75 7.40625 0.375C8.85938 0 10.5 1.3125 11.0625 3.375C11.5781 5.39062 10.875 7.35938 9.42188 7.73438ZM22.5938 6.375C23.9531 6.70312 24.7031 8.25 24.1875 9.89062C23.7188 11.5312 22.2188 12.5625 20.8594 12.2344C19.5 11.9062 18.75 10.3594 19.2656 8.71875C19.7344 7.07812 21.2344 6.04688 22.5938 6.375ZM15.2812 7.73438C13.8281 7.35938 13.125 5.39062 13.6406 3.375C14.2031 1.3125 15.8438 0 17.2969 0.375C18.75 0.75 19.4531 2.71875 18.9375 4.73438C18.375 6.79688 16.7344 8.10938 15.2812 7.73438Z" fill="#20C997"/>
+          </svg>
+          <span class="text-xl font-bold tracking-tight text-[#111827]">Resonance</span>
+        </a>
+
+        <p class="text-sm leading-relaxed text-[#6B7280] max-w-xs">
+          Your trusted companion for dog calculators, health tracking, and expert care advice.
+        </p>
+
+        <!-- Social Icons -->
+        <div class="flex items-center gap-4 pt-1 text-[#9CA3AF]">
+          <a href="#" aria-label="Twitter" class="hover:text-[#111827] transition-colors">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23Z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Facebook" class="hover:text-[#111827] transition-colors">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V12H8v3h2v7h3v-7h2.2l.8-3H13V9.5c0-.28.22-.5.5-.5Z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="hover:text-[#111827] transition-colors">
+            <svg class="w-4 h-4 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24">
+              <rect width="18" height="18" x="3" y="3" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Calculators Column -->
+      <div class="lg:col-span-3 space-y-3.5">
+        <h3 class="text-sm font-semibold text-[#111827]">Calculators</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a href="{{ url_for('calculators.show', calculatorname='dogage') }}" class="hover:text-[#111827] transition-colors">
+              Dog Age Calculator
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('calculators.show', calculatorname='puppyweight') }}" class="hover:text-[#111827] transition-colors">
+              Puppy Weight Predictor
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('calculators.show', calculatorname='dogfood') }}" class="hover:text-[#111827] transition-colors">
+              Dog Food Calculator
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('calculators.show', calculatorname='dogpregnancy') }}" class="hover:text-[#111827] transition-colors">
+              Pregnancy Tracker
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Resources Column -->
+      <div class="lg:col-span-3 space-y-3.5">
+        <h3 class="text-sm font-semibold text-[#111827]">Resources</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a href="{{ url_for('blog.index') }}" class="hover:text-[#111827] transition-colors">
+              Dog Care Blog
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('quiz.home') }}" class="hover:text-[#111827] transition-colors">
+              Breed Quiz
+            </a>
+          </li>
+          <li>
+            <a href="/blog/precision-fresh-nutrition" class="hover:text-[#111827] transition-colors">
+              Precision Fresh Nutrition
+            </a>
+          </li>
+          <li>
+            <a href="/blog/canine-longevity-epigenetics" class="hover:text-[#111827] transition-colors">
+              Canine Longevity &amp; Epigenetics
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Company Column -->
+      <div class="lg:col-span-2 space-y-3.5">
+        <h3 class="text-sm font-semibold text-[#111827]">Company</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a href="{{ url_for('public.about') }}" class="hover:text-[#111827] transition-colors">
+              About Us
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('public.contact') }}" class="hover:text-[#111827] transition-colors">
+              Contact
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('public.privacy') }}" class="hover:text-[#111827] transition-colors">
+              Privacy Policy
+            </a>
+          </li>
+          <li>
+            <a href="{{ url_for('public.terms') }}" class="hover:text-[#111827] transition-colors">
+              Terms of Service
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#9CA3AF]">
+      <p>&copy; 2026 Resonance Inc. All rights reserved.</p>
+      <p class="sm:text-right">
+        Information provided is for educational purposes and does not replace veterinary advice.
+      </p>
+    </div>
+
+  </div>
+</footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    // Active TOC highlight while scrolling
+    const tocLinks = document.querySelectorAll('[data-toc-link]');
+    const sections = Array.from(tocLinks)
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function setActiveToc(id) {
+      tocLinks.forEach(link => {
+        const isMatch = link.getAttribute('href') === `#${id}`;
+        link.classList.toggle('border-[#EA580C]', isMatch);
+        link.classList.toggle('text-[#EA580C]', isMatch);
+        link.classList.toggle('font-medium', isMatch);
+        link.classList.toggle('border-transparent', !isMatch);
+        link.classList.toggle('text-[#6B7280]', !isMatch);
+      });
+    }
+
+    if ('IntersectionObserver' in window && sections.length) {
+      const observer = new IntersectionObserver(
+        entries => {
+          const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length) {
+            setActiveToc(visible[0].target.id);
+          }
+        },
+        { rootMargin: '-18% 0px -65% 0px', threshold: 0 }
+      );
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    // Direct PDF download handler
+    async function downloadPrivacyPDF() {
+      const btn = document.getElementById('download-pdf-btn');
+      const originalText = btn.textContent.trim();
+      const target = document.getElementById('privacy-pdf-content');
+
+      if (typeof html2pdf === 'function') {
+        try {
+          btn.textContent = 'Generating PDF...';
+          btn.disabled = true;
+
+          const opt = {
+            margin: [0.5, 0.5, 0.5, 0.5],
+            filename: 'Resonance-Privacy-Policy.pdf',
+            image: { type: 'jpeg', quality: 0.96 },
+            html2canvas: { scale: 2, useCORS: true, logging: false },
+            jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' },
+            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+          };
+
+          await html2pdf().set(opt).from(target).save();
+          return;
+        } catch (err) {
+          console.warn('html2pdf fallback to print dialog:', err);
+        } finally {
+          btn.textContent = originalText;
+          btn.disabled = false;
+        }
+      }
+
+      window.print();
+    }
+  </script>
+    <script src="{{ url_for('static', filename='js/resonance.js') }}"></script>
+  </body>
+</html>

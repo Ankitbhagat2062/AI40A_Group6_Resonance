@@ -1,11 +1,238 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Resonance — Canine Health Calculators, Breed Match & Journal{% endblock %}
+
+{% block content %}
+<!-- templates/includes/hero_growth.html -->
+<section class="relative w-full min-h-[calc(100vh-5rem)] bg-[#19C389] text-white overflow-hidden flex flex-col justify-between">
+  <!-- Subtle Center Divider Guide (Desktop) -->
+  <div aria-hidden="true" class="hidden lg:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 border-l border-dashed border-white/40"></div>
+
+  <!-- Main Hero Content -->
+  <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-10 pt-10 pb-8 sm:py-16 lg:py-20 my-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+
+      <!-- Left Column: Headline, Subcopy, Buttons & Secondary Link -->
+      <div class="lg:col-span-6 text-left">
+        <h1 class="text-4xl sm:text-5xl xl:text-[62px] font-extrabold tracking-tight leading-[1.06] text-white">
+          Everything You Need to Understand Your Dog's Growth
+        </h1>
+
+        <p class="mt-5 sm:mt-6 text-base sm:text-[17px] leading-relaxed text-white/95 max-w-lg">
+          Accurate calculators, expert advice, and personalized insights to give your furry friend the best care possible.
+        </p>
+
+        <!-- Primary & Secondary Action Buttons -->
+        <div class="mt-7 sm:mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
+          <a href="{{ url_for('calculators.show', calculatorname='dogage') }}"
+             class="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 sm:px-6 sm:py-3.5 rounded-xl bg-white hover:bg-gray-50 active:scale-95 text-sm sm:text-[15px] font-bold text-[#0F172A] shadow-sm transition-all duration-200">
+            <svg class="w-4 h-4 text-[#10B981] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="5" y="3" width="14" height="18" rx="2" />
+              <path stroke-linecap="round" d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2" />
+            </svg>
+            <span>Calculate Dog's Age</span>
+          </a>
+
+          <a href="{{ url_for('calculators.show', calculatorname='doggrowth') }}"
+             class="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 sm:px-6 sm:py-3.5 rounded-xl bg-[#070B19] hover:bg-[#111827] active:scale-95 text-sm sm:text-[15px] font-bold text-white shadow-sm transition-all duration-200">
+            <svg class="w-4 h-4 text-[#FACC15] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="m6 15 4-4 3 3 5-6" />
+            </svg>
+            <span>Track Puppy Growth</span>
+          </a>
+        </div>
+
+        <!-- Secondary Quiz Link -->
+        <div class="mt-5">
+          <a href="{{ url_for('quiz.home') }}"
+             class="group inline-flex items-center gap-2 text-sm font-medium text-white/95 hover:text-white transition-colors">
+            <svg class="w-4 h-4 text-white/90 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.5-3.5" />
+            </svg>
+            <span class="group-hover:underline underline-offset-4">Find Best Dog Breed For You</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Puppy Illustration -->
+      <div class="lg:col-span-6 flex items-center justify-center">
+        <img 
+          src="{{ url_for('static', filename='images/puppy.png') }}" 
+          alt="Happy golden puppy playing with a colorful ball" 
+          class="w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[450px] h-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.12)] select-none"
+        />
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Scroll Indicator -->
+  <div class="relative z-10 pb-5 sm:pb-6 flex justify-center">
+    <a href="#featured-calculators"
+       aria-label="Scroll to featured calculators"
+       class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0-5-5m5 5 5-5" />
+      </svg>
+    </a>
+  </div>
+</section>
+
+<section class="w-full py-14 sm:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Section Heading -->
+    <div class="text-center max-w-xl mx-auto mb-10 sm:mb-14">
+      <h2 class="text-2xl sm:text-[34px] font-bold tracking-tight text-[#111827]">
+        Featured Calculators
+      </h2>
+      <p class="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#6B7280]">
+        Essential tools to help you understand your dog's needs, from age conversion to diet planning.
+      </p>
+    </div>
+
+    <!-- Responsive 3-Column Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+      {% for calc in calculators %}
+        {% set calc_title = calc.name.lower().strip() | lower %}
+
+        {% if 'age' in calc_title %}
+          {% set icon_bg = 'bg-[#D8F6EC] text-[#10B981]' %}
+          {% set cta_color = 'text-[#10B981] group-hover:text-[#059669]' %}
+          {% set icon_type = 'age' %}
+        {% elif 'puppy' in calc_title and 'weight' in calc_title %}
+          {% set icon_bg = 'bg-[#DCE8FC] text-[#3B82F6]' %}
+          {% set cta_color = 'text-[#3B82F6] group-hover:text-[#2563EB]' %}
+          {% set icon_type = 'puppy_weight' %}
+        {% elif 'food' in calc_title %}
+          {% set icon_bg = 'bg-[#FEF3C7] text-[#D97706]' %}
+          {% set cta_color = 'text-[#D97706] group-hover:text-[#B45309]' %}
+          {% set icon_type = 'food' %}
+        {% elif 'pregnan' in calc_title %}
+          {% set icon_bg = 'bg-[#EDE9FE] text-[#A855F7]' %}
+          {% set cta_color = 'text-[#A855F7] group-hover:text-[#9333EA]' %}
+          {% set icon_type = 'pregnancy' %}
+        {% elif 'name' in calc_title %}
+          {% set icon_bg = 'bg-[#FCE7F3] text-[#EC4899]' %}
+          {% set cta_color = 'text-[#EC4899] group-hover:text-[#DB2777]' %}
+          {% set icon_type = 'name' %}
+        {% elif 'growth' in calc_title %}
+          {% set icon_bg = 'bg-[#DCFCE7] text-[#16A34A]' %}
+          {% set cta_color = 'text-[#16A34A] group-hover:text-[#15803D]' %}
+          {% set icon_type = 'growth' %}
+        {% else %}
+          {% set icon_bg = 'bg-[#E0F2FE] text-[#0284C7]' %}
+          {% set cta_color = 'text-[#0284C7] group-hover:text-[#0369A1]' %}
+          {% set icon_type = 'default' %}
+        {% endif %}
+
+        <a href="{{ url_for('calculators.show', calculatorname=calc.slug) }}"
+           class="group bg-white rounded-2xl p-6 sm:p-7 border border-[#F1F5F9] shadow-[0_6px_24px_-6px_rgba(15,23,42,0.06)] hover:shadow-[0_14px_32px_-8px_rgba(15,23,42,0.12)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between">
+          
+          <div>
+            <!-- Top Row: Icon Badge + Uses Count -->
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 {{ icon_bg }}">
+                {% if icon_type == 'age' %}
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+                  </svg>
+                {% elif icon_type == 'puppy_weight' %}
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1.5 11.5A2 2 0 0 1 17.51 21H6.49a2 2 0 0 1-1.99-2.5L6 7Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V6a3 3 0 0 1 6 0v1" />
+                  </svg>
+                {% elif icon_type == 'food' %}
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 13h16l-1.5 5a2 2 0 0 1-1.92 1.45H7.42A2 2 0 0 1 5.5 18L4 13Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 10.5c1.2-1.5 2.8-1.5 4 0s2.8 1.5 4 0 2.5-1.5 3.5 0" />
+                  </svg>
+                {% elif icon_type == 'pregnancy' %}
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 20s-7-4.43-9.33-8.88A5.33 5.33 0 0 1 12 5.45a5.33 5.33 0 0 1 9.33 5.67C19 15.57 12 20 12 20Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 12.5h2.2l1.2-2.4 1.6 4.8 1.1-2.4H16.5" />
+                  </svg>
+                {% elif icon_type == 'name' %}
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 9.5a2.5 2.5 0 1 1-3.5 3.5 2.5 2.5 0 0 1 3.5-3.5Zm11 0a2.5 2.5 0 1 1 3.5 3.5 2.5 2.5 0 0 1-3.5-3.5Zm-11 5a2.5 2.5 0 1 0-3.5-3.5 2.5 2.5 0 0 0 3.5 3.5Zm11 0a2.5 2.5 0 1 0 3.5-3.5 2.5 2.5 0 0 0-3.5 3.5ZM7.5 10.5h9l1 3-1 3h-9l-1-3 1-3Z" />
+                  </svg>
+                {% elif icon_type == 'growth' %}
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 15 4-4 3 3 5-6" />
+                  </svg>
+                {% else %}
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="5" y="3" width="14" height="18" rx="2" />
+                    <path stroke-linecap="round" d="M8 7h8M8 11h4m4 0h.01M8 15h.01M12 15h.01M16 15h.01" />
+                  </svg>
+                {% endif %}
+              </div>
+
+              {% if calc.uses is defined and calc.uses is not none %}
+                <span class="text-xs font-medium text-[#9CA3AF]">
+                  {{ calc.uses }} uses
+                </span>
+              {% endif %}
+            </div>
+
+            <!-- Calculator Title -->
+            <h3 class="text-lg font-bold text-[#111827] group-hover:text-[#3B82F6] transition-colors">
+              {{ calc.name }}
+            </h3>
+
+            <!-- Calculator Summary -->
+            <p class="mt-2 text-sm leading-relaxed text-[#6B7280] line-clamp-3">
+              {{ calc.summary }}
+            </p>
+          </div>
+
+          <!-- Footer CTA -->
+          <div class="mt-6 pt-1 inline-flex items-center gap-1.5 text-sm font-semibold transition-colors {{ cta_color }}">
+            <span>Try it now</span>
+            <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </div>
+
+        </a>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<!-- templates/includes/breed_quiz_cta.html -->
+<section class="w-full bg-[#FACC15] py-14 sm:py-20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+
+    <!-- White Circular Paw Badge -->
+    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white flex items-center justify-center shadow-xs mb-6 sm:mb-7">
+      <svg class="w-5 h-5 sm:w-6 sm:h-6 text-[#FACC15]" fill="currentColor" viewBox="0 0 25 22" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12.375 9.28125C16.0781 9.28125 21.375 15.0469 21.375 18.7031C21.375 20.3438 20.1094 21.2812 18 21.2812C15.7031 21.2812 14.2031 20.1094 12.375 20.1094C10.5 20.1094 9 21.2812 6.70312 21.2812C4.59375 21.2812 3.375 20.3438 3.375 18.7031C3.375 15.0469 8.625 9.28125 12.375 9.28125ZM5.4375 8.71875C5.95312 10.3594 5.20312 11.9062 3.84375 12.2344C2.48438 12.5625 0.984375 11.5312 0.515625 9.89062C0 8.25 0.75 6.70312 2.10938 6.375C3.46875 6.04688 4.96875 7.07812 5.4375 8.71875ZM9.42188 7.73438C7.96875 8.10938 6.32812 6.79688 5.76562 4.73438C5.25 2.71875 5.95312 0.75 7.40625 0.375C8.85938 0 10.5 1.3125 11.0625 3.375C11.5781 5.39062 10.875 7.35938 9.42188 7.73438ZM22.5938 6.375C23.9531 6.70312 24.7031 8.25 24.1875 9.89062C23.7188 11.5312 22.2188 12.5625 20.8594 12.2344C19.5 11.9062 18.75 10.3594 19.2656 8.71875C19.7344 7.07812 21.2344 6.04688 22.5938 6.375ZM15.2812 7.73438C13.8281 7.35938 13.125 5.39062 13.6406 3.375C14.2031 1.3125 15.8438 0 17.2969 0.375C18.75 0.75 19.4531 2.71875 18.9375 4.73438C18.375 6.79688 16.7344 8.10938 15.2812 7.73438Z" />
+      </svg>
+    </div>
+
+    <!-- Main Heading -->
+    <h2 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.12] text-[#050A18]">
+      Which Dog Breed is Right For You?
+    </h2>
+
+    <!-- Supporting Copy -->
+    <p class="mt-4 sm:mt-5 text-sm sm:text-base leading-relaxed text-[#1F2937] max-w-md sm:max-w-lg">
+      Take our 2-minute interactive quiz to find your perfect furry match based on your lifestyle, home, and experience.
+    </p>
+
+    <!-- Primary CTA Button -->
+    <div class="mt-7 sm:mt-8">
+      <a href="{{ url_for('quiz.home') }}"
+         class="inline-flex items-center justify-center px-6 py-3.5 sm:px-7 sm:py-3.5 rounded-xl bg-[#050A18] hover:bg-[#111827] active:scale-95 text-sm sm:text-[15px] font-semibold text-white shadow-sm transition-all duration-200">
+        Start The Quiz Now
+      </a>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
