@@ -1,109 +1,57 @@
+<!-- templates/blog/article.html -->
+{% extends "base.html" %}
+{% block title %}{{ article.title }} — Resonance Journal{% endblock %}
 
-import json
-import re
-from app.database import db
-from app.models.base_model import BaseModel
+{% block content %}
+<article class="w-full min-h-screen bg-[#FAFBFD] text-[#111827] pb-16 sm:pb-24">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
 
+    <!-- Centered Editorial Article Header -->
+    <header class="text-center max-w-3xl mx-auto">
+      <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] text-[10.5px] font-bold uppercase tracking-[0.08em]">
+        {{ article.category }}
+      </span>
 
-def _slugify(value: str) -> str:
-    slug = re.sub(r"[^a-z0-9]+", "-", (value or "").strip().lower()).strip("-")
-    return slug or "new-blog-post"
+      <h1 class="mt-3.5 text-3xl sm:text-5xl lg:text-[46px] font-extrabold tracking-tight leading-[1.14] text-[#0B1120]">
+        {{ article.title }}
+      </h1>
 
+      {% if article.subtitle %}
+        <p class="mt-3.5 text-xs sm:text-[15px] leading-relaxed text-[#6B7280] max-w-2xl mx-auto">
+          {{ article.subtitle }}
+        </p>
+      {% endif %}
 
-class BlogArticleModel(BaseModel):
-    """Stores admin-created blog articles using the BLOG_ARTICLES schema."""
+      <!-- Author, Date & Read Time Meta Row -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] sm:text-xs text-[#6B7280] font-medium">
+        <span class="inline-flex items-center gap-1.5 text-[#111827] font-semibold">
+          <img
+            src="{{ url_for('static', filename='images/about-profile1.png') }}"
+            alt="{{ article.author }}"
+            class="w-5 h-5 rounded-full object-cover object-top ring-1 ring-[#E5E7EB]"
+          />
+          <span>{{ article.author }}</span>
+        </span>
+        <span aria-hidden="true" class="text-[#CBD5E1]">&middot;</span>
+        <span class="inline-flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-[#9CA3AF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          <span>{{ article.published }}</span>
+        </span>
+        <span aria-hidden="true" class="text-[#CBD5E1]">&middot;</span>
+        <span class="inline-flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-[#9CA3AF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+          </svg>
+          <span>{{ article.read_time }}</span>
+        </span>
+      </div>
+    </header>
 
-    table_name = "blog_articles"
-
-    @classmethod
-    def ensure_table(cls):
-        db.execute(
-            """
-            CREATE TABLE IF NOT EXISTS blog_articles (
-                id VARCHAR(160) PRIMARY KEY,
-                title VARCHAR(255) NOT NULL,
-                subtitle TEXT NOT NULL,
-                category VARCHAR(120) NOT NULL,
-                author VARCHAR(160) NOT NULL,
-                published VARCHAR(80) NOT NULL,
-                read_time VARCHAR(40) NOT NULL,
-                image VARCHAR(255) NOT NULL,
-                image_alt VARCHAR(255) NOT NULL,
-                excerpt TEXT NOT NULL,
-                pull_quote TEXT NOT NULL,
-                sections_json TEXT NOT NULL,
-                faqs_json TEXT NOT NULL,
-                created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-            )
-            """
-        )
-
-    @classmethod
-    def create_article(cls, data: dict) -> str:
-        cls.ensure_table()
-        base_slug = _slugify(data.get("id") or data.get("title", ""))
-        article_id = base_slug
-        counter = 2
-        while db.fetch_one("SELECT id FROM blog_articles WHERE id = %s", (article_id,)):
-            article_id = f"{base_slug}-{counter}"
-            counter += 1
-
-        db.execute(
-            """
-            INSERT INTO blog_articles (
-                id, title, subtitle, category, author, published, read_time,
-                image, image_alt, excerpt, pull_quote, sections_json, faqs_json
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-            """,
-            (
-                article_id,
-                data["title"].strip(),
-                data["subtitle"].strip(),
-                data["category"].strip(),
-                data["author"].strip(),
-                data["published"].strip(),
-                data["read_time"].strip(),
-                data["image"].strip(),
-                data["image_alt"].strip(),
-                data["excerpt"].strip(),
-                data["pull_quote"].strip(),
-                json.dumps(data.get("sections", [])),
-                json.dumps(data.get("faqs", [])),
-            ),
-        )
-        return article_id
-
-    @classmethod
-    def list_all_dicts(cls) -> list[dict]:
-        cls.ensure_table()
-        rows = db.fetch_all("SELECT * FROM blog_articles ORDER BY created_at DESC") or []
-        articles = []
-        for row in rows:
-            try:
-                sections = json.loads(row.get("sections_json") or "[]")
-            except (TypeError, ValueError):
-                sections = []
-            try:
-                faqs = json.loads(row.get("faqs_json") or "[]")
-            except (TypeError, ValueError):
-                faqs = []
-            articles.append(
-                {
-                    "id": row["id"],
-                    "title": row["title"],
-                    "subtitle": row["subtitle"],
-                    "category": row["category"],
-                    "author": row["author"],
-                    "published": row["published"],
-                    "read_time": row["read_time"],
-                    "image": row["image"],
-                    "image_alt": row["image_alt"],
-                    "excerpt": row["excerpt"],
-                    "pull_quote": row["pull_quote"],
-                    "sections": sections,
-                    "faqs": faqs,
-                }
-            )
-        return articles
-
-  
+  </div>
+</article>
+ <script src="{{ url_for('static', filename='js/blog/script.js') }}"></script>
+{% endblock %}
