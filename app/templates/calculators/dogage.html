@@ -1,69 +1,416 @@
+<!-- templates/calculators/dogage.html -->
 {% extends "base.html" %}
 {% block title %}Dog Age Calculator — Resonance{% endblock %}
 
 {% block content %}
-<section class="section">
-  <div class="container">
-    <div class="justify-between mb-4">
-      <div>
-        <p class="kicker">Longevity Calculator</p>
-        <h1 class="display-hero">{{ calc.name }}</h1>
-      </div>
-      <a href="{{ url_for('calculators.home') }}" class="btn btn-secondary btn-sm">All Calculators</a>
-    </div>
+{% set cur_years = (inputs.years if inputs is defined and inputs.years is not none else 5) | int %}
+{% set cur_months = (inputs.months if inputs is defined and inputs.months is not none else 0) | int %}
+{% set cur_size = (inputs.size if inputs is defined and inputs.size else 'small') %}
+{% set exact_age = (cur_years + (cur_months / 12.0)) | round(1) %}
 
-    <div class="split-asymmetric mt-4">
-      <div class="card">
-        <h2 class="display-h3 mb-3">Enter Your Dog's Age &amp; Size</h2>
-        <form method="post" action="{{ url_for('calculators.show', calculatorname='dogage') }}" class="form-stack">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-          <div class="grid grid-2">
-            <div class="field">
-              <label for="years">Years</label>
-              <input id="years" name="years" type="number" min="0" max="25" step="1" class="input" value="{{ inputs.years }}" required />
-            </div>
-            <div class="field">
-              <label for="months">Additional Months</label>
-              <input id="months" name="months" type="number" min="0" max="11" step="1" class="input" value="{{ inputs.months }}" required />
-            </div>
-          </div>
-          <div class="field">
-            <label for="size">Adult Breed Size</label>
-            <select id="size" name="size" class="select">
-              <option value="small" {% if inputs.size == 'small' %}selected{% endif %}>Small (&lt; 20 lbs)</option>
-              <option value="medium" {% if inputs.size == 'medium' %}selected{% endif %}>Medium (21–50 lbs)</option>
-              <option value="large" {% if inputs.size == 'large' %}selected{% endif %}>Large (51–90 lbs)</option>
-              <option value="giant" {% if inputs.size == 'giant' %}selected{% endif %}>Giant (&gt; 90 lbs)</option>
-            </select>
-          </div>
-          <button type="submit" class="btn btn-primary">Calculate Biological Age</button>
-        </form>
+{% if result is defined and result %}
+  {% set display_human_years = result.human_years %}
+  {% set display_dog_years = result.dog_years_exact %}
+  {% set display_stage = result.life_stage %}
+  {% set display_size_label = result.size_label %}
+  {% set display_guidance = result.guidance %}
+{% else %}
+  {% set base_yr = cur_years + (cur_months / 12.0) %}
+  {% if base_yr <= 0 %}
+    {% set calc_hy = 0 %}
+  {% elif base_yr <= 1 %}
+    {% set calc_hy = (base_yr * 15) | round(0) | int %}
+  {% elif base_yr <= 2 %}
+    {% set calc_hy = (15 + (base_yr - 1) * 9) | round(0) | int %}
+  {% else %}
+    {% set rate = 4.0 if cur_size == 'small' else (5.0 if cur_size == 'medium' else (6.0 if cur_size == 'large' else 7.5)) %}
+    {% set calc_hy = (24 + (base_yr - 2) * rate) | round(0) | int %}
+  {% endif %}
+  {% set display_human_years = calc_hy %}
+  {% set display_dog_years = exact_age %}
+  {% set display_stage = 'Puppy & Adolescent' if base_yr < 1.5 else ('Adult Prime' if base_yr < 7 else 'Senior Companion') %}
+  {% set display_size_label = 'Small (< 20 lbs)' if cur_size == 'small' else ('Medium (21–50 lbs)' if cur_size == 'medium' else ('Large (51–90 lbs)' if cur_size == 'large' else 'Giant (> 90 lbs)')) %}
+  {% set display_guidance = 'At this stage, support consistent daily routines, balanced nutrition, and routine veterinary wellness checks tailored to your dog’s breed size.' %}
+{% endif %}
+
+<div class="w-full bg-white text-[#111827]">
+
+  <!-- 1. Mint Hero + Floating Calculator Card -->
+  <section class="relative w-full bg-[#19C48A] text-white pt-10 pb-20 sm:pt-14 sm:pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-5 flex items-center justify-between gap-4 text-xs">
+        <a href="{{ url_for('calculators.home') }}"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold transition-colors">
+          <span>&larr; All Calculators</span>
+        </a>
+        {% if calc is defined and calc.name %}
+          <span class="px-3 py-1 rounded-full bg-white/15 text-white/95 font-bold uppercase tracking-[0.08em] text-[10px]">
+            {{ calc.name }}
+          </span>
+        {% endif %}
       </div>
 
-      {% if result %}
-        <div class="card">
-          <p class="kicker">Result</p>
-          <div class="kpi-strip">
-            <div class="kpi-cell">
-              <div class="kpi-value">{{ result.human_years }}</div>
-              <div class="kpi-label">Human Equivalent Years</div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
+
+        <!-- Left Hero Copy + Avatar Social Proof -->
+        <div class="lg:col-span-6 text-left">
+          <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.08] text-white">
+            Dog Age Calculator
+          </h1>
+
+          <p class="mt-4 text-sm sm:text-[16px] leading-relaxed text-white/95 max-w-md">
+            Convert dog years to human years with a simple size-aware estimate. Expert-backed data for your unique companion.
+          </p>
+
+          <div class="mt-6 flex items-center gap-3">
+            <div class="flex items-center -space-x-2">
+              <img src="{{ url_for('static', filename='images/about-profile1.png') }}"
+                   alt="Dog owner avatar 1"
+                   class="w-7 h-7 rounded-full object-cover object-top ring-2 ring-[#19C48A] bg-white" />
+              <img src="{{ url_for('static', filename='images/about-profile2.png') }}"
+                   alt="Dog owner avatar 2"
+                   class="w-7 h-7 rounded-full object-cover object-top ring-2 ring-[#19C48A] bg-white" />
+              <img src="{{ url_for('static', filename='images/about-profile1.png') }}"
+                   alt="Dog owner avatar 3"
+                   class="w-7 h-7 rounded-full object-cover object-top ring-2 ring-[#19C48A] bg-white" />
             </div>
-            <div class="kpi-cell">
-              <div class="kpi-value">{{ result.dog_years_exact }}</div>
-              <div class="kpi-label">Calendar Dog Years</div>
-            </div>
-            <div class="kpi-cell" style="grid-column: span 2;">
-              <div class="kpi-value" style="font-size:1.35rem; font-family:var(--font-display);">{{ result.life_stage }}</div>
-              <div class="kpi-label">{{ result.size_label }}</div>
-            </div>
-          </div>
-          <div class="mt-4">
-            <h3 class="display-h3">Stage Stewardship Guidance</h3>
-            <p style="color:var(--ink-secondary); margin-top:8px;">{{ result.guidance }}</p>
+            <span class="text-xs font-semibold text-white/95">
+              Trusted by 50,000+ dog owners
+            </span>
           </div>
         </div>
-      {% endif %}
+
+        <!-- Right Interactive Calculator Form Card -->
+        <div class="lg:col-span-6">
+          <div class="bg-white text-[#111827] rounded-3xl p-6 sm:p-7 shadow-[0_20px_45px_-12px_rgba(15,23,42,0.22)] border border-white/60">
+            <form id="dog-age-form" method="post" action="{{ url_for('calculators.show', calculatorname='dogage') }}" class="space-y-4">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <!-- Keep backend-compatible "months" field synced -->
+              <input id="months" name="months" type="hidden" value="{{ cur_months }}" />
+
+              <!-- Dog's Current Age (Years) -->
+              <div>
+                <label for="years" class="block text-xs font-bold text-[#111827] mb-1.5">
+                  Dog's Current Age (Years)
+                </label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <input
+                    id="years"
+                    name="years"
+                    type="number"
+                    min="0"
+                    max="25"
+                    step="1"
+                    placeholder="e.g. 5"
+                    value="{{ cur_years }}"
+                    required
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs sm:text-sm font-semibold text-[#111827] placeholder-[#9CA3AF] focus:outline-none transition-all tabular-nums"
+                  />
+                  <div class="flex items-center gap-1.5">
+                    <label for="months-ui" class="sr-only">Additional Months</label>
+                    <select
+                      id="months-ui"
+                      aria-label="Additional Months"
+                      class="w-full px-3 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs font-semibold text-[#374151] focus:outline-none transition-all"
+                    >
+                      {% for m in range(0, 12) %}
+                        <option value="{{ m }}" {% if cur_months == m %}selected{% endif %}>+ {{ m }} mo</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Breed Size Selector Pills (Syncs with hidden/select "size") -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="block text-xs font-bold text-[#111827]">Breed Size</span>
+                  <label for="size" class="sr-only">Adult Breed Size</label>
+                  <select id="size" name="size" class="sr-only">
+                    <option value="small" {% if cur_size == 'small' %}selected{% endif %}>Small (&lt; 20 lbs)</option>
+                    <option value="medium" {% if cur_size == 'medium' %}selected{% endif %}>Medium (21–50 lbs)</option>
+                    <option value="large" {% if cur_size == 'large' %}selected{% endif %}>Large (51–90 lbs)</option>
+                    <option value="giant" {% if cur_size == 'giant' %}selected{% endif %}>Giant (&gt; 90 lbs)</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" data-size-btn="small"
+                          class="size-pill px-3 py-2 rounded-xl border text-center transition-all cursor-pointer {{ 'border-[#19C48A] bg-[#ECFDF5] text-[#059669]' if cur_size == 'small' else 'border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#CBD5E1]' }}">
+                    <span class="block text-[11px] font-extrabold tracking-wide uppercase">SMALL</span>
+                    <span class="block text-[9.5px] font-medium opacity-80">(UNDER 20 LBS)</span>
+                  </button>
+
+                  <button type="button" data-size-btn="medium"
+                          class="size-pill px-3 py-2 rounded-xl border text-center transition-all cursor-pointer {{ 'border-[#19C48A] bg-[#ECFDF5] text-[#059669]' if cur_size == 'medium' else 'border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#CBD5E1]' }}">
+                    <span class="block text-[11px] font-extrabold tracking-wide uppercase">MEDIUM</span>
+                    <span class="block text-[9.5px] font-medium opacity-80">(21–50 LBS)</span>
+                  </button>
+
+                  <button type="button" data-size-btn="large"
+                          class="size-pill px-3 py-2 rounded-xl border text-center transition-all cursor-pointer {{ 'border-[#19C48A] bg-[#ECFDF5] text-[#059669]' if cur_size == 'large' else 'border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#CBD5E1]' }}">
+                    <span class="block text-[11px] font-extrabold tracking-wide uppercase">LARGE</span>
+                    <span class="block text-[9.5px] font-medium opacity-80">(51–90 LBS)</span>
+                  </button>
+
+                  <button type="button" data-size-btn="giant"
+                          class="size-pill px-3 py-2 rounded-xl border text-center transition-all cursor-pointer {{ 'border-[#19C48A] bg-[#ECFDF5] text-[#059669]' if cur_size == 'giant' else 'border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#CBD5E1]' }}">
+                    <span class="block text-[11px] font-extrabold tracking-wide uppercase">GIANT</span>
+                    <span class="block text-[9.5px] font-medium opacity-80">(OVER 90 LBS)</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Breed Reference Preset (Optional Client Helper) -->
+              <div>
+                <label for="breed-preset" class="block text-xs font-bold text-[#111827] mb-1.5">
+                  Breed (Optional)
+                </label>
+                <select
+                  id="breed-preset"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs text-[#374151] focus:outline-none transition-all"
+                >
+                  <option value="">Select a breed...</option>
+                  <option value="small">Chihuahua / Pomeranian / Dachshund (Small)</option>
+                  <option value="medium">Beagle / Cocker Spaniel / Border Collie (Medium)</option>
+                  <option value="large">Golden Retriever / Labrador / German Shepherd (Large)</option>
+                  <option value="giant">Great Dane / Mastiff / Saint Bernard (Giant)</option>
+                </select>
+              </div>
+
+              <!-- Submit CTA -->
+              <button
+                type="submit"
+                class="w-full py-3 px-5 rounded-xl bg-[#0B1120] hover:bg-[#1E293B] active:scale-[0.99] text-xs sm:text-sm font-bold text-white shadow-sm transition-all cursor-pointer"
+              >
+                Calculate Human Age
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Down Chevron Scroll Indicator -->
+      <div class="mt-8 flex justify-center">
+        <a href="#result-estimate-section"
+           aria-label="Scroll to age estimate"
+           class="w-7 h-7 rounded-full border border-white/40 bg-white/10 hover:bg-white/20 text-white inline-flex items-center justify-center transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </a>
+      </div>
+
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- 2. Result Estimate Card + 4 Size Comparison Pills -->
+  <section id="result-estimate-section" class="w-full bg-white py-12 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="rounded-3xl bg-white border border-[#EEF0F4] shadow-[0_14px_40px_-12px_rgba(15,23,42,0.08)] p-6 sm:p-10 text-center">
+        <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#9CA3AF]">
+          RESULT ESTIMATE
+        </p>
+        <p class="mt-1 text-xs sm:text-sm font-semibold text-[#374151]">
+          Your dog is approximately
+        </p>
+
+        <div class="mt-2 flex items-baseline justify-center gap-2.5">
+          <span id="live-human-years" class="text-5xl sm:text-6xl font-extrabold tracking-tight text-[#10B981] tabular-nums">
+            {{ display_human_years }}
+          </span>
+          <span class="text-lg sm:text-xl font-extrabold text-[#0B1120]">
+            Human Years Old
+          </span>
+        </div>
+
+        <p id="live-guidance-copy" class="mt-4 text-xs sm:text-[13.5px] leading-relaxed text-[#6B7280] max-w-xl mx-auto">
+          A <span id="live-dog-age-text" class="font-semibold text-[#374151]">{{ display_dog_years }}</span>-year-old <span id="live-size-label">{{ display_size_label }}</span> dog ({{ display_stage }}) is roughly equivalent to a human of this life stage. {{ display_guidance }}
+        </p>
+
+        <!-- 4 Size Equivalent Pills (Small / Medium / Large / Giant) -->
+        <div class="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto">
+          <div data-size-card="small"
+               class="rounded-xl px-3 py-3 border transition-all {{ 'border-[#19C48A] bg-[#ECFDF5]/60' if cur_size == 'small' else 'border-[#F1F5F9] bg-[#FAFBFD]' }}">
+            <span class="block text-[9.5px] font-bold uppercase tracking-wider text-[#9CA3AF]">SMALL</span>
+            <span id="equiv-small" class="mt-0.5 block text-sm sm:text-base font-extrabold text-[#111827] tabular-nums">44y</span>
+          </div>
+
+          <div data-size-card="medium"
+               class="rounded-xl px-3 py-3 border transition-all {{ 'border-[#19C48A] bg-[#ECFDF5]/60' if cur_size == 'medium' else 'border-[#F1F5F9] bg-[#FAFBFD]' }}">
+            <span class="block text-[9.5px] font-bold uppercase tracking-wider text-[#9CA3AF]">MEDIUM</span>
+            <span id="equiv-medium" class="mt-0.5 block text-sm sm:text-base font-extrabold text-[#111827] tabular-nums">47y</span>
+          </div>
+
+          <div data-size-card="large"
+               class="rounded-xl px-3 py-3 border transition-all {{ 'border-[#19C48A] bg-[#ECFDF5]/60' if cur_size == 'large' else 'border-[#F1F5F9] bg-[#FAFBFD]' }}">
+            <span class="block text-[9.5px] font-bold uppercase tracking-wider text-[#9CA3AF]">LARGE</span>
+            <span id="equiv-large" class="mt-0.5 block text-sm sm:text-base font-extrabold text-[#111827] tabular-nums">50y</span>
+          </div>
+
+          <div data-size-card="giant"
+               class="rounded-xl px-3 py-3 border transition-all {{ 'border-[#19C48A] bg-[#ECFDF5]/60' if cur_size == 'giant' else 'border-[#F1F5F9] bg-[#FAFBFD]' }}">
+            <span class="block text-[9.5px] font-bold uppercase tracking-wider text-[#9CA3AF]">GIANT</span>
+            <span id="equiv-giant" class="mt-0.5 block text-sm sm:text-base font-extrabold text-[#111827] tabular-nums">56y</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. Aging Rate by Breed Size Chart + "Why aging isn't linear" -->
+  <section class="w-full bg-[#FAFBFD] border-y border-[#F1F5F9] py-14 sm:py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+        <!-- Left SVG Line Chart -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-[#EEF0F4] p-5 sm:p-6 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.05)]">
+          <h2 class="text-xs sm:text-sm font-bold text-[#111827] text-center mb-4">
+            Aging Rate by Breed Size
+          </h2>
+
+          <svg viewBox="0 0 420 230" class="w-full h-auto overflow-visible" role="img" aria-label="Aging rate by breed size comparison chart">
+            <!-- Horizontal Grid Lines & Y Labels -->
+            <line x1="42" y1="20" x2="400" y2="20" stroke="#F1F5F9" stroke-width="1" />
+            <text x="34" y="24" text-anchor="end" font-size="9" fill="#9CA3AF">120</text>
+
+            <line x1="42" y1="53" x2="400" y2="53" stroke="#F1F5F9" stroke-width="1" />
+            <text x="34" y="57" text-anchor="end" font-size="9" fill="#9CA3AF">100</text>
+
+            <line x1="42" y1="86" x2="400" y2="86" stroke="#F1F5F9" stroke-width="1" />
+            <text x="34" y="90" text-anchor="end" font-size="9" fill="#9CA3AF">80</text>
+
+            <line x1="42" y1="119" x2="400" y2="119" stroke="#F1F5F9" stroke-width="1" />
+            <text x="34" y="123" text-anchor="end" font-size="9" fill="#9CA3AF">60</text>
+
+            <line x1="42" y1="152" x2="400" y2="152" stroke="#F1F5F9" stroke-width="1" />
+            <text x="34" y="156" text-anchor="end" font-size="9" fill="#9CA3AF">40</text>
+
+            <line x1="42" y1="185" x2="400" y2="185" stroke="#E5E7EB" stroke-width="1" />
+            <text x="34" y="189" text-anchor="end" font-size="9" fill="#9CA3AF">20</text>
+
+            <!-- X Axis Labels -->
+            <text x="135" y="202" text-anchor="middle" font-size="9" fill="#9CA3AF">5</text>
+            <text x="245" y="202" text-anchor="middle" font-size="9" fill="#9CA3AF">10</text>
+            <text x="355" y="202" text-anchor="middle" font-size="9" fill="#9CA3AF">15</text>
+
+            <!-- Giant / Large Pink Line -->
+            <polyline fill="none" stroke="#EC4899" stroke-width="2.2"
+                      points="42,175 68,148 135,124 245,76 355,24" />
+            <!-- Medium Blue Line -->
+            <polyline fill="none" stroke="#3B82F6" stroke-width="2.2"
+                      points="42,175 68,148 135,129 245,91 355,53" />
+            <!-- Small Green Line -->
+            <polyline fill="none" stroke="#10B981" stroke-width="2.2"
+                      points="42,175 68,148 135,134 245,108 355,86" />
+
+            <!-- Legend -->
+            <line x1="88" y1="220" x2="102" y2="220" stroke="#10B981" stroke-width="2.2" />
+            <text x="106" y="223" font-size="8.5" fill="#6B7280">Small Breed</text>
+
+            <line x1="172" y1="220" x2="186" y2="220" stroke="#3B82F6" stroke-width="2.2" />
+            <text x="190" y="223" font-size="8.5" fill="#6B7280">Medium Breed</text>
+
+            <line x1="264" y1="220" x2="278" y2="220" stroke="#EC4899" stroke-width="2.2" />
+            <text x="282" y="223" font-size="8.5" fill="#6B7280">Large &amp; Giant</text>
+          </svg>
+        </div>
+
+        <!-- Right Editorial Explanation -->
+        <div class="lg:col-span-6 space-y-4">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B1120]">
+            Why aging isn't linear
+          </h2>
+
+          <p class="text-xs sm:text-[14px] leading-relaxed text-[#6B7280]">
+            Contrary to the popular &ldquo;7 human years for every 1 dog year&rdquo; myth, canine aging is much more complex. Puppies age rapidly in their first two years, reaching physical maturity that mirrors a 24-year-old human.
+          </p>
+
+          <div class="pt-1 space-y-3.5">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-[#DCFCE7] text-[#10B981] flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xs sm:text-sm font-bold text-[#111827]">Rapid Early Development</h3>
+                <p class="text-[11px] sm:text-xs text-[#6B7280] mt-0.5">
+                  Year 1 is equivalent to roughly 15 human years regardless of size.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-[#EDE9FE] text-[#8B5CF6] flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xs sm:text-sm font-bold text-[#111827]">Size Divergence</h3>
+                <p class="text-[11px] sm:text-xs text-[#6B7280] mt-0.5">
+                  After age 6, larger breeds age significantly faster than smaller breeds.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Bottom 3-Column Educational Trio -->
+  <section class="w-full bg-white py-12 sm:py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <div>
+          <div class="w-8 h-8 rounded-lg bg-[#DBEAFE] text-[#2563EB] flex items-center justify-center mb-3.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold text-[#111827]">How Dog Years Work</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#6B7280]">
+            The aging process involves metabolic rates, DNA methylation, and skeletal development. Scientists use biological aging curves to determine age more accurately than simple multiplication.
+          </p>
+        </div>
+
+        <div>
+          <div class="w-8 h-8 rounded-lg bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center mb-3.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-9-9h18" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold text-[#111827]">Why Breed Size Matters</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#6B7280]">
+            Smaller dogs generally live longer than larger ones. For instance, a small breed can reach 15–18 years, while giant breeds often have shorter lifespans due to faster cellular growth.
+          </p>
+        </div>
+
+        <div>
+          <div class="w-8 h-8 rounded-lg bg-[#FEF3C7] text-[#D97706] flex items-center justify-center mb-3.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold text-[#111827]">Dog Age Chart by Size</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#6B7280]">
+            Our size-aware conversion compares human year equivalents across Small, Medium, Large, and Giant categories so you can tailor wellness and nutrition at every stage.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+ <script src="{{ url_for('static', filename='js/calculators/dogage.js') }}"></script>
+
 {% endblock %}
