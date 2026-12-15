@@ -1,22 +1,39 @@
+from flask import Flask, abort
+from flask_wtf.csrf import CSRFProtect
+from config import Config
+from app.controllers.base_controller import BaseController
 
-import os
-from flask import Flask, render_template
+csrf = CSRFProtect()
 
-from flask import Flask, render_template, session, request, abort
-from app.models.database import Database
-import config
-from app.routes.userroutes import UserRoutes   # NEW
 
-def create_app():
-    # STEP 1: Create the Flask application
-    app = Flask(_name_)
-    app.secret_key = config.SECRET_KEY
+def create_app(config_class=Config):
+    """Flask application factory for Resonance."""
+    app = Flask(
+        __name__,
+        template_folder="templates",
+        static_folder="static",
+    )
+    app.config.from_object(config_class)
 
-    # STEP 2: Initialize database tables
-    with app.app_context():
-        Database.create_tables()
+    csrf.init_app(app)
 
-    userroutes = UserRoutes()                      # NEW
-    app.register_blueprint(userroutes.registerBlueprint())  # NEW
+
+    # Custom error handlers (403, 404, 500)
+    @app.errorhandler(403)
+    def forbidden_error(error):
+        return BaseController.render("errors/403.html"), 403
+
+    @app.errorhandler(404)
+    def not_found_error(error):
+        return BaseController.render("errors/404.html"), 404
+
+    @app.errorhandler(500)
+    def internal_error(error):
+        return BaseController.render("errors/500.html"), 500
+
+    # Dedicated routes to inspect error templates cleanly if desired
+    @app.route("/test-403")
+    def trigger_403():
+        abort(403)
 
     return app
