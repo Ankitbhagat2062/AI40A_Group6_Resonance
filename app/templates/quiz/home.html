@@ -205,4 +205,88 @@
   </div>
 </section>
 
+<!-- templates/includes/quiz_cta_banner.html -->
+
+<section class="w-full bg-white py-10 sm:py-14 lg:py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="quiz-cta-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+
+      <!-- Left Column: Heading, Copy & Primary CTA -->
+      <div class="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-center text-left">
+        <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-white">
+          Ready to meet your new best friend?
+        </h2>
+
+        <p class="mt-3.5 sm:mt-4 text-sm sm:text-[15px] leading-relaxed text-[#9CA3AF] max-w-md">
+          Join over 50,000 future pet owners who found their perfect match using our quiz this year.
+        </p>
+
+        <div class="mt-6 sm:mt-8">
+          <a href="{{ url_for('quiz.start') }}"
+             class="quiz-cta-btn inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-bold text-white active:scale-[0.98] transition-all duration-200">
+            Take the Quiz Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Visual Backdrop & Floating Social Proof Card -->
+      <div class="quiz-cta-visual relative lg:col-span-6 min-h-[260px] sm:min-h-[300px] lg:min-h-[340px] flex items-center justify-center p-6 sm:p-8 overflow-hidden">
+
+        <!-- Subtle Decorative Puppy & Bowl Silhouette Layer -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-end pb-5 opacity-25">
+          <svg class="w-44 h-44 text-[#93C5FD]" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Puppy Head & Ears -->
+            <circle cx="100" cy="78" r="34" fill="currentColor" fill-opacity="0.35" />
+            <ellipse cx="64" cy="84" rx="12" ry="24" transform="rotate(14 64 84)" fill="currentColor" fill-opacity="0.45" />
+            <ellipse cx="136" cy="84" rx="12" ry="24" transform="rotate(-14 136 84)" fill="currentColor" fill-opacity="0.45" />
+            <!-- Bowl Below -->
+            <path d="M46 138C46 132 68 128 100 128C132 128 154 132 154 138L144 166C142 172 124 175 100 175C76 175 58 172 56 166L46 138Z" fill="currentColor" fill-opacity="0.4" />
+            <ellipse cx="100" cy="138" rx="54" ry="8" fill="currentColor" fill-opacity="0.55" />
+          </svg>
+        </div>
+
+        <!-- Floating Glass Testimonial Card -->
+        <div class="quiz-cta-glass relative z-10 w-full max-w-[330px] sm:max-w-[350px] rounded-2xl px-5 py-6 text-center">
+
+          <!-- 3 Overlapping Profile Avatars + "+12k" Badge -->
+          <div class="flex items-center justify-center -space-x-2.5 mb-4">
+            <img
+              src="{{ url_for('static', filename='images/about-profile1.png') }}"
+              alt="Pet owner profile 1"
+              class="w-9 h-9 rounded-full object-cover object-top ring-2 ring-[#1B2E38] bg-[#334155]"
+            />
+            <img
+              src="{{ url_for('static', filename='images/about-profile2.png') }}"
+              alt="Pet owner profile 2"
+              class="w-9 h-9 rounded-full object-cover object-top ring-2 ring-[#1B2E38] bg-[#334155]"
+            />
+            <img
+              src="{{ url_for('static', filename='images/about-profile1.png') }}"
+              alt="Pet owner profile 3"
+              class="w-9 h-9 rounded-full object-cover object-top ring-2 ring-[#1B2E38] bg-[#334155]"
+            />
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#3B82F6] ring-2 ring-[#1B2E38] text-[11px] font-bold text-white tracking-tight">
+              +12k
+            </span>
+          </div>
+
+          <!-- Quote -->
+          <p class="text-sm sm:text-[15px] font-bold leading-snug text-white">
+            &ldquo;It predicted exactly what we<br class="hidden sm:inline" /> needed!&rdquo;
+          </p>
+
+          <!-- Caption -->
+          <p class="mt-2 text-xs text-[#94A3B8]">
+            Trusted by thousands of pet families
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
 {% endblock %}
