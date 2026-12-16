@@ -77,6 +77,107 @@
     </div>
   </section>
 
+  <!-- 3. Usage Insights: Most Used Calculators, Most Read Blogs, Best Features -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Most Used Tools -->
+      <div class="rounded-3xl bg-white border border-[#EEF0F4] p-6 shadow-[0_12px_30px_-12px_rgba(15,23,42,0.07)] flex flex-col justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#10B981]">YOUR CALCULATORS</span>
+          <h2 class="mt-1 text-base sm:text-lg font-extrabold text-[#0B1120]">Most Used Tools</h2>
+
+          {% if analytics.top_calculators %}
+            <ul class="mt-4 divide-y divide-[#F1F5F9]">
+              {% for item in analytics.top_calculators %}
+                <li class="py-2.5 flex items-center justify-between gap-3">
+                  <a href="{{ url_for('calculators.show', calculatorname=item.item_key) }}"
+                     class="text-xs sm:text-sm font-bold text-[#111827] hover:text-[#10B981] transition-colors">
+                    {{ item.item_label }}
+                  </a>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#059669] text-[11px] font-bold tabular-nums shrink-0">
+                    {{ item.count }}&times;
+                  </span>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="mt-3 text-xs sm:text-sm leading-relaxed text-[#6B7280]">
+              No calculator runs recorded yet. Open any tool to start tracking.
+            </p>
+          {% endif %}
+        </div>
+
+        {% if not analytics.top_calculators %}
+          <div class="mt-4">
+            <a href="{{ url_for('calculators.home') }}"
+               class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#ECFDF5] hover:bg-[#DCFCE7] text-[#059669] text-xs font-bold border border-[#D1FAE5] transition-colors">
+              Open Calculators
+            </a>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Most Read Articles -->
+      <div class="rounded-3xl bg-white border border-[#EEF0F4] p-6 shadow-[0_12px_30px_-12px_rgba(15,23,42,0.07)] flex flex-col justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#10B981]">YOUR READING</span>
+          <h2 class="mt-1 text-base sm:text-lg font-extrabold text-[#0B1120]">Most Read Articles</h2>
+
+          {% if analytics.top_blogs %}
+            <ul class="mt-4 divide-y divide-[#F1F5F9]">
+              {% for item in analytics.top_blogs %}
+                <li class="py-2.5 flex items-center justify-between gap-3">
+                  <a href="{{ url_for('blog.article', article_id=item.item_key) }}"
+                     class="text-xs sm:text-sm font-bold text-[#111827] hover:text-[#10B981] transition-colors">
+                    {{ item.item_label }}
+                  </a>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#F3F4F6] text-[#374151] text-[11px] font-bold tabular-nums shrink-0">
+                    {{ item.count }}&times;
+                  </span>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="mt-3 text-xs sm:text-sm leading-relaxed text-[#6B7280]">
+              You have not opened any journal articles yet.
+            </p>
+          {% endif %}
+        </div>
+
+        {% if not analytics.top_blogs %}
+          <div class="mt-4">
+            <a href="{{ url_for('blog.index') }}"
+               class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#ECFDF5] hover:bg-[#DCFCE7] text-[#059669] text-xs font-bold border border-[#D1FAE5] transition-colors">
+              Read Journal
+            </a>
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- Best Features For You -->
+      <div class="rounded-3xl bg-white border border-[#EEF0F4] p-6 shadow-[0_12px_30px_-12px_rgba(15,23,42,0.07)]">
+        <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#10B981]">TAILORED HIGHLIGHTS</span>
+        <h2 class="mt-1 text-base sm:text-lg font-extrabold text-[#0B1120] mb-4">Best Features For You</h2>
+
+        <div class="divide-y divide-[#F1F5F9]">
+          {% for feat in analytics.best_features %}
+            <div class="py-3 first:pt-0 last:pb-0">
+              <a href="{{ feat.url }}"
+                 class="block text-xs sm:text-sm font-bold text-[#0B1120] hover:text-[#10B981] transition-colors">
+                {{ feat.title }}
+              </a>
+              <p class="mt-1 text-xs leading-relaxed text-[#6B7280]">
+                {{ feat.detail }}
+              </p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+    </div>
+  </section>
+
 
 </div>
 {% endblock %}
