@@ -178,6 +178,28 @@
     </div>
   </section>
 
+  <!-- 4. Saved Quiz Match Banner -->
+  {% if latest_quiz %}
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-7">
+      <div class="rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#0B2229] to-[#08333B] text-white p-6 sm:p-7 shadow-[0_18px_40px_-12px_rgba(11,17,32,0.3)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#2DD4BF]">SAVED QUIZ MATCH</span>
+          <h2 class="mt-1 text-lg sm:text-xl font-extrabold text-white">
+            Top Breed Match: {{ latest_quiz.top_3[0].name }} ({{ latest_quiz.top_3[0].score }}%)
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm text-[#CBD5E1] max-w-2xl">
+            {{ latest_quiz.report_summary }}
+          </p>
+        </div>
+
+        <a href="{{ url_for('quiz.result') }}"
+           class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white text-xs sm:text-sm font-bold shadow-[0_10px_20px_-6px_rgba(16,185,129,0.5)] transition-colors shrink-0">
+          View Full Report
+        </a>
+      </div>
+    </section>
+  {% endif %}
+
 
 </div>
 {% endblock %}
