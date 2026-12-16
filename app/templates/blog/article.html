@@ -1,0 +1,118 @@
+<!-- templates/blog/article.html -->
+{% extends "base.html" %}
+{% block title %}{{ article.title }} — Resonance Journal{% endblock %}
+
+{% block content %}
+<article class="w-full min-h-screen bg-[#FAFBFD] text-[#111827] pb-16 sm:pb-24">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12">
+
+    <!-- Centered Editorial Article Header -->
+    <header class="text-center max-w-3xl mx-auto">
+      <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] text-[10.5px] font-bold uppercase tracking-[0.08em]">
+        {{ article.category }}
+      </span>
+
+      <h1 class="mt-3.5 text-3xl sm:text-5xl lg:text-[46px] font-extrabold tracking-tight leading-[1.14] text-[#0B1120]">
+        {{ article.title }}
+      </h1>
+
+      {% if article.subtitle %}
+        <p class="mt-3.5 text-xs sm:text-[15px] leading-relaxed text-[#6B7280] max-w-2xl mx-auto">
+          {{ article.subtitle }}
+        </p>
+      {% endif %}
+
+      <!-- Author, Date & Read Time Meta Row -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] sm:text-xs text-[#6B7280] font-medium">
+        <span class="inline-flex items-center gap-1.5 text-[#111827] font-semibold">
+          <img
+            src="{{ url_for('static', filename='images/about-profile1.png') }}"
+            alt="{{ article.author }}"
+            class="w-5 h-5 rounded-full object-cover object-top ring-1 ring-[#E5E7EB]"
+          />
+          <span>{{ article.author }}</span>
+        </span>
+        <span aria-hidden="true" class="text-[#CBD5E1]">&middot;</span>
+        <span class="inline-flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-[#9CA3AF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          <span>{{ article.published }}</span>
+        </span>
+        <span aria-hidden="true" class="text-[#CBD5E1]">&middot;</span>
+        <span class="inline-flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-[#9CA3AF]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2" />
+          </svg>
+          <span>{{ article.read_time }}</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Featured Hero Image Banner -->
+    <div class="max-w-4xl mx-auto mt-8 sm:mt-10">
+      <div class="rounded-3xl overflow-hidden bg-[#1E293B] shadow-[0_18px_40px_-14px_rgba(15,23,42,0.16)] border border-[#EEF0F4]">
+        <img
+          src="{{ article.image }}"
+          alt="{{ article.image_alt }}"
+          referrerpolicy="no-referrer"
+          class="w-full h-60 sm:h-80 lg:h-[430px] object-cover object-center block"
+        />
+      </div>
+    </div>
+
+    <!-- Main Body: Sticky Left TOC + Right Article Content -->
+    <div class="max-w-5xl mx-auto mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+      <!-- Left Sticky Sidebar: Table of Contents + Related Tools / Ad Slot -->
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-6">
+        <div class="bg-white rounded-2xl border border-[#EEF0F4] p-5 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.05)]">
+          <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-[#9CA3AF] mb-3">
+            TABLE OF CONTENTS
+          </p>
+
+          <ul id="article-toc" class="space-y-2 text-xs leading-snug">
+            <li>
+              <a href="#sec-overview" data-article-toc class="block pl-2.5 py-0.5 border-l-2 border-[#0B1120] text-[#0B1120] font-bold transition-colors">
+                Overview
+              </a>
+            </li>
+            {% for sec in article.sections %}
+              <li>
+                <a href="#sec-{{ loop.index }}" data-article-toc class="block pl-2.5 py-0.5 border-l-2 border-transparent text-[#6B7280] hover:text-[#111827] transition-colors">
+                  {{ sec.heading }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <!-- Subtle Slot Card (Related Calculator or Ad Space) -->
+        <div class="bg-[#F8FAFC] rounded-2xl border border-[#EEF0F4] p-5 text-center">
+          {% if random_calculators %}
+            <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#9CA3AF] mb-2.5">
+              FEATURED TOOL
+            </p>
+            {% set top_calc = random_calculators[0] %}
+            <p class="text-xs font-bold text-[#0B1120]">{{ top_calc.name }}</p>
+            <p class="mt-1 text-[11px] text-[#6B7280]">{{ top_calc.category }}</p>
+            <a href="{{ url_for('calculators.show', calculatorname=top_calc.slug) }}"
+               class="mt-3 inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg bg-[#22C55E] hover:bg-[#16A34A] text-[11px] font-bold text-white transition-colors">
+              Open Calculator
+            </a>
+          {% else %}
+            <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#9CA3AF] py-6">
+              ADVERTISEMENT SPACE
+            </p>
+          {% endif %}
+        </div>
+      </aside>
+
+     
+
+  </div>
+</article>
+ <script src="{{ url_for('static', filename='js/blog/script.js') }}"></script>
+{% endblock %}

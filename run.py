@@ -1,6 +1,9 @@
+import os
 from app import create_app
+from config import Config
 
-app = create_app()   # Call the factory to build the app
+app = create_app(Config);
 
 if __name__ == "__main__":
-    app.run(debug=True) 
+    port = int(os.environ.get("FLASK_PORT", Config.PORT))
+    app.run(host="0.0.0.0", port=port, debug=Config.DEBUG)
