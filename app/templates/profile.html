@@ -200,6 +200,204 @@
     </section>
   {% endif %}
 
+  <!-- 5. Companion Dog Records CRUD -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+      <!-- Add Companion Dog Form (5 Cols) -->
+      <div class="lg:col-span-5 rounded-3xl bg-white border border-[#EEF0F4] p-6 sm:p-7 shadow-[0_14px_35px_-12px_rgba(15,23,42,0.07)]">
+        <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#10B981]">ADD DATA</span>
+        <h2 class="mt-1 text-lg font-extrabold text-[#0B1120] mb-4">Add Companion Dog Record</h2>
+
+        <form method="post" action="{{ url_for('auth.add_dog') }}" class="space-y-4">
+          {{ dog_form.csrf_token }}
+
+          <div>
+            <label for="dog_name" class="block text-xs font-bold text-[#1F2937] mb-1.5">Dog's Name</label>
+            <input
+              id="dog_name"
+              name="dog_name"
+              type="text"
+              placeholder="e.g., Bramble"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs sm:text-sm text-[#111827] focus:outline-none transition-all"
+            />
+          </div>
+
+          <div>
+            <label for="breed" class="block text-xs font-bold text-[#1F2937] mb-1.5">Breed</label>
+            <input
+              id="breed"
+              name="breed"
+              type="text"
+              placeholder="e.g., Golden Retriever"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs sm:text-sm text-[#111827] focus:outline-none transition-all"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3.5">
+            <div>
+              <label for="age_months" class="block text-xs font-bold text-[#1F2937] mb-1.5">Age (Months)</label>
+              <input
+                id="age_months"
+                name="age_months"
+                type="number"
+                min="1"
+                max="300"
+                value="12"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs sm:text-sm font-semibold text-[#111827] tabular-nums focus:outline-none transition-all"
+              />
+            </div>
+
+            <div>
+              <label for="weight_lbs" class="block text-xs font-bold text-[#1F2937] mb-1.5">Weight (lbs)</label>
+              <input
+                id="weight_lbs"
+                name="weight_lbs"
+                type="number"
+                step="0.1"
+                min="1"
+                max="280"
+                value="35"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs sm:text-sm font-semibold text-[#111827] tabular-nums focus:outline-none transition-all"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="notes" class="block text-xs font-bold text-[#1F2937] mb-1.5">Care &amp; Diet Notes</label>
+            <textarea
+              id="notes"
+              name="notes"
+              rows="3"
+              placeholder="Allergies, feeding schedule, or goals"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs sm:text-sm text-[#111827] focus:outline-none transition-all"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3 px-5 rounded-xl bg-[#10B981] hover:bg-[#059669] active:scale-[0.99] text-xs sm:text-sm font-bold text-white shadow-[0_10px_22px_-6px_rgba(16,185,129,0.5)] transition-all cursor-pointer"
+          >
+            Add Companion Record
+          </button>
+        </form>
+      </div>
+
+      <!-- Saved Companions List (7 Cols) -->
+      <div class="lg:col-span-7 rounded-3xl bg-white border border-[#EEF0F4] p-6 sm:p-7 shadow-[0_14px_35px_-12px_rgba(15,23,42,0.07)]">
+        <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#10B981]">SAVED COMPANIONS</span>
+        <h2 class="mt-1 text-lg font-extrabold text-[#0B1120] mb-4">Update or Delete Dog Records</h2>
+
+        {% if dogs %}
+          <div class="space-y-4">
+            {% for dog in dogs %}
+              <div class="rounded-2xl bg-[#FAFBFD] border border-[#E5E7EB] p-4 sm:p-5">
+                <form method="post" action="{{ url_for('auth.update_dog', record_id=dog.id) }}" class="space-y-3.5">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label for="dog_name_{{ dog.id }}" class="block text-xs font-bold text-[#1F2937] mb-1">Name</label>
+                      <input
+                        id="dog_name_{{ dog.id }}"
+                        name="dog_name"
+                        type="text"
+                        value="{{ dog.dog_name }}"
+                        required
+                        class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs sm:text-sm font-semibold text-[#111827] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label for="breed_{{ dog.id }}" class="block text-xs font-bold text-[#1F2937] mb-1">Breed</label>
+                      <input
+                        id="breed_{{ dog.id }}"
+                        name="breed"
+                        type="text"
+                        value="{{ dog.breed }}"
+                        required
+                        class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs sm:text-sm text-[#111827] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label for="age_{{ dog.id }}" class="block text-xs font-bold text-[#1F2937] mb-1">Age (Months)</label>
+                      <input
+                        id="age_{{ dog.id }}"
+                        name="age_months"
+                        type="number"
+                        min="1"
+                        max="300"
+                        value="{{ dog.age_months }}"
+                        required
+                        class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs sm:text-sm tabular-nums text-[#111827] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label for="weight_{{ dog.id }}" class="block text-xs font-bold text-[#1F2937] mb-1">Weight (lbs)</label>
+                      <input
+                        id="weight_{{ dog.id }}"
+                        name="weight_lbs"
+                        type="number"
+                        step="0.1"
+                        min="1"
+                        max="280"
+                        value="{{ dog.weight_lbs }}"
+                        required
+                        class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs sm:text-sm tabular-nums text-[#111827] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="notes_{{ dog.id }}" class="block text-xs font-bold text-[#1F2937] mb-1">Notes</label>
+                    <input
+                      id="notes_{{ dog.id }}"
+                      name="notes"
+                      type="text"
+                      value="{{ dog.notes }}"
+                      class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs sm:text-sm text-[#111827] focus:outline-none"
+                    />
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                    <button
+                      type="submit"
+                      class="px-4 py-2 rounded-xl bg-[#ECFDF5] hover:bg-[#DCFCE7] text-[#059669] text-xs font-bold border border-[#D1FAE5] transition-colors cursor-pointer"
+                    >
+                      Update {{ dog.dog_name }}
+                    </button>
+                  </div>
+                </form>
+
+                <form method="post" action="{{ url_for('auth.delete_dog', record_id=dog.id) }}" class="mt-2.5">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                  <button
+                    type="submit"
+                    class="px-4 py-2 rounded-xl bg-[#FFF1F2] hover:bg-[#FFE4E6] text-[#E11D48] text-xs font-bold border border-[#FECDD3] transition-colors cursor-pointer"
+                  >
+                    Delete {{ dog.dog_name }}
+                  </button>
+                </form>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-xs sm:text-sm text-[#6B7280]">
+            No dog records added yet. Use the form on the left to add your companion.
+          </p>
+        {% endif %}
+      </div>
+
+    </div>
+  </section>
 
 </div>
 {% endblock %}
