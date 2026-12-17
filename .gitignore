@@ -1,7 +1,12 @@
 __pycache__/
 *.py[cod]
+<<<<<<< HEAD
 venv
 venv
 .gitignore
 
+=======
+venv/
+.gitignore
+>>>>>>> 0adabe1a78f971bc068f368713090f3d255b78a8
 .env
