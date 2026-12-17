@@ -1,3 +1,4 @@
+from app.models.blog_article import BlogArticleModel
 BLOG_ARTICLES = [
     {
         "id": "canine-longevity-epigenetics",
@@ -109,7 +110,6 @@ BLOG_ARTICLES = [
 ]
 
 BLOG_MAP = {a["id"]: a for a in BLOG_ARTICLES}
-from app.models.blog_article import BlogArticleModel
 def get_all_blog_articles() -> list[dict]:
     db_articles = BlogArticleModel.list_all_dicts()
     existing_ids = {a["id"] for a in db_articles}

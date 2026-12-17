@@ -115,4 +115,52 @@ def calculate_dog_age(years: float, months: int = 0, size: str = "medium") -> di
         "guidance": guidance,
     }
 
+def calculate_dog_food(
+    weight_lbs: float,
+    life_stage: str = "adult_neutered",
+    activity_level: str = "moderate",
+    kcal_per_cup: float = 380.0,
+) -> dict:
+    """Compute RER, daily MER calories, dry kibble cups/grams, fresh ration grams, and water ml."""
+    weight_lbs = max(2.0, float(weight_lbs))
+    weight_kg = weight_lbs * 0.45359237
+    rer = 70.0 * (weight_kg ** 0.75)
+
+    stage_factors = {
+        "puppy_young": ("Puppy (< 4 months)", 3.0),
+        "puppy_older": ("Puppy (4–12 months)", 2.0),
+        "adult_neutered": ("Adult (Neutered / Spayed)", 1.6),
+        "adult_intact": ("Adult (Intact)", 1.8),
+        "weight_loss": ("Weight Management", 1.15),
+        "senior": ("Senior (7+ years)", 1.35),
+        "working": ("Active Working / Sporting", 2.4),
+    }
+    activity_multipliers = {
+        "low": ("Low (< 30 min walk)", 0.9),
+        "moderate": ("Moderate (45–60 min daily)", 1.0),
+        "high": ("High (90+ min active play)", 1.18),
+    }
+
+    stage_label, stage_mult = stage_factors.get(life_stage, stage_factors["adult_neutered"])
+    act_label, act_mult = activity_multipliers.get(activity_level, activity_multipliers["moderate"])
+
+    daily_kcal = rer * stage_mult * act_mult
+    kcal_per_cup = max(200.0, float(kcal_per_cup))
+    cups_per_day = daily_kcal / kcal_per_cup
+    kibble_grams = cups_per_day * 105.0
+    fresh_grams = daily_kcal / 1.45  # typical fresh cooked diet ~1.45 kcal/g
+    water_ml = weight_kg * 55.0
+
+    return {
+        "weight_kg": round(weight_kg, 1),
+        "rer_kcal": round(rer),
+        "daily_kcal": round(daily_kcal),
+        "cups_per_day": round(cups_per_day, 2),
+        "kibble_grams": round(kibble_grams),
+        "fresh_grams": round(fresh_grams),
+        "water_ml": round(water_ml),
+        "stage_label": stage_label,
+        "activity_label": act_label,
+        "meals_per_day": 3 if "puppy" in life_stage else 2,
+    }
 
