@@ -17,7 +17,7 @@ class Config:
     # with automatic SQLite fallback in local preview environments without a MySQL server.
     DB_ENGINE = os.environ.get("DB_ENGINE", "auto").lower()  # auto | mysql | sqlite
     MYSQL_HOST = os.environ.get("MYSQL_HOST", "")
-    MYSQL_PORT = int(os.environ.get("MYSQL_PORT", ""))
+    MYSQL_PORT = int(os.environ.get("MYSQL_PORT", "3306"))
     MYSQL_USER = os.environ.get("MYSQL_USER", "")
     MYSQL_PASSWORD = os.environ.get("MYSQL_PASSWORD", "")
     MYSQL_DB = os.environ.get("MYSQL_DB", "")
