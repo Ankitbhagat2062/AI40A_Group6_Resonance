@@ -109,3 +109,13 @@ BLOG_ARTICLES = [
 ]
 
 BLOG_MAP = {a["id"]: a for a in BLOG_ARTICLES}
+from app.models.blog_article import BlogArticleModel
+def get_all_blog_articles() -> list[dict]:
+    db_articles = BlogArticleModel.list_all_dicts()
+    existing_ids = {a["id"] for a in db_articles}
+    manual = [a for a in BLOG_ARTICLES if a["id"] not in existing_ids]
+    return db_articles + manual
+
+
+def get_blog_map() -> dict[str, dict]:
+    return {a["id"]: a for a in get_all_blog_articles()}

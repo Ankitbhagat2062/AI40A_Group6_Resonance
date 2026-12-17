@@ -110,7 +110,232 @@
         </div>
       </aside>
 
-     
+      <!-- Right Column: Article Prose, Dark Calculator CTA Box, Comparison Table & Share Footer -->
+      <div class="lg:col-span-9 max-w-3xl">
+
+        <!-- Intro / Excerpt -->
+        <section id="sec-overview" class="scroll-mt-24">
+          <p class="text-xs sm:text-[13.5px] italic leading-relaxed text-[#6B7280]">
+            {{ article.excerpt }}
+          </p>
+        </section>
+
+        <!-- Dynamic Article Sections -->
+        <div class="mt-7 space-y-8 text-xs sm:text-[14.5px] leading-[1.72] text-[#4B5563]">
+          {% for sec in article.sections %}
+            <section id="sec-{{ loop.index }}" class="scroll-mt-24 space-y-3">
+              <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-[#0B1120]">
+                {{ sec.heading }}
+              </h2>
+              <p>
+                {{ sec.body }}
+              </p>
+
+              <!-- Inject Dark Calculator Callout Box after First Section -->
+              {% if loop.first %}
+                <div class="my-6 rounded-2xl bg-[#0B1120] text-white p-5 sm:p-6 shadow-[0_14px_30px_-10px_rgba(11,17,32,0.28)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="flex items-start sm:items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-[#1E293B] text-[#22C55E] flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="5" y="3" width="14" height="18" rx="2" />
+                        <path stroke-linecap="round" d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="text-sm sm:text-base font-bold text-white">
+                        {% if random_calculators %}
+                          Try the {{ random_calculators[0].name }}
+                        {% else %}
+                          Try the Puppy Weight Calculator
+                        {% endif %}
+                      </h3>
+                      <p class="mt-0.5 text-[11px] sm:text-xs text-[#94A3B8] leading-relaxed max-w-md">
+                        Enter your puppy's current weight and age to estimate their adult range based on breed-specific growth curves.
+                      </p>
+                    </div>
+                  </div>
+
+                  <a
+                    href="{% if random_calculators %}{{ url_for('calculators.show', calculatorname=random_calculators[0].slug) }}{% else %}{{ url_for('calculators.show', calculatorname='doggrowth') }}{% endif %}"
+                    class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] active:scale-[0.98] text-xs font-bold text-[#052E16] text-center leading-tight shrink-0 transition-all self-start sm:self-center"
+                  >
+                    Calculate<br class="hidden sm:inline" /> Now
+                  </a>
+                </div>
+              {% endif %}
+
+              <!-- Inject Breed-Size Comparison Table after Second Section (or if only 1 section) -->
+              {% if loop.index == 2 or (loop.last and loop.index == 1) %}
+                <div class="pt-3 space-y-2.5">
+                  <h3 class="text-sm sm:text-base font-bold text-[#0B1120]">
+                    Breed-Size Growth Reference
+                  </h3>
+                  <p class="text-xs text-[#6B7280]">
+                    General baseline weight milestones and percentage of adult growth reached around 6 months across breed sizes.
+                  </p>
+
+                  <div class="mt-3 overflow-x-auto rounded-2xl bg-white border border-[#EEF0F4] shadow-[0_6px_20px_-8px_rgba(15,23,42,0.05)]">
+                    <table class="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr class="border-b border-[#F1F5F9] text-[11px] font-bold text-[#111827]">
+                          <th class="py-3.5 px-4">Breed Classification</th>
+                          <th class="py-3.5 px-4">Est. Adult Weight</th>
+                          <th class="py-3.5 px-4">Weight at 6 Months</th>
+                          <th class="py-3.5 px-4">Growth Done</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-[#F8FAFC] text-[#4B5563]">
+                        <tr>
+                          <td class="py-3 px-4 font-bold text-[#111827]">Toy / Small</td>
+                          <td class="py-3 px-4">Up to 20 lbs</td>
+                          <td class="py-3 px-4">12 - 15 lbs</td>
+                          <td class="py-3 px-4 font-bold text-[#10B981]">75 - 85%</td>
+                        </tr>
+                        <tr>
+                          <td class="py-3 px-4 font-bold text-[#111827]">Medium</td>
+                          <td class="py-3 px-4">21 - 50 lbs</td>
+                          <td class="py-3 px-4">25 - 35 lbs</td>
+                          <td class="py-3 px-4 font-bold text-[#10B981]">65 - 75%</td>
+                        </tr>
+                        <tr>
+                          <td class="py-3 px-4 font-bold text-[#111827]">Large</td>
+                          <td class="py-3 px-4">51 - 90 lbs</td>
+                          <td class="py-3 px-4">45 - 60 lbs</td>
+                          <td class="py-3 px-4 font-bold text-[#10B981]">50 - 60%</td>
+                        </tr>
+                        <tr>
+                          <td class="py-3 px-4 font-bold text-[#111827]">Giant</td>
+                          <td class="py-3 px-4">Over 90 lbs</td>
+                          <td class="py-3 px-4">60 - 80 lbs</td>
+                          <td class="py-3 px-4 font-bold text-[#10B981]">40 - 50%</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              {% endif %}
+            </section>
+          {% endfor %}
+
+          {% if article.pull_quote %}
+            <blockquote class="rounded-2xl bg-white border-l-4 border-[#10B981] px-5 py-4 text-xs sm:text-sm font-medium italic text-[#1F2937] shadow-2xs">
+              &ldquo;{{ article.pull_quote }}&rdquo;
+            </blockquote>
+          {% endif %}
+        </div>
+
+        <!-- Bottom Share Guide Bar & Topic Tags -->
+        <div class="mt-10 pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#9CA3AF] mr-1">
+              SHARE THIS GUIDE:
+            </span>
+
+            <a
+              href="https://www.facebook.com/sharer/sharer.php?u={{ request.url|urlencode }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on Facebook"
+              class="w-7 h-7 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white inline-flex items-center justify-center transition-colors"
+            >
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.2l.8-3H13V9.5c0-.28.22-.5.5-.5Z" />
+              </svg>
+            </a>
+
+            <a
+              href="https://twitter.com/intent/tweet?text={{ article.title|urlencode }}&url={{ request.url|urlencode }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on X"
+              class="w-7 h-7 rounded-full bg-[#38BDF8] hover:bg-[#0EA5E9] text-white inline-flex items-center justify-center transition-colors"
+            >
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                <path d="M21.5 6.6c-.7.3-1.4.5-2.2.6.8-.5 1.4-1.2 1.7-2.1-.7.4-1.5.8-2.4.9-.7-.7-1.7-1.2-2.8-1.2-2.1 0-3.8 1.7-3.8 3.8 0 .3 0 .6.1.9-3.2-.2-6-1.7-7.9-4-.3.6-.5 1.2-.5 1.9 0 1.3.7 2.5 1.7 3.1-.6 0-1.2-.2-1.7-.5v.1c0 1.8 1.3 3.4 3.1 3.7-.3.1-.7.1-1 .1-.2 0-.5 0-.7-.1.5 1.5 1.9 2.6 3.6 2.7-1.3 1-3 1.7-4.8 1.7-.3 0-.6 0-.9-.1 1.7 1.1 3.7 1.7 5.9 1.7 7.1 0 11-5.9 11-11v-.5c.8-.5 1.4-1.2 1.9-2Z" />
+              </svg>
+            </a>
+
+            <a
+              href="https://api.whatsapp.com/send?text={{ (article.title ~ ' ' ~ request.url)|urlencode }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on WhatsApp"
+              class="w-7 h-7 rounded-full bg-[#22C55E] hover:bg-[#16A34A] text-white inline-flex items-center justify-center transition-colors"
+            >
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.2-3.6-.8-3-1.2-4.9-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.4 0 .6-.1.2-.2.4-.4.6-.2.2-.4.4-.6.6-.2.2-.4.4-.2.8.2.4.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.4.2.6.1.8-.1.2-.2.9-1.1 1.2-1.4.2-.4.5-.3.8-.2.3.1 2.1 1 2.5 1.2.3.2.6.3.7.4.1.2.1.9-.1 1.5Z" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] text-[#6B7280] font-medium">
+            <span class="px-2.5 py-1 rounded-md bg-[#F1F5F9]">#DogCare</span>
+            <span class="px-2.5 py-1 rounded-md bg-[#F1F5F9]">#{{ article.category|replace(' ', '') }}</span>
+            <span class="px-2.5 py-1 rounded-md bg-[#F1F5F9]">#ResonanceJournal</span>
+          </div>
+        </div>
+
+        <!-- Related Calculators & Related Articles Grid -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {% if random_calculators %}
+            <div class="bg-white rounded-2xl border border-[#EEF0F4] p-5 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.05)]">
+              <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#10B981]">
+                PAIR WITH A CALCULATOR
+              </p>
+              <h2 class="mt-1 text-base font-extrabold text-[#0B1120] mb-3">
+                Related Tools
+              </h2>
+              <div class="divide-y divide-[#F1F5F9]">
+                {% for calc in random_calculators %}
+                  <a href="{{ url_for('calculators.show', calculatorname=calc.slug) }}" class="py-2.5 flex items-center justify-between group">
+                    <div>
+                      <span class="block text-xs font-bold text-[#111827] group-hover:text-[#10B981] transition-colors">
+                        {{ calc.name }}
+                      </span>
+                      <span class="block text-[11px] text-[#6B7280]">
+                        {{ calc.category }}
+                      </span>
+                    </div>
+                    <span class="text-xs text-[#9CA3AF] group-hover:translate-x-0.5 transition-transform">&rsaquo;</span>
+                  </a>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          {% if related_articles %}
+            <div class="bg-white rounded-2xl border border-[#EEF0F4] p-5 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.05)]">
+              <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#10B981]">
+                CONTINUE READING
+              </p>
+              <h2 class="mt-1 text-base font-extrabold text-[#0B1120] mb-3">
+                More Journal Articles
+              </h2>
+              <div class="divide-y divide-[#F1F5F9]">
+                {% for rel in related_articles %}
+                  <a href="{{ url_for('blog.article', article_id=rel.id) }}" class="py-2.5 flex items-center justify-between gap-2 group">
+                    <div>
+                      <span class="block text-xs font-bold text-[#111827] group-hover:text-[#10B981] transition-colors leading-snug">
+                        {{ rel.title }}
+                      </span>
+                      <span class="block text-[11px] text-[#9CA3AF] mt-0.5">
+                        {{ rel.read_time }}
+                      </span>
+                    </div>
+                    <span class="text-xs text-[#9CA3AF] group-hover:translate-x-0.5 transition-transform shrink-0">&rsaquo;</span>
+                  </a>
+                {% endfor %}
+              </div>
+              <a href="{{ url_for('blog.index') }}"
+                 class="mt-4 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E5E7EB] text-xs font-bold text-[#111827] transition-colors">
+                Back to Journal
+              </a>
+            </div>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
 
   </div>
 </article>
