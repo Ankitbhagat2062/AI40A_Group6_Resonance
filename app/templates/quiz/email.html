@@ -1,0 +1,111 @@
+<!-- templates/quiz/result.html -->
+{% extends "base.html" %}
+{% block title %}Your Breed Match Report — Resonance{% endblock %}
+
+{% block content %}
+{% set has_sent_email = quiz_result.email_sent or (form.recipient_email.data and form.recipient_email.data|trim != '') %}
+{% set show_form_initially = (not has_sent_email) or (form.recipient_name.errors or form.recipient_email.errors) %}
+
+<section class="w-full min-h-[calc(100vh-20rem)] bg-[#FAFBFD] py-10 sm:py-14 lg:py-10">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    {% if not has_sent_email %} 
+    <div>
+      <!-- Top Completion Progress Bar -->
+      <div class="max-w-3xl mx-auto mb-8 sm:mb-10">
+        <div class="flex items-center justify-between gap-4 text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] mb-2">
+          <span class="text-[#10B981]">ANALYSIS COMPLETE</span>
+          <span class="inline-flex items-center gap-1 text-[#10B981] tabular-nums">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+            </svg>
+            <span>100%</span>
+          </span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-[#E5E7EB] overflow-hidden">
+          <div class="h-full w-full rounded-full bg-[#19C48A]"></div>
+        </div>
+      </div>
+  
+      <!-- Main Match Found Hero Card -->
+      <div class="max-w-3xl mx-auto rounded-3xl bg-white border border-[#EEF0F4] shadow-[0_14px_38px_-12px_rgba(15,23,42,0.08)] overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
+  
+          <!-- Left Visual Panel: Golden Dog Photo + Search Badge + Pill -->
+          <div class="relative md:col-span-5 min-h-[260px] sm:min-h-[300px] md:min-h-[360px] bg-[#1F1A14] overflow-hidden flex items-center justify-center p-6">
+            <img
+              src="https://res.cloudinary.com/hei44wyw/image/upload/v1797044882/about-bg.png"
+              alt="{{ quiz_result.top_3[0].name }} match preview"
+              class="absolute inset-0 w-full h-full object-cover object-center opacity-85"
+            />
+            <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-black/35 via-black/15 to-black/10"></div>
+  
+            <!-- Top-Right Yellow Star Badge -->
+            <div aria-hidden="true" class="relative z-10 self-start ml-auto -mt-1 -mr-1 w-7 h-7 rounded-full bg-[#FACC15] text-white shadow-sm flex items-center justify-center">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+              </svg>
+            </div>
+  
+            <!-- Center Frosted Magnifying Glass Circle + Pill -->
+            <div class="absolute inset-0 z-10 flex flex-col items-center justify-center px-4 pointer-events-none">
+              <div class="w-16 h-16 rounded-full bg-white/75 backdrop-blur-md border border-white/80 shadow-md flex items-center justify-center text-[#10B981]">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m16 16 4.5 4.5" />
+                </svg>
+              </div>
+              <span class="mt-3 inline-block px-3.5 py-1 rounded-full bg-white/95 text-[#111827] text-[11px] font-bold shadow-xs">
+                Matching Profiles Found...
+              </span>
+            </div>
+          </div>
+  
+          <!-- Right Content Panel -->
+          <div class="md:col-span-7 p-6 sm:p-8 lg:p-9 flex flex-col justify-center text-left">
+            <div class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] text-[10.5px] font-bold uppercase tracking-[0.08em]">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M12 17.25h.008v.008H12v-.008Z" />
+              </svg>
+              <span>PERFECT MATCH FOUND</span>
+            </div>
+  
+            <h1 class="mt-3.5 text-3xl sm:text-[34px] font-extrabold tracking-tight leading-[1.14] text-[#0B1120]">
+              We've found your perfect matches!
+            </h1>
+  
+            <p class="mt-3 text-xs sm:text-[14px] leading-relaxed text-[#6B7280]">
+              {{ quiz_result.report_summary }} We've analyzed your lifestyle and found <strong class="font-bold text-[#111827]">{{ quiz_result.top_3|length }} breeds</strong> that fit you{% if quiz_result.top_3 %} — led by <strong class="font-bold text-[#111827]">{{ quiz_result.top_3[0].name }} ({{ quiz_result.top_3[0].score }}%)</strong>{% endif %}.
+            </p>
+  
+            <!-- Primary CTA Button: "See My Results ->" -->
+            <div class="mt-6">
+              <button
+                type="button"
+                id="see-my-results-btn"
+                onclick="openResultGate()"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-[#FACC15] hover:bg-[#FDE047] active:scale-[0.98] text-sm font-extrabold text-[#0B1120] shadow-[0_10px_24px_-6px_rgba(250,204,21,0.65)] transition-all duration-200 cursor-pointer"
+              >
+                <span>See My Results</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
+            </div>
+  
+            <p class="mt-3 inline-flex items-center gap-1.5 text-[11px] text-[#9CA3AF]">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+              </svg>
+              <span>Free and instant access to your report</span>
+            </p>
+          </div>
+  
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+ <script src="{{ url_for('static', filename='js/quiz/email.js') }}"></script>
+{% endblock %}
