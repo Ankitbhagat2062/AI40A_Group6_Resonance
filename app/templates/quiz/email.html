@@ -1,0 +1,33 @@
+<!-- templates/quiz/result.html -->
+{% extends "base.html" %}
+{% block title %}Your Breed Match Report — Resonance{% endblock %}
+
+{% block content %}
+{% set has_sent_email = quiz_result.email_sent or (form.recipient_email.data and form.recipient_email.data|trim != '') %}
+{% set show_form_initially = (not has_sent_email) or (form.recipient_name.errors or form.recipient_email.errors) %}
+
+<section class="w-full min-h-[calc(100vh-20rem)] bg-[#FAFBFD] py-10 sm:py-14 lg:py-10">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    {% if not has_sent_email %} 
+    <div>
+      <!-- Top Completion Progress Bar -->
+      <div class="max-w-3xl mx-auto mb-8 sm:mb-10">
+        <div class="flex items-center justify-between gap-4 text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] mb-2">
+          <span class="text-[#10B981]">ANALYSIS COMPLETE</span>
+          <span class="inline-flex items-center gap-1 text-[#10B981] tabular-nums">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+            </svg>
+            <span>100%</span>
+          </span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-[#E5E7EB] overflow-hidden">
+          <div class="h-full w-full rounded-full bg-[#19C48A]"></div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+ <script src="{{ url_for('static', filename='js/quiz/email.js') }}"></script>
+{% endblock %}
