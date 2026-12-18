@@ -71,6 +71,27 @@ class Database:
                 raise
             finally:
                 conn.close()
+    
+    def _adapt_query(self, query: str) -> str:
+        if self.backend == "sqlite":
+            return query.replace("%s", "?")
+        return query
+    
+    def fetch_one(self, query: str, params=()):
+        adapted = self._adapt_query(query)
+        with self.get_connection() as conn:
+            cur = conn.cursor()
+            cur.execute(adapted, params)
+            row = cur.fetchone()
+            if row is None:
+                return None
+            return dict(row)
 
-
+    def execute(self, query: str, params=()):
+        adapted = self._adapt_query(query)
+        with self.get_connection() as conn:
+            cur = conn.cursor()
+            cur.execute(adapted, params)
+            return cur.lastrowid
+      
 db = Database()

@@ -1,8 +1,9 @@
 from flask import Flask, abort
 from flask_wtf.csrf import CSRFProtect
-from config import Config
 from app.controllers.base_controller import BaseController
-
+from app.database import db
+from config import Config
+from app.auth import load_current_user
 csrf = CSRFProtect()
 
 
@@ -16,6 +17,11 @@ def create_app(config_class=Config):
     app.config.from_object(config_class)
 
     csrf.init_app(app)
+    db.configure(app.config)
+
+    @app.before_request
+    def attach_user():
+        load_current_user()
 
 
     # Custom error handlers (403, 404, 500)
