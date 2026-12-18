@@ -1,0 +1,191 @@
+<!-- templates/calculators/dogname.html -->
+{% extends "base.html" %}
+{% block title %}Dog Name Generator — Resonance{% endblock %}
+
+{% block content %}
+{% set cur_style = (inputs.style if inputs is defined and inputs.style else 'all') %}
+{% set cur_gender = (inputs.gender if inputs is defined and inputs.gender else 'all') %}
+{% set cur_coat = (inputs.coat if inputs is defined and inputs.coat else 'any') %}
+
+{% set fallback_names = [
+  {'name': 'Cooper', 'style': 'classic', 'gender': 'male', 'coat': 'golden', 'meaning': 'Barrel maker · Friendly, classic, and easy to call.'},
+  {'name': 'Daisy', 'style': 'playful', 'gender': 'female', 'coat': 'white', 'meaning': 'Day’s eye · Cheerful, bright, and energetic.'},
+  {'name': 'Waffles', 'style': 'playful', 'gender': 'unisex', 'coat': 'golden', 'meaning': 'Sweet & quirky · Fun, lighthearted, and memorable.'},
+  {'name': 'Brutus', 'style': 'classic', 'gender': 'male', 'coat': 'black', 'meaning': 'Strong & steady · Bold, confident, and grounded.'},
+  {'name': 'Zephyr', 'style': 'nordic', 'gender': 'unisex', 'coat': 'merle', 'meaning': 'West breeze · Crisp, breezy, and distinctive.'},
+  {'name': 'Willow', 'style': 'nature', 'gender': 'female', 'coat': 'golden', 'meaning': 'Graceful tree · Gentle, adaptable, and organic.'},
+  {'name': 'Charlie', 'style': 'literary', 'gender': 'unisex', 'coat': 'golden', 'meaning': 'Free spirit · Warm, classic, and approachable.'},
+  {'name': 'Penny', 'style': 'literary', 'gender': 'female', 'coat': 'golden', 'meaning': 'Copper coin · Sweet, timeless, and crisp.'}
+] %}
+
+{% set display_names = (result.names if result is defined and result and result.names else fallback_names) %}
+{% set display_coat_note = (result.coat_note if result is defined and result and result.coat_note else 'Curated names matched to your chosen style, gender, and coat tone.') %}
+
+<div class="w-full bg-gradient-to-b from-[#EBFBF3] via-[#F6FCF9] to-[#FAFBFD] text-[#111827] pb-16 sm:pb-24">
+
+  <!-- 1. Top Badge, Title & Subtitle -->
+  <header class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-9 sm:pt-12 pb-8 text-center">
+    <div class="mb-4 flex items-center justify-between gap-4 text-xs">
+      <a href="{{ url_for('calculators.home') }}"
+         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 hover:bg-white text-[#111827] font-semibold border border-[#D1FAE5] transition-colors">
+        <span>&larr; All Calculators</span>
+      </a>
+      {% if calc is defined and calc.name %}
+        <span class="px-3 py-1 rounded-full bg-white text-[#15803D] font-bold text-[10.5px] border border-[#D1FAE5] shadow-2xs">
+          &#10024; Curated Name Studio
+        </span>
+      {% endif %}
+    </div>
+
+    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-[#15803D] text-[11px] font-bold border border-[#D1FAE5] shadow-2xs">
+      <span>&#10024;</span>
+      <span>AI-Powered Generator</span>
+    </span>
+
+    <h1 class="mt-4 text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.1] text-[#0B1120]">
+      Dog Name <span class="text-[#22C55E]">Generator</span>
+    </h1>
+
+    <p class="mt-3 text-xs sm:text-[15px] leading-relaxed text-[#6B7280] max-w-lg mx-auto">
+      Find the perfect name for your new best friend. Whether you want something cute, funny, tough, or classic, we've got you covered.
+    </p>
+  </header>
+
+  <!-- 2. Centered Interactive Generator Card (Controls Left + Puppy Showcase Right) -->
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-white border border-[#EEF0F4] shadow-[0_18px_45px_-14px_rgba(15,23,42,0.09)] p-6 sm:p-8">
+      <form id="dog-name-form" method="post" action="{{ url_for('calculators.show', calculatorname='dogname') }}" class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+        <!-- Left Form Controls -->
+        <div class="lg:col-span-7 space-y-5">
+
+          <!-- GENDER Segmented Control (Preserves backend "gender" field) -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#6B7280]">GENDER</span>
+              <label for="gender" class="sr-only">Name Style</label>
+              <select id="gender" name="gender" class="sr-only">
+                <option value="all" {% if cur_gender == 'all' %}selected{% endif %}>Any</option>
+                <option value="female" {% if cur_gender == 'female' %}selected{% endif %}>Female</option>
+                <option value="male" {% if cur_gender == 'male' %}selected{% endif %}>Male</option>
+                <option value="unisex" {% if cur_gender == 'unisex' %}selected{% endif %}>Unisex</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 p-1 rounded-xl bg-[#F3F4F6]">
+              <button type="button" data-gender-btn="all"
+                      class="gender-pill py-2 px-2 rounded-lg text-xs font-bold transition-all cursor-pointer {{ 'bg-white text-[#111827] shadow-2xs' if cur_gender == 'all' else 'text-[#6B7280] hover:text-[#111827]' }}">
+                Any
+              </button>
+              <button type="button" data-gender-btn="male"
+                      class="gender-pill py-2 px-2 rounded-lg text-xs font-semibold transition-all cursor-pointer {{ 'bg-white text-[#111827] shadow-2xs' if cur_gender == 'male' else 'text-[#6B7280] hover:text-[#111827]' }}">
+                Male
+              </button>
+              <button type="button" data-gender-btn="female"
+                      class="gender-pill py-2 px-2 rounded-lg text-xs font-semibold transition-all cursor-pointer {{ 'bg-white text-[#111827] shadow-2xs' if cur_gender == 'female' else 'text-[#6B7280] hover:text-[#111827]' }}">
+                Female
+              </button>
+              <button type="button" data-gender-btn="unisex"
+                      class="gender-pill py-2 px-2 rounded-lg text-xs font-semibold transition-all cursor-pointer {{ 'bg-white text-[#111827] shadow-2xs' if cur_gender == 'unisex' else 'text-[#6B7280] hover:text-[#111827]' }}">
+                Unisex
+              </button>
+            </div>
+          </div>
+
+          <!-- STYLE & VIBE Pills (Preserves backend "style" field: all, nature, classic, literary, playful, nordic) -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#6B7280]">STYLE &amp; VIBE</span>
+              <label for="style" class="sr-only">Naming Heritage</label>
+              <select id="style" name="style" class="sr-only">
+                <option value="all" {% if cur_style == 'all' %}selected{% endif %}>All Collections</option>
+                <option value="playful" {% if cur_style == 'playful' %}selected{% endif %}>Playful &amp; Bright</option>
+                <option value="nature" {% if cur_style == 'nature' %}selected{% endif %}>Botanical &amp; Woodland</option>
+                <option value="classic" {% if cur_style == 'classic' %}selected{% endif %}>Classic Heritage</option>
+                <option value="literary" {% if cur_style == 'literary' %}selected{% endif %}>Literary</option>
+                <option value="nordic" {% if cur_style == 'nordic' %}selected{% endif %}>Nordic Minimalist</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-style-btn="playful"
+                      class="style-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer {{ 'bg-[#FCE7F3] text-[#DB2777] border-[#F9A8D4] ring-2 ring-[#F472B6]/30' if cur_style == 'playful' else 'bg-[#FDF2F8] text-[#DB2777] border-[#FCE7F3] hover:border-[#F9A8D4]' }}">
+                Playful
+              </button>
+              <button type="button" data-style-btn="nature"
+                      class="style-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer {{ 'bg-[#DCFCE7] text-[#15803D] border-[#86EFAC] ring-2 ring-[#4ADE80]/30' if cur_style == 'nature' else 'bg-[#F0FDF4] text-[#15803D] border-[#DCFCE7] hover:border-[#86EFAC]' }}">
+                Nature
+              </button>
+              <button type="button" data-style-btn="classic"
+                      class="style-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer {{ 'bg-[#DBEAFE] text-[#1D4ED8] border-[#93C5FD] ring-2 ring-[#60A5FA]/30' if cur_style == 'classic' else 'bg-[#EFF6FF] text-[#1D4ED8] border-[#DBEAFE] hover:border-[#93C5FD]' }}">
+                Classic
+              </button>
+              <button type="button" data-style-btn="literary"
+                      class="style-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer {{ 'bg-[#FEF3C7] text-[#B45309] border-[#FCD34D] ring-2 ring-[#FBBF24]/30' if cur_style == 'literary' else 'bg-[#FFFBEB] text-[#B45309] border-[#FEF3C7] hover:border-[#FCD34D]' }}">
+                Literary
+              </button>
+              <button type="button" data-style-btn="nordic"
+                      class="style-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer {{ 'bg-[#EDE9FE] text-[#6D28D9] border-[#C4B5FD] ring-2 ring-[#A78BFA]/30' if cur_style == 'nordic' else 'bg-[#F5F3FF] text-[#6D28D9] border-[#EDE9FE] hover:border-[#C4B5FD]' }}">
+                Nordic
+              </button>
+              <button type="button" data-style-btn="all"
+                      class="style-pill px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer {{ 'bg-[#E2E8F0] text-[#0F172A] border-[#94A3B8] ring-2 ring-[#64748B]/20' if cur_style == 'all' else 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:border-[#CBD5E1]' }}">
+                All Vibes
+              </button>
+            </div>
+          </div>
+
+          <!-- COAT TONE / BREED (Preserves backend "coat" field: any, golden, black, white, merle) -->
+          <div>
+            <label for="coat" class="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#6B7280] mb-2">
+              COAT TONE (OPTIONAL)
+            </label>
+            <select
+              id="coat"
+              name="coat"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E5E7EB] focus:border-[#22C55E] focus:ring-2 focus:ring-[#22C55E]/25 text-xs font-semibold text-[#111827] focus:outline-none transition-all"
+            >
+              <option value="any" {% if cur_coat == 'any' %}selected{% endif %}>Any Coat</option>
+              <option value="golden" {% if cur_coat == 'golden' %}selected{% endif %}>Golden / Amber (Retriever, Corgi)</option>
+              <option value="black" {% if cur_coat == 'black' %}selected{% endif %}>Black / Dark Brindle (Labrador, Shepherd)</option>
+              <option value="white" {% if cur_coat == 'white' %}selected{% endif %}>Cream / White (Samoyed, Poodle)</option>
+              <option value="merle" {% if cur_coat == 'merle' %}selected{% endif %}>Merle / Spotted (Aussie, Dalmatian)</option>
+            </select>
+          </div>
+
+          <!-- Primary Green Generate Button -->
+          <button
+            type="submit"
+            class="w-full py-3 px-6 rounded-xl bg-[#34D399] hover:bg-[#10B981] active:scale-[0.99] text-xs sm:text-sm font-bold text-white shadow-[0_10px_22px_-6px_rgba(16,185,129,0.5)] inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+          >
+            <span>&#9889;</span>
+            <span>Generate Names</span>
+          </button>
+        </div>
+
+        <!-- Right Visual Preview Box with Floating Name Pills -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl bg-[#F8FAFC] border border-[#F1F5F9] min-h-[250px] sm:min-h-[285px] flex items-center justify-center p-6">
+
+            <!-- Top-Left Floating Pill -->
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white border border-[#EEF0F4] text-[11px] font-bold text-[#10B981] shadow-xs">
+              {{ display_names[0].name if display_names else 'Bella!' }}
+            </span>
+
+            <!-- Center Circular Puppy Image -->
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden ring-4 ring-white shadow-md bg-[#E2E8F0]">
+              <img
+                src="{{ url_for('static', filename='images/puppy.png') }}"
+                alt="Happy puppy waiting for a name"
+                class="w-full h-full object-cover object-center"
+              />
+            </div>
+
+            <!-- Bottom-Right Floating Pill -->
+            <span class="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-white border border-[#EEF0F4] text-[11px] font-bold text-[#3B82F6] shadow-xs">
+              {{ display_names[1].name if display_names|length > 1 else 'Max!' }}
+            </span>
+
+          </div>
+        
