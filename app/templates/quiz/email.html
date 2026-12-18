@@ -45,9 +45,7 @@
                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
               </svg>
             </div>
-
-           
-
+  
             <!-- Center Frosted Magnifying Glass Circle + Pill -->
             <div class="absolute inset-0 z-10 flex flex-col items-center justify-center px-4 pointer-events-none">
               <div class="w-16 h-16 rounded-full bg-white/75 backdrop-blur-md border border-white/80 shadow-md flex items-center justify-center text-[#10B981]">
@@ -105,10 +103,93 @@
   
         </div>
       </div>
+  
+      <!-- Bottom 3 Metric Summary Cards -->
+      <div class="max-w-3xl mx-auto mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-white border border-[#EEF0F4] px-5 py-4 text-center shadow-[0_6px_20px_-8px_rgba(15,23,42,0.05)]">
+          <p class="text-[11px] font-medium text-[#6B7280]">Environment Fit</p>
+          <p class="mt-1 text-base sm:text-lg font-extrabold text-[#10B981] tabular-nums">
+            {{ quiz_result.top_3[0].score }}% Match
+          </p>
+        </div>
+  
+        <div class="rounded-2xl bg-white border border-[#EEF0F4] px-5 py-4 text-center shadow-[0_6px_20px_-8px_rgba(15,23,42,0.05)]">
+          <p class="text-[11px] font-medium text-[#6B7280]">Top Breed Size</p>
+          <p class="mt-1 text-base sm:text-lg font-extrabold text-[#10B981]">
+            {{ quiz_result.top_3[0].size }}
+          </p>
+        </div>
+  
+        <div class="rounded-2xl bg-white border border-[#EEF0F4] px-5 py-4 text-center shadow-[0_6px_20px_-8px_rgba(15,23,42,0.05)]">
+          <p class="text-[11px] font-medium text-[#6B7280]">Lifespan &amp; Weight</p>
+          <p class="mt-1 text-sm sm:text-base font-extrabold text-[#10B981] tabular-nums">
+            {{ quiz_result.top_3[0].lifespan }} &middot; {{ quiz_result.top_3[0].weight_range }}
+          </p>
+        </div>
+      </div>
     </div>
     {% endif %}
-  </div>
-</section>
- <script src="{{ url_for('static', filename='js/quiz/email.js') }}"></script>
-{% endblock %}
+    <!-- Interactive Choice / Email Form Panel (Shown when "See My Results" is clicked or when returning with existing email/errors) -->
+    <div id="result-access-panel" class="max-w-3xl mx-auto mt-8 {{ 'block' if (has_sent_email or show_form_initially) else 'hidden' }}">
+      <div class="rounded-3xl bg-white border border-[#EEF0F4] p-6 sm:p-8 shadow-[0_14px_38px_-12px_rgba(15,23,42,0.08)]">
 
+        {% if has_sent_email %}
+          <!-- Returning / Already Sent Result State -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#F1F5F9]">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] text-[11px] font-bold">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                </svg>
+                <span>Report Already Sent</span>
+              </span>
+              <h2 class="mt-2 text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B1120]">
+                {% if form.recipient_name.data %}
+                  {{ form.recipient_name.data }}, your result was already sent
+                {% else %}
+                  Your result was already sent to your email
+                {% endif %}
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm text-[#6B7280]">
+                {% if form.recipient_email.data %}
+                  Sent to <strong class="font-semibold text-[#111827]">{{ form.recipient_email.data }}</strong>.
+                {% endif %}
+                Status: <span class="font-semibold text-[#10B981]">{{ quiz_result.email_status }}</span>
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onclick="revealResultsOnPage()"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#10B981] hover:bg-[#059669] active:scale-[0.98] text-xs sm:text-sm font-bold text-white transition-all cursor-pointer"
+              >
+                <span>See Result on Page</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                onclick="toggleEmailForm()"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E5E7EB] text-xs sm:text-sm font-bold text-[#111827] transition-all cursor-pointer"
+              >
+                <span>Send Again</span>
+              </button>
+            </div>
+          </div>
+        {% else %}
+          <!-- First-Time Prompt: View on Page or Email Report -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#F1F5F9]">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.1em] text-[#10B981]">
+                Get Your Full Report
+              </p>
+              <h2 class="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B1120]">
+                Email your report or view it right here
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm text-[#6B7280]">
+                Enter your name and email below to send the full compatibility report, or view it immediately on this page.
+              </p>
+            </div>
