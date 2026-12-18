@@ -240,5 +240,53 @@ def calculate_puppy_weight(age_weeks: int, current_weight_lbs: float, size_class
         "checkpoints": checkpoints,
     }
 
+def calculate_dog_pregnancy(breeding_date_str: str) -> dict:
+    """Calculate 63-day canine gestation schedule and trimester milestones."""
+    try:
+        breeding_date = datetime.strptime(breeding_date_str.strip(), "%Y-%m-%d").date()
+    except Exception:
+        breeding_date = datetime.utcnow().date() - timedelta(days=21)
+
+    today = datetime.utcnow().date()
+    gestation_day = (today - breeding_date).days
+    due_date = breeding_date + timedelta(days=63)
+    window_start = breeding_date + timedelta(days=58)
+    window_end = breeding_date + timedelta(days=65)
+
+    if gestation_day < 0:
+        trimester = "Pre-Breeding"
+    elif gestation_day <= 21:
+        trimester = "First Trimester (Days 1–21)"
+    elif gestation_day <= 42:
+        trimester = "Second Trimester (Days 22–42)"
+    elif gestation_day <= 65:
+        trimester = "Third Trimester (Days 43–63)"
+    else:
+        trimester = "Post-Whelping Window"
+
+    milestones = [
+        {"day": 14, "date": (breeding_date + timedelta(days=14)).strftime("%b %d, %Y"), "title": "Embryo Implantation", "note": "Keep exercise gentle and avoid sudden dietary shifts."},
+        {"day": 28, "date": (breeding_date + timedelta(days=28)).strftime("%b %d, %Y"), "title": "Veterinary Ultrasound", "note": "Earliest reliable scan to confirm fetal heartbeats."},
+        {"day": 42, "date": (breeding_date + timedelta(days=42)).strftime("%b %d, %Y"), "title": "Calorie Increase (+25%)", "note": "Transition gradually toward high-protein puppy/gestation rations."},
+        {"day": 55, "date": (breeding_date + timedelta(days=55)).strftime("%b %d, %Y"), "title": "Radiograph Puppy Count", "note": "Veterinary X-ray reveals mineralized skeletons for safe delivery planning."},
+        {"day": 61, "date": (breeding_date + timedelta(days=61)).strftime("%b %d, %Y"), "title": "Whelping Box & Temp Checks", "note": "A rectal temperature drop below 99°F typically signals labor within 24 hours."},
+        {"day": 63, "date": due_date.strftime("%b %d, %Y"), "title": "Expected Whelping Date", "note": "Normal canine delivery window spans days 58 to 65."},
+    ]
+
+    progress_pct = max(0, min(100, round((gestation_day / 63.0) * 100)))
+
+    return {
+        "breeding_date": breeding_date.strftime("%b %d, %Y"),
+        "breeding_iso": breeding_date.strftime("%Y-%m-%d"),
+        "due_date": due_date.strftime("%b %d, %Y"),
+        "window_start": window_start.strftime("%b %d"),
+        "window_end": window_end.strftime("%b %d, %Y"),
+        "gestation_day": gestation_day,
+        "days_remaining": max(0, 63 - gestation_day),
+        "progress_pct": progress_pct,
+        "trimester": trimester,
+        "calorie_multiplier": "1.35× maintenance" if gestation_day >= 42 else "1.0× maintenance",
+        "milestones": milestones,
+    }
 
 
