@@ -103,6 +103,30 @@
   
         </div>
       </div>
+
+       <!-- Bottom 3 Metric Summary Cards -->
+      <div class="max-w-3xl mx-auto mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-white border border-[#EEF0F4] px-5 py-4 text-center shadow-[0_6px_20px_-8px_rgba(15,23,42,0.05)]">
+          <p class="text-[11px] font-medium text-[#6B7280]">Environment Fit</p>
+          <p class="mt-1 text-base sm:text-lg font-extrabold text-[#10B981] tabular-nums">
+            {{ quiz_result.top_3[0].score }}% Match
+          </p>
+        </div>
+  
+        <div class="rounded-2xl bg-white border border-[#EEF0F4] px-5 py-4 text-center shadow-[0_6px_20px_-8px_rgba(15,23,42,0.05)]">
+          <p class="text-[11px] font-medium text-[#6B7280]">Top Breed Size</p>
+          <p class="mt-1 text-base sm:text-lg font-extrabold text-[#10B981]">
+            {{ quiz_result.top_3[0].size }}
+          </p>
+        </div>
+  
+        <div class="rounded-2xl bg-white border border-[#EEF0F4] px-5 py-4 text-center shadow-[0_6px_20px_-8px_rgba(15,23,42,0.05)]">
+          <p class="text-[11px] font-medium text-[#6B7280]">Lifespan &amp; Weight</p>
+          <p class="mt-1 text-sm sm:text-base font-extrabold text-[#10B981] tabular-nums">
+            {{ quiz_result.top_3[0].lifespan }} &middot; {{ quiz_result.top_3[0].weight_range }}
+          </p>
+        </div>
+      </div>
     </div>
     {% endif %}
   </div>
