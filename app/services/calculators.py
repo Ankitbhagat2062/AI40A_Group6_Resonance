@@ -208,3 +208,37 @@ def calculate_dog_growth(age_weeks: int, current_weight_lbs: float, size_class: 
         "weeks_to_closure": weeks_to_closure,
         "phase": phase,
     }
+
+def calculate_puppy_weight(age_weeks: int, current_weight_lbs: float, size_class: str = "medium") -> dict:
+    """Predict adult weight range with 12w, 24w, and 52w weight checkpoints."""
+    growth = calculate_dog_growth(age_weeks, current_weight_lbs, size_class)
+    est = growth["projected_adult_lbs"]
+    low = round(est * 0.92, 1)
+    high = round(est * 1.08, 1)
+
+    checkpoints = []
+    for wk in (12, 24, 36, 52):
+        # Compute fraction at checkpoint week
+        full_weeks = {"toy": 36, "small": 42, "medium": 52, "large": 68, "giant": 84}.get(size_class, 52)
+        frac = 1.0 / (1.0 + math.exp(-0.11 * (wk - full_weeks * 0.42)))
+        if wk >= full_weeks:
+            frac = 1.0
+        checkpoints.append({
+            "week": wk,
+            "weight_lbs": round(est * frac, 1),
+            "weight_kg": round(est * frac * 0.453592, 1),
+            "percent": round(frac * 100),
+        })
+
+    return {
+        "estimated_lbs": est,
+        "estimated_kg": round(est * 0.453592, 1),
+        "range_low_lbs": low,
+        "range_high_lbs": high,
+        "maturity_percent": growth["maturity_percent"],
+        "size_label": growth["size_label"],
+        "checkpoints": checkpoints,
+    }
+
+
+
