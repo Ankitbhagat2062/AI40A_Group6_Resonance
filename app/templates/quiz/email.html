@@ -133,7 +133,7 @@
     <div id="result-access-panel" class="max-w-3xl mx-auto mt-8 {{ 'block' if (has_sent_email or show_form_initially) else 'hidden' }}">
       <div class="rounded-3xl bg-white border border-[#EEF0F4] p-6 sm:p-8 shadow-[0_14px_38px_-12px_rgba(15,23,42,0.08)]">
           
-        {% if has_sent_email %}
+          {% if has_sent_email %}
              <!-- Returning / Already Sent Result State -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#F1F5F9]">
               <div>
@@ -180,8 +180,28 @@
               </div>
             </div>
           {% else %}
-              <!-- First-Time Prompt: View on Page or Email Report -->
+            <!-- First-Time Prompt: View on Page or Email Report -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#F1F5F9]">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-[0.1em] text-[#10B981]">
+                  Get Your Full Report
+                </p>
+                <h2 class="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B1120]">
+                  Email your report or view it right here
+                </h2>
+                <p class="mt-1 text-xs sm:text-sm text-[#6B7280]">
+                  Enter your name and email below to send the full compatibility report, or view it immediately on this page.
+                </p>
+              </div>
 
+              <button
+                type="button"
+                onclick="revealResultsOnPage()"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F1FAF7] hover:bg-[#DCFCE7] border border-[#BBF7D0] text-xs sm:text-sm font-bold text-[#047857] transition-colors shrink-0 cursor-pointer"
+              >
+                <span>View on Page Instead</span>
+              </button>
+            </div>
           {% endif %}
       </div>
     </div>
