@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Admin Overview — Resonance{% endblock %}
+
+{% block content %}
+<div class="w-full bg-gradient-to-b from-[#EBFBF3] via-[#F7FCFA] to-[#FAFBFD] text-[#111827] pb-16 sm:pb-24">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] text-[10px] font-bold uppercase tracking-[0.1em]">
+          ADMIN HOME
+        </span>
+        <h1 class="mt-2.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B1120]">
+          Resonance <span class="text-[#10B981]">Admin Overview</span>
+        </h1>
+        <p class="mt-1.5 text-xs sm:text-sm text-[#6B7280]">
+          General platform snapshot and quick navigation to dedicated admin tools.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a href="{{ url_for('users.analytics') }}" class="px-4 py-2 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white text-xs font-bold">
+          Analytics &amp; Charts
+        </a>
+        <a href="{{ url_for('users.list_users') }}" class="px-4 py-2 rounded-xl bg-white hover:bg-[#F8FAFC] text-[#111827] text-xs font-bold border border-[#E5E7EB]">
+          Users ({{ counts.total_users }})
+        </a>
+        <a href="{{ url_for('users.blog_list') }}" class="px-4 py-2 rounded-xl bg-white hover:bg-[#F8FAFC] text-[#111827] text-xs font-bold border border-[#E5E7EB]">
+          Manage Blogs
+        </a>
+        <a href="{{ url_for('users.create_page') }}" class="px-4 py-2 rounded-xl bg-white hover:bg-[#F8FAFC] text-[#111827] text-xs font-bold border border-[#E5E7EB]">
+          + Create Blog
+        </a>
+      </div>
+    </div>
+
+  </section>
+</div>
+{% endblock %}
