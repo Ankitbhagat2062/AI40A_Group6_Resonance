@@ -32,6 +32,30 @@
       </div>
     </div>
 
+    <!-- Overall Counts -->
+    <div class="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-3.5">
+      <div class="rounded-2xl bg-white border border-[#EEF0F4] p-4">
+        <p class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#9CA3AF]">TOTAL USERS</p>
+        <p class="mt-1 text-2xl font-extrabold text-[#0B1120] tabular-nums">{{ counts.total_users }}</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-[#EEF0F4] p-4">
+        <p class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#9CA3AF]">ACTIVITY EVENTS</p>
+        <p class="mt-1 text-2xl font-extrabold text-[#10B981] tabular-nums">{{ counts.total_activities }}</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-[#EEF0F4] p-4">
+        <p class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#9CA3AF]">DOG RECORDS</p>
+        <p class="mt-1 text-2xl font-extrabold text-[#0B1120] tabular-nums">{{ counts.total_dogs }}</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-[#EEF0F4] p-4">
+        <p class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#9CA3AF]">QUIZ RUNS</p>
+        <p class="mt-1 text-2xl font-extrabold text-[#0B1120] tabular-nums">{{ counts.total_quizzes }}</p>
+      </div>
+      <div class="rounded-2xl bg-white border border-[#EEF0F4] p-4 col-span-2 sm:col-span-1">
+        <p class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#9CA3AF]">CONTACT MESSAGES</p>
+        <p class="mt-1 text-2xl font-extrabold text-[#0B1120] tabular-nums">{{ counts.total_messages }}</p>
+      </div>
+    </div>
+
   </section>
 </div>
 {% endblock %}
