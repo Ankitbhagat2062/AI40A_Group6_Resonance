@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from contextlib import contextmanager
 from typing import Any
 from cryptography.fernet import Fernet
-
+from werkzeug.security import generate_password_hash
 
 class Database:
     """Database connection manager supporting PyMySQL (MySQL) and SQLite fallback."""
@@ -93,5 +93,146 @@ class Database:
             cur = conn.cursor()
             cur.execute(adapted, params)
             return cur.lastrowid
-      
+
+    def init_schema(self):
+        """Initialize database tables and seed baseline editorial/demo data."""
+        if self.backend == "mysql":
+            id_col = "INT AUTO_INCREMENT PRIMARY KEY"
+            ts_default = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
+        else:
+            id_col = "INTEGER PRIMARY KEY AUTOINCREMENT"
+            ts_default = "DATETIME DEFAULT CURRENT_TIMESTAMP"
+
+        statements = [
+            f"""
+            CREATE TABLE IF NOT EXISTS users (
+                id {id_col},
+                name VARCHAR(120) NOT NULL,
+                email VARCHAR(190) NOT NULL UNIQUE,
+                password_hash VARCHAR(255) NOT NULL,
+                role VARCHAR(32) NOT NULL DEFAULT 'user',
+                bio TEXT DEFAULT '',
+                favorite_breed VARCHAR(120) DEFAULT '',
+                created_at {ts_default}
+            )
+            """,
+            f"""
+            CREATE TABLE IF NOT EXISTS dog_records (
+                id {id_col},
+                user_id INTEGER NOT NULL,
+                dog_name VARCHAR(120) NOT NULL,
+                breed VARCHAR(120) NOT NULL DEFAULT '',
+                age_months INTEGER NOT NULL DEFAULT 12,
+                weight_lbs REAL NOT NULL DEFAULT 30.0,
+                notes TEXT DEFAULT '',
+                created_at {ts_default},
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+            )
+            """,
+            f"""
+            CREATE TABLE IF NOT EXISTS activity_logs (
+                id {id_col},
+                user_id INTEGER,
+                activity_type VARCHAR(32) NOT NULL,
+                item_key VARCHAR(120) NOT NULL,
+                item_label VARCHAR(180) NOT NULL,
+                metadata_json TEXT DEFAULT '{{}}',
+                created_at {ts_default},
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+            )
+            """,
+            f"""
+            CREATE TABLE IF NOT EXISTS quiz_results (
+                id {id_col},
+                user_id INTEGER NOT NULL,
+                recipient_name VARCHAR(120) DEFAULT '',
+                recipient_email VARCHAR(190) DEFAULT '',
+                answers_json TEXT NOT NULL,
+                top_breeds_json TEXT NOT NULL,
+                report_summary TEXT DEFAULT '',
+                email_sent INTEGER NOT NULL DEFAULT 0,
+                email_status VARCHAR(120) DEFAULT 'pending',
+                created_at {ts_default},
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+            )
+            """,
+            f"""
+            CREATE TABLE IF NOT EXISTS contact_messages (
+                id {id_col},
+                name VARCHAR(120) NOT NULL,
+                email VARCHAR(190) NOT NULL,
+                subject VARCHAR(180) NOT NULL,
+                message TEXT NOT NULL,
+                created_at {ts_default}
+            )
+            """,
+        ]
+
+        with self.get_connection() as conn:
+            cur = conn.cursor()
+            for stmt in statements:
+                cur.execute(stmt)
+
+        self._seed_initial_data()
+
+    def _seed_initial_data(self):
+        """Seed deterministic demo/admin accounts and baseline popularity metrics."""
+        existing_demo = self.fetch_one("SELECT id FROM users WHERE email = %s", ("demo@resonance.pet",))
+        if not existing_demo:
+            demo_hash = generate_password_hash("Resonance2026!")
+            demo_id = self.execute(
+                "INSERT INTO users (name, email, password_hash, role, bio, favorite_breed) VALUES (%s, %s, %s, %s, %s, %s)",
+                (
+                    "Clara Vance",
+                    "demo@resonance.pet",
+                    demo_hash,
+                    "user",
+                    "Caregiver to a two-year-old Golden Retriever in Portland.",
+                    "Golden Retriever",
+                ),
+            )
+            self.execute(
+                "INSERT INTO dog_records (user_id, dog_name, breed, age_months, weight_lbs, notes) VALUES (%s, %s, %s, %s, %s, %s)",
+                (demo_id, "Bramble", "Golden Retriever", 26, 64.5, "Active trail companion, salmon & oat diet."),
+            )
+
+        existing_admin = self.fetch_one("SELECT id FROM users WHERE email = %s", ("admin@resonance.pet",))
+        if not existing_admin:
+            admin_hash = generate_password_hash("AdminResonance2026!")
+            self.execute(
+                "INSERT INTO users (name, email, password_hash, role, bio, favorite_breed) VALUES (%s, %s, %s, %s, %s, %s)",
+                (
+                    "Resonance Editorial",
+                    "admin@resonance.pet",
+                    admin_hash,
+                    "admin",
+                    "Curatorial & veterinary data stewardship team.",
+                    "Australian Shepherd",
+                ),
+            )
+
+        # Baseline global analytics only if table is completely empty
+        count_row = self.fetch_one("SELECT COUNT(*) AS cnt FROM activity_logs")
+        if count_row and count_row["cnt"] == 0:
+            seed_events = [
+                ("calculator", "dogage", "Dog Age Calculator", 4),
+                ("calculator", "dogfood", "Dog Food Calculator", 3),
+                ("calculator", "puppyweight", "Puppy Weight Predictor", 3),
+                ("calculator", "doggrowth", "Dog Growth Tracker", 2),
+                ("calculator", "dogpregnancy", "Dog Pregnancy Calculator", 2),
+                ("calculator", "dogname", "Dog Name Generator", 2),
+                ("blog", "canine-longevity-epigenetics", "Beyond the 7-Year Myth: How Canine Longevity Actually Scales", 5),
+                ("blog", "precision-fresh-nutrition", "Caloric Density & Fresh Rations for Working and Companion Dogs", 4),
+                ("blog", "puppy-growth-plates", "Protecting Growth Plates During Your Puppy's Rapid First Year", 3),
+                ("blog", "senior-mobility-care", "Quiet Strength: Nutritional and Joint Stewardship for Senior Dogs", 2),
+            ]
+            for act_type, key, label, repeats in seed_events:
+                for _ in range(repeats):
+                    self.execute(
+                        "INSERT INTO activity_logs (user_id, activity_type, item_key, item_label) VALUES (%s, %s, %s, %s)",
+                        (None, act_type, key, label),
+                    )
+
+
+
 db = Database()
