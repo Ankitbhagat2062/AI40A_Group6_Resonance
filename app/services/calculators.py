@@ -115,6 +115,7 @@ def calculate_dog_age(years: float, months: int = 0, size: str = "medium") -> di
         "guidance": guidance,
     }
 
+
 def calculate_dog_food(
     weight_lbs: float,
     life_stage: str = "adult_neutered",
@@ -164,6 +165,7 @@ def calculate_dog_food(
         "meals_per_day": 3 if "puppy" in life_stage else 2,
     }
 
+
 def calculate_dog_growth(age_weeks: int, current_weight_lbs: float, size_class: str = "medium") -> dict:
     """Estimate current skeletal maturity percentage, adult target weight, and growth plate closure."""
     age_weeks = max(4, min(104, int(age_weeks)))
@@ -209,6 +211,7 @@ def calculate_dog_growth(age_weeks: int, current_weight_lbs: float, size_class: 
         "phase": phase,
     }
 
+
 def calculate_puppy_weight(age_weeks: int, current_weight_lbs: float, size_class: str = "medium") -> dict:
     """Predict adult weight range with 12w, 24w, and 52w weight checkpoints."""
     growth = calculate_dog_growth(age_weeks, current_weight_lbs, size_class)
@@ -239,6 +242,7 @@ def calculate_puppy_weight(age_weeks: int, current_weight_lbs: float, size_class
         "size_label": growth["size_label"],
         "checkpoints": checkpoints,
     }
+
 
 def calculate_dog_pregnancy(breeding_date_str: str) -> dict:
     """Calculate 63-day canine gestation schedule and trimester milestones."""
@@ -290,3 +294,61 @@ def calculate_dog_pregnancy(breeding_date_str: str) -> dict:
     }
 
 
+DOG_NAME_CATALOG = [
+    {"name": "Alder", "style": "nature", "gender": "unisex", "meaning": "Grounded forest tree; crisp two-syllable recall."},
+    {"name": "Bramble", "style": "nature", "gender": "unisex", "meaning": "Wild woodland thicket; warm and spirited."},
+    {"name": "Juniper", "style": "nature", "gender": "female", "meaning": "Evergreen berry; bright, clean consonants."},
+    {"name": "Rowan", "style": "nature", "gender": "unisex", "meaning": "Mountain ash tree; gentle yet athletic cadence."},
+    {"name": "Cedar", "style": "nature", "gender": "male", "meaning": "Aromatic timber; steady and loyal presence."},
+    {"name": "Maple", "style": "nature", "gender": "female", "meaning": "Warm amber autumn leaf; sweet everyday call."},
+    {"name": "Otis", "style": "classic", "gender": "male", "meaning": "Timeless heritage favorite with sharp vocal snap."},
+    {"name": "Clara", "style": "classic", "gender": "female", "meaning": "Clear and bright; effortless two-syllable training cue."},
+    {"name": "Arthur", "style": "classic", "gender": "male", "meaning": "Noble and steady companion name."},
+    {"name": "Mabel", "style": "classic", "gender": "female", "meaning": "Lovable vintage charm for affectionate breeds."},
+    {"name": "Walter", "style": "classic", "gender": "male", "meaning": "Distinguished, dignified, and unmistakably warm."},
+    {"name": "Nora", "style": "classic", "gender": "female", "meaning": "Short, luminous, and easy to hear outdoors."},
+    {"name": "Atticus", "style": "literary", "gender": "male", "meaning": "Principled literary classic suited to wise hounds."},
+    {"name": "Sylvie", "style": "literary", "gender": "female", "meaning": "Spirit of the woods; light and agile."},
+    {"name": "Holden", "style": "literary", "gender": "male", "meaning": "Thoughtful modernist classic."},
+    {"name": "Darcy", "style": "literary", "gender": "unisex", "meaning": "Crisp consonants with enduring literary poise."},
+    {"name": "Wren", "style": "literary", "gender": "unisex", "meaning": "Small songbird; crisp single-syllable snap."},
+    {"name": "Orwell", "style": "literary", "gender": "male", "meaning": "Sharp and distinctive for clever herding dogs."},
+    {"name": "Mochi", "style": "playful", "gender": "unisex", "meaning": "Soft, joyful, and upbeat for bouncy pups."},
+    {"name": "Biscuit", "style": "playful", "gender": "unisex", "meaning": "Warm golden kitchen classic."},
+    {"name": "Pippin", "style": "playful", "gender": "male", "meaning": "Curious and nimble adventurer."},
+    {"name": "Clover", "style": "playful", "gender": "female", "meaning": "Lucky meadow bloom; cheerful energy."},
+    {"name": "Waffles", "style": "playful", "gender": "unisex", "meaning": "Endearing, friendly, and impossible to say sternly."},
+    {"name": "Zuzu", "style": "playful", "gender": "female", "meaning": "High-contrast z-sounds ideal for rapid recall."},
+    {"name": "Freya", "style": "nordic", "gender": "female", "meaning": "Nordic poise; tailored for northern and herding breeds."},
+    {"name": "Soren", "style": "nordic", "gender": "male", "meaning": "Clean Scandinavian cadence; calm focus."},
+    {"name": "Astrid", "style": "nordic", "gender": "female", "meaning": "Starlit clarity with strong consonants."},
+    {"name": "Bram", "style": "nordic", "gender": "male", "meaning": "Brief, rugged, and reliable in open fields."},
+    {"name": "Tove", "style": "nordic", "gender": "unisex", "meaning": "Nordic minimalist favorite; crisp and warm."},
+    {"name": "Koda", "style": "nordic", "gender": "male", "meaning": "Friend and trail partner."},
+]
+
+
+def generate_dog_names(style: str = "all", gender: str = "all", coat: str = "any", count: int = 8) -> dict:
+    """Return curated dog names matched to style and gender preferences."""
+    pool = [
+        item for item in DOG_NAME_CATALOG
+        if (style == "all" or item["style"] == style)
+        and (gender == "all" or item["gender"] in (gender, "unisex"))
+    ]
+    if not pool:
+        pool = list(DOG_NAME_CATALOG)
+
+    selected = pool[:count] if len(pool) <= count else random.sample(pool, count)
+    coat_notes = {
+        "golden": "Warm amber and sunlit tones pair naturally with Alder, Maple, and Biscuit.",
+        "black": "High-contrast names with crisp initial consonants like Otis, Astrid, and Cedar stand out.",
+        "white": "Nordic and botanical names such as Soren, Wren, and Clover complement light coats.",
+        "merle": "Expressive literary or woodland names like Sylvie, Rowan, and Bramble fit mottled coats.",
+        "any": "Two-syllable names ending in a vowel or soft consonant maximize outdoor recall.",
+    }
+    return {
+        "names": selected,
+        "style": style,
+        "gender": gender,
+        "coat_note": coat_notes.get(coat, coat_notes["any"]),
+    }
