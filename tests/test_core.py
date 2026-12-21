@@ -7,6 +7,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from app.services.calculators import (
     calculate_dog_age,
     calculate_dog_food,
+    calculate_dog_growth,
+    calculate_puppy_weight,
+    calculate_dog_pregnancy,
+    generate_dog_names,
 )
 
 
@@ -27,6 +31,26 @@ class ResonanceLogicTests(unittest.TestCase):
         self.assertGreater(res["cups_per_day"], 1.0)
         self.assertEqual(res["meals_per_day"], 2)
 
+    def test_growth_and_puppy_weight(self):
+        growth = calculate_dog_growth(age_weeks=16, current_weight_lbs=22.0, size_class="large")
+        self.assertGreater(growth["projected_adult_lbs"], 22.0)
+        self.assertTrue(0 < growth["maturity_percent"] < 100)
+
+        pred = calculate_puppy_weight(age_weeks=16, current_weight_lbs=22.0, size_class="large")
+        self.assertEqual(len(pred["checkpoints"]), 4)
+        self.assertLess(pred["range_low_lbs"], pred["estimated_lbs"])
+        self.assertGreater(pred["range_high_lbs"], pred["estimated_lbs"])
+
+    def test_pregnancy_gestation_schedule(self):
+        res = calculate_dog_pregnancy("2026-11-10")
+        self.assertEqual(len(res["milestones"]), 6)
+        self.assertIn("Trimester", res["trimester"])
+
+    def test_dog_name_generator(self):
+        res = generate_dog_names(style="nature", gender="all", coat="golden", count=5)
+        self.assertTrue(len(res["names"]) >= 1)
+        for item in res["names"]:
+            self.assertEqual(item["style"], "nature")
 
 if __name__ == "__main__":
     unittest.main()
