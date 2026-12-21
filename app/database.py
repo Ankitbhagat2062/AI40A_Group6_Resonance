@@ -1,43 +1,65 @@
 import sqlite3
 import pymysql
 import pymysql.cursors
-from collections.abc import Mapping
 from contextlib import contextmanager
-from typing import Any
 from cryptography.fernet import Fernet
 from werkzeug.security import generate_password_hash
+
 
 class Database:
     """Database connection manager supporting PyMySQL (MySQL) and SQLite fallback."""
 
-    def __init__(self, config: Mapping[str, Any] | None = None):
-        self.config: Mapping[str, Any] = {}
+    def __init__(self, config=None):
+        self.config = config
         self.backend = "sqlite"
         self.sqlite_path = "resonance.db"
         self._fernet = None
         if config is not None:
             self.configure(config)
 
-    def configure(self, config: Mapping[str, Any]) -> None:
-        engine = config.get("DB_ENGINE", "auto")
-        if not isinstance(engine, str):
-            raise TypeError("DB_ENGINE must be a string")
-        engine = engine.lower()
-        if engine not in {"auto", "mysql", "sqlite"}:
-            raise ValueError(f"Unsupported DB_ENGINE: {engine}")
-
+    def configure(self, config):
         self.config = config
-        self.backend = (
-            "mysql"
-            if engine == "mysql" or (engine == "auto" and config.get("MYSQL_HOST"))
-            else "sqlite"
-        )
-        self.sqlite_path = config.get("SQLITE_PATH", self.sqlite_path)
+        self.sqlite_path = config.get("SQLITE_PATH", "resonance.db")
+        key = config.get("ENCRYPTION_KEY")
+        if isinstance(key, str):
+            key = key.encode("utf-8")
+        self._fernet = Fernet(key) if key else None
 
-        encryption_key = config.get("ENCRYPTION_KEY")
-        if isinstance(encryption_key, str):
-            encryption_key = encryption_key.encode("utf-8")
-        self._fernet = Fernet(encryption_key) if encryption_key else None
+        engine = config.get("DB_ENGINE", "auto")
+        if engine == "sqlite":
+            self.backend = "sqlite"
+            return
+
+        if engine in ("mysql", "auto"):
+            try:
+                conn = pymysql.connect(
+                    host=config.get("MYSQL_HOST", "127.0.0.1"),
+                    port=int(config.get("MYSQL_PORT", 3306)),
+                    user=config.get("MYSQL_USER", "root"),
+                    password=config.get("MYSQL_PASSWORD", ""),
+                    database=config.get("MYSQL_DB", "resonance"),
+                    connect_timeout=1,
+                    cursorclass=pymysql.cursors.DictCursor,
+                )
+                conn.close()
+                self.backend = "mysql"
+            except Exception:
+                if engine == "mysql":
+                    raise
+                self.backend = "sqlite"
+
+    def encrypt_text(self, value: str) -> str:
+        if not value or not self._fernet:
+            return value
+        return self._fernet.encrypt(value.encode("utf-8")).decode("utf-8")
+
+    def decrypt_text(self, token: str) -> str:
+        if not token or not self._fernet:
+            return token
+        try:
+            return self._fernet.decrypt(token.encode("utf-8")).decode("utf-8")
+        except Exception:
+            return token
 
     @contextmanager
     def get_connection(self):
@@ -71,12 +93,12 @@ class Database:
                 raise
             finally:
                 conn.close()
-    
+
     def _adapt_query(self, query: str) -> str:
         if self.backend == "sqlite":
             return query.replace("%s", "?")
         return query
-    
+
     def fetch_one(self, query: str, params=()):
         adapted = self._adapt_query(query)
         with self.get_connection() as conn:
@@ -86,6 +108,14 @@ class Database:
             if row is None:
                 return None
             return dict(row)
+
+    def fetch_all(self, query: str, params=()):
+        adapted = self._adapt_query(query)
+        with self.get_connection() as conn:
+            cur = conn.cursor()
+            cur.execute(adapted, params)
+            rows = cur.fetchall()
+            return [dict(r) for r in rows]
 
     def execute(self, query: str, params=()):
         adapted = self._adapt_query(query)
@@ -232,7 +262,6 @@ class Database:
                         "INSERT INTO activity_logs (user_id, activity_type, item_key, item_label) VALUES (%s, %s, %s, %s)",
                         (None, act_type, key, label),
                     )
-
 
 
 db = Database()
