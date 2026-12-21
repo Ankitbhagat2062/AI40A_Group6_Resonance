@@ -55,6 +55,25 @@
         <p class="mt-1 text-2xl font-extrabold text-[#0B1120] tabular-nums">{{ counts.total_messages }}</p>
       </div>
     </div>
+     <!-- Feature Cards -->
+    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <a href="{{ url_for('users.analytics') }}" class="rounded-2xl bg-white border border-[#EEF0F4] p-5 hover:border-[#10B981] transition-colors">
+        <h2 class="text-sm font-extrabold text-[#0B1120]">Analytics, Charts &amp; Messages</h2>
+        <p class="mt-1 text-xs text-[#6B7280]">6 calculator metrics, blog read shares, quiz score charts, and contact inquiries.</p>
+      </a>
+      <a href="{{ url_for('users.list_users') }}" class="rounded-2xl bg-white border border-[#EEF0F4] p-5 hover:border-[#10B981] transition-colors">
+        <h2 class="text-sm font-extrabold text-[#0B1120]">User Accounts</h2>
+        <p class="mt-1 text-xs text-[#6B7280]">View all registered users, switch roles, or delete accounts.</p>
+      </a>
+      <a href="{{ url_for('users.blog_list') }}" class="rounded-2xl bg-white border border-[#EEF0F4] p-5 hover:border-[#10B981] transition-colors">
+        <h2 class="text-sm font-extrabold text-[#0B1120]">List &amp; Edit Blogs</h2>
+        <p class="mt-1 text-xs text-[#6B7280]">Browse all database-stored blog articles and edit existing posts.</p>
+      </a>
+      <a href="{{ url_for('users.create_page') }}" class="rounded-2xl bg-white border border-[#EEF0F4] p-5 hover:border-[#10B981] transition-colors">
+        <h2 class="text-sm font-extrabold text-[#0B1120]">Create Blog Article</h2>
+        <p class="mt-1 text-xs text-[#6B7280]">Publish a new journal post with sections and FAQs.</p>
+      </a>
+    </div>
 
   </section>
 </div>
