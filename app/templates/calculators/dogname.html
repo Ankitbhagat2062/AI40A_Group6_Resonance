@@ -188,4 +188,93 @@
             </span>
 
           </div>
-        
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. "Generated for you" Name Cards Grid -->
+  <section id="generated-results-section" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16">
+    <div class="flex items-baseline justify-between gap-4 mb-2">
+      <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-[#0B1120]">
+        Generated for you
+      </h2>
+      <span id="generated-count-label" class="text-xs text-[#9CA3AF] font-medium tabular-nums">
+        {{ display_names|length }} results
+      </span>
+    </div>
+
+    <p id="coat-note-copy" class="text-xs sm:text-sm text-[#6B7280] mb-5">
+      {{ display_coat_note }}
+    </p>
+
+    <div id="names-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {% for item in display_names %}
+        {% set st = (item.style|lower) if item.style else 'classic' %}
+        <article
+          data-name-card
+          data-style="{{ st }}"
+          data-gender="{{ (item.gender|lower) if item.gender else 'unisex' }}"
+          class="bg-white rounded-2xl border border-[#EEF0F4] p-4 sm:p-5 shadow-[0_6px_20px_-8px_rgba(15,23,42,0.05)] hover:shadow-[0_12px_26px_-8px_rgba(15,23,42,0.09)] transition-all flex flex-col justify-between min-h-[124px]"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold {{ 'bg-[#FCE7F3] text-[#DB2777]' if st == 'playful' else ('bg-[#DCFCE7] text-[#15803D]' if st == 'nature' else ('bg-[#FEF3C7] text-[#B45309]' if st == 'literary' else ('bg-[#EDE9FE] text-[#6D28D9]' if st == 'nordic' else 'bg-[#DBEAFE] text-[#1D4ED8]'))) }}">
+                {{ item.style|title }}
+              </span>
+
+              <button
+                type="button"
+                data-fav-btn
+                aria-label="Save {{ item.name }} to favorites"
+                class="text-[#CBD5E1] hover:text-[#EC4899] transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+
+            <h3 class="mt-2.5 text-base font-extrabold text-[#0B1120]">
+              {{ item.name }}
+            </h3>
+          </div>
+
+          <div class="mt-2">
+            <p class="text-[11px] text-[#9CA3AF] font-medium">
+              {{ item.gender|title }} &bull; {{ cur_coat|title if cur_coat != 'any' else 'Any Coat' }}
+            </p>
+            {% if item.meaning %}
+              <p class="mt-1 text-[11px] leading-snug text-[#6B7280]">
+                {{ item.meaning }}
+              </p>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <!-- Centered "Generate More" Button -->
+    <div class="mt-8 text-center">
+      <button
+        type="button"
+        id="generate-more-btn"
+        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#E5E7EB] text-xs font-bold text-[#374151] shadow-2xs transition-colors cursor-pointer"
+      >
+        <span>&#8635;</span>
+        <span>Generate More</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. Browse by Category (5 Cards Row) -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
+    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B1120] text-center mb-8">
+      Browse by Category
+    </h2>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+      <button type="button" data-quick-cat="playful|all"
+              class="bg-white hover:border-[#F9A8D4] rounded-2xl border border-[#EEF0F4] p-5 text-center shadow-2xs transition-all cursor-pointer flex flex-col items-center">
+        <span class="w-10 h-10 rounded-xl bg-[#FCE7F3] text-[#EC4899] inline-flex items-center justify-center mb-3 text-base">
