@@ -1,0 +1,385 @@
+<!-- templates/calculators/dogpregnancy.html -->
+{% extends "base.html" %}
+{% block title %}Dog Pregnancy Calculator — Resonance{% endblock %}
+
+{% block content %}
+{% set init_date = (inputs.breeding_date if inputs is defined and inputs.breeding_date else '2026-10-24') %}
+{% set init_size = (inputs.breed_size if inputs is defined and inputs.breed_size else 'small') %}
+
+{% if result is defined and result %}
+  {% set disp_due = result.due_date %}
+  {% set disp_rem = result.days_remaining %}
+  {% set disp_day = result.gestation_day %}
+  {% set disp_week = ((result.gestation_day // 7) + 1) if result.gestation_day is defined else 1 %}
+  {% set disp_win_start = result.window_start %}
+  {% set disp_win_end = result.window_end %}
+  {% set disp_trimester = result.trimester %}
+  {% set disp_cal_mult = result.calorie_multiplier %}
+  {% set disp_pct = result.progress_pct %}
+  {% set disp_milestones = result.milestones %}
+{% else %}
+  {% set disp_due = 'Dec 26, 2026' %}
+  {% set disp_rem = 63 %}
+  {% set disp_day = 0 %}
+  {% set disp_week = 1 %}
+  {% set disp_win_start = 'Day 58' %}
+  {% set disp_win_end = 'Day 68' %}
+  {% set disp_trimester = 'First Trimester (Weeks 1–3)' %}
+  {% set disp_cal_mult = '1.0x Maintenance' %}
+  {% set disp_pct = 5 %}
+  {% set disp_milestones = [] %}
+{% endif %}
+
+<div class="w-full bg-white text-[#111827] pb-16 sm:pb-24">
+
+  <!-- 1. Mint Header + Overlapping Mating Date & Breed Size Form Card -->
+  <section class="relative w-full bg-gradient-to-b from-[#E3F7EF] via-[#ECF9F3] to-[#FAFBFD] pt-9 pb-24 sm:pt-12 sm:pb-28 overflow-hidden">
+    <!-- Subtle Decorative Calendar Watermark on Left -->
+    <div aria-hidden="true" class="hidden md:block pointer-events-none absolute -left-8 top-6 opacity-15 text-[#10B981]">
+      <svg class="w-40 h-40" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="18" y="24" width="84" height="78" rx="14" stroke="currentColor" stroke-width="8" />
+        <line x1="18" y1="48" x2="102" y2="48" stroke="currentColor" stroke-width="8" />
+        <line x1="40" y1="12" x2="40" y2="32" stroke="currentColor" stroke-width="8" stroke-linecap="round" />
+        <line x1="80" y1="12" x2="80" y2="32" stroke="currentColor" stroke-width="8" stroke-linecap="round" />
+        <path d="M44 74L55 85L78 62" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-4 flex items-center justify-between gap-4 text-xs">
+        <a href="{{ url_for('calculators.home') }}"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 hover:bg-white text-[#111827] font-semibold border border-[#D1FAE5] transition-colors">
+          <span>&larr; All Calculators</span>
+        </a>
+        {% if calc is defined and calc.name %}
+          <span class="px-3 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] font-bold uppercase tracking-[0.08em] text-[10px]">
+            {{ calc.name }}
+          </span>
+        {% endif %}
+      </div>
+
+      <!-- Centered Title & Subtitle -->
+      <header class="text-center max-w-xl mx-auto mb-8 sm:mb-10">
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0B1120]">
+          Dog Pregnancy Calculator
+        </h1>
+        <p class="mt-2.5 text-xs sm:text-[14.5px] leading-relaxed text-[#4B5563]">
+          Estimate your dog's due date, track pregnancy milestones week-by-week, and prepare for your puppy's arrival with expert guidance.
+        </p>
+      </header>
+
+      <!-- Overlapping White Form Card -->
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-[#EEF0F4] shadow-[0_18px_42px_-12px_rgba(15,23,42,0.09)] p-6 sm:p-8">
+        <form id="pregnancy-form" method="post" action="{{ url_for('calculators.show', calculatorname='dogpregnancy') }}" class="space-y-6">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            <!-- Mating Date ("breeding_date" field preserved) -->
+            <div>
+              <label for="breeding_date" class="flex items-center gap-1.5 text-xs font-bold text-[#111827] mb-2">
+                <svg class="w-4 h-4 text-[#EC4899]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+                <span>Mating Date</span>
+              </label>
+
+              <input
+                id="breeding_date"
+                name="breeding_date"
+                type="date"
+                value="{{ init_date }}"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs sm:text-sm font-medium text-[#111827] focus:outline-none transition-all"
+              />
+              <p class="mt-1.5 text-[10.5px] text-[#9CA3AF]">
+                Select the day the mating occurred.
+              </p>
+            </div>
+
+            <!-- Breed Size Pills -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="flex items-center gap-1.5 text-xs font-bold text-[#111827]">
+                  <svg class="w-4 h-4 text-[#10B981]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                  </svg>
+                  <span>Breed Size</span>
+                </span>
+                <select id="preg-breed-size" name="breed_size" class="sr-only">
+                  <option value="small" {% if init_size == 'small' %}selected{% endif %}>Small</option>
+                  <option value="medium" {% if init_size == 'medium' %}selected{% endif %}>Medium</option>
+                  <option value="large" {% if init_size == 'large' %}selected{% endif %}>Large</option>
+                  <option value="giant" {% if init_size == 'giant' %}selected{% endif %}>Giant</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" data-preg-size="small"
+                        class="preg-size-btn py-2 px-2 rounded-lg text-[11px] font-bold border transition-all cursor-pointer {{ 'border-[#19C48A] bg-[#ECFDF5] text-[#059669]' if init_size == 'small' else 'border-[#E5E7EB] bg-white text-[#6B7280] hover:border-[#CBD5E1]' }}">
+                  Small
+                </button>
+                <button type="button" data-preg-size="medium"
+                        class="preg-size-btn py-2 px-2 rounded-lg text-[11px] font-bold border transition-all cursor-pointer {{ 'border-[#19C48A] bg-[#ECFDF5] text-[#059669]' if init_size == 'medium' else 'border-[#E5E7EB] bg-white text-[#6B7280] hover:border-[#CBD5E1]' }}">
+                  Medium
+                </button>
+                <button type="button" data-preg-size="large"
+                        class="preg-size-btn py-2 px-2 rounded-lg text-[11px] font-bold border transition-all cursor-pointer {{ 'border-[#19C48A] bg-[#ECFDF5] text-[#059669]' if init_size == 'large' else 'border-[#E5E7EB] bg-white text-[#6B7280] hover:border-[#CBD5E1]' }}">
+                  Large
+                </button>
+                <button type="button" data-preg-size="giant"
+                        class="preg-size-btn py-2 px-2 rounded-lg text-[11px] font-bold border transition-all cursor-pointer {{ 'border-[#19C48A] bg-[#ECFDF5] text-[#059669]' if init_size == 'giant' else 'border-[#E5E7EB] bg-white text-[#6B7280] hover:border-[#CBD5E1]' }}">
+                  Giant
+                </button>
+              </div>
+
+              <p class="mt-1.5 text-[10.5px] text-[#9CA3AF]">
+                Size impacts gestation variance slightly.
+              </p>
+            </div>
+          </div>
+
+          <!-- Full-Width Mint Submit Button -->
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-xl bg-[#10B981] hover:bg-[#059669] active:scale-[0.99] text-xs sm:text-sm font-bold text-white shadow-[0_10px_22px_-6px_rgba(16,185,129,0.5)] transition-all cursor-pointer"
+          >
+            Estimate Due Date
+          </button>
+        </form>
+      </div>
+
+      <!-- 2. Dark Slate/Teal "Estimated Due Date" Forecast Card -->
+      <div id="pregnancy-forecast-card" class="max-w-3xl mx-auto mt-8 rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#0B2229] to-[#08333B] text-white p-6 sm:p-8 shadow-[0_22px_48px_-14px_rgba(11,17,32,0.38)] border border-white/10">
+
+        <!-- Card Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-[#134E4A] text-[#2DD4BF] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight">
+                Estimated Due Date
+              </h2>
+              <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#2DD4BF]">
+                PREGNANCY FORECAST
+              </p>
+            </div>
+          </div>
+
+          <span id="preg-trimester-badge" class="px-3 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-white/90">
+            {{ disp_trimester }}
+          </span>
+        </div>
+
+        <!-- 4 Metric Sub-Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-white/[0.06] border border-white/10 px-3.5 py-4 text-center">
+            <p class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#94A3B8]">
+              DUE DATE
+            </p>
+            <p id="preg-due-date" class="mt-1.5 text-sm sm:text-base font-extrabold text-white tabular-nums">
+              {{ disp_due }}
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.06] border border-white/10 px-3.5 py-4 text-center">
+            <p class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#94A3B8]">
+              DAYS REMAINING
+            </p>
+            <p id="preg-days-remaining" class="mt-1.5 text-xl sm:text-2xl font-extrabold text-[#FB7185] tabular-nums">
+              {{ disp_rem }}
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.06] border border-white/10 px-3.5 py-4 text-center">
+            <p class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#94A3B8]">
+              CURRENT WEEK
+            </p>
+            <p id="preg-current-week" class="mt-1.5 text-xl sm:text-2xl font-extrabold text-[#2DD4BF] tabular-nums">
+              {{ disp_week }}
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.06] border border-white/10 px-3.5 py-4 text-center">
+            <p class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#94A3B8]">
+              DAYS ELAPSED
+            </p>
+            <p id="preg-days-elapsed" class="mt-1.5 text-xl sm:text-2xl font-extrabold text-white tabular-nums">
+              {{ disp_day }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Progress Strip & Care Note -->
+        <div class="mt-5">
+          <div class="flex items-center justify-between text-[11px] text-[#CBD5E1] mb-1.5">
+            <span>Gestation Progress (<span id="preg-window-label">{{ disp_win_start }} – {{ disp_win_end }}</span>)</span>
+            <span id="preg-nutrition-label" class="font-semibold text-[#2DD4BF]">{{ disp_cal_mult }}</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden mb-4">
+            <div id="preg-progress-bar" class="h-full rounded-full bg-[#19C48A] transition-all duration-300" style="width: {{ disp_pct }}%;"></div>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.07] border border-white/10 px-4 py-3.5 flex items-start gap-3">
+            <span class="w-5 h-5 rounded-full bg-[#F43F5E]/20 text-[#FB7185] inline-flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">
+              !
+            </span>
+            <p id="preg-care-note" class="text-[11px] sm:text-xs leading-relaxed text-[#CBD5E1]">
+              <strong class="font-bold text-white">Care Note:</strong> Your dog is in the early stages. Keep her routine stress-free. Most canine pregnancies last between 58 and 68 days, with ~63 days as average. Consult your veterinarian around Day 25–30 for pregnancy confirmation.
+            </p>
+          </div>
+        </div>
+
+        {% if disp_milestones %}
+          <div class="mt-6 pt-5 border-t border-white/10 overflow-x-auto">
+            <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#94A3B8] mb-3">
+              Calculated Milestones
+            </p>
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="text-[#94A3B8] border-b border-white/10">
+                  <th class="py-2 pr-3">Day</th>
+                  <th class="py-2 pr-3">Date</th>
+                  <th class="py-2 pr-3">Milestone</th>
+                  <th class="py-2">Care Note</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10 text-[#E2E8F0]">
+                {% for m in disp_milestones %}
+                  <tr>
+                    <td class="py-2.5 pr-3 tabular-nums font-bold text-[#2DD4BF]">{{ m.day }}</td>
+                    <td class="py-2.5 pr-3 whitespace-nowrap">{{ m.date }}</td>
+                    <td class="py-2.5 pr-3 font-semibold text-white">{{ m.title }}</td>
+                    <td class="py-2.5 text-[#CBD5E1]">{{ m.note }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% endif %}
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. Dog Pregnancy Timeline (3 Stage Cards + Outlined CTA) -->
+  <section id="pregnancy-timeline" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16">
+    <div class="text-center max-w-xl mx-auto mb-9">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B1120]">
+        Dog Pregnancy Timeline
+      </h2>
+      <p class="mt-2 text-xs sm:text-sm text-[#6B7280]">
+        Track the development of your puppies from fertilization to birth with our week-by-week guide.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- W1 -->
+      <div class="rounded-2xl bg-white border border-[#EEF0F4] p-6 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.05)] flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-[#ECFDF5] text-[#10B981] text-[10.5px] font-extrabold">
+            W1
+          </span>
+          <h3 class="mt-3 text-sm sm:text-[15px] font-extrabold text-[#0B1120]">
+            Conception &amp; Early Growth
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#6B7280]">
+            Fertilization occurs in the oviducts. You may notice mild appetite shifts. Maintain gentle daily walks and avoid strenuous impact.
+          </p>
+        </div>
+        <ul class="mt-4 pt-3 space-y-1.5 text-[11px] text-[#374151] font-medium">
+          <li class="flex items-center gap-1.5">
+            <span class="text-[#10B981] font-bold">&check;</span>
+            <span>Balanced maintenance diet</span>
+          </li>
+          <li class="flex items-center gap-1.5">
+            <span class="text-[#10B981] font-bold">&check;</span>
+            <span>Monitor energy &amp; behavior</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- W4 -->
+      <div class="rounded-2xl bg-white border border-[#EEF0F4] p-6 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.05)] flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-[#ECFDF5] text-[#10B981] text-[10.5px] font-extrabold">
+            W4
+          </span>
+          <h3 class="mt-3 text-sm sm:text-[15px] font-extrabold text-[#0B1120]">
+            Embryos Implanted
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#6B7280]">
+            Embryos implant in the uterus around days 18–21. Veterinarians can often confirm pregnancy via ultrasound or palpation around week 4.
+          </p>
+        </div>
+        <ul class="mt-4 pt-3 space-y-1.5 text-[11px] text-[#374151] font-medium">
+          <li class="flex items-center gap-1.5">
+            <span class="text-[#10B981] font-bold">&check;</span>
+            <span>Veterinary checkup &amp; scan</span>
+          </li>
+          <li class="flex items-center gap-1.5">
+            <span class="text-[#10B981] font-bold">&check;</span>
+            <span>Gradual calorie increase</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- W9 -->
+      <div class="rounded-2xl bg-white border border-[#EEF0F4] p-6 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.05)] flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-[#ECFDF5] text-[#10B981] text-[10.5px] font-extrabold">
+            W9
+          </span>
+          <h3 class="mt-3 text-sm sm:text-[15px] font-extrabold text-[#0B1120]">
+            Whelping Is Near
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#6B7280]">
+            Puppies are nearing full development. Mother may seek quiet spots, nest, and show subtle temperature drops prior to labor.
+          </p>
+        </div>
+        <ul class="mt-4 pt-3 space-y-1.5 text-[11px] text-[#374151] font-medium">
+          <li class="flex items-center gap-1.5">
+            <span class="text-[#10B981] font-bold">&check;</span>
+            <span>Set up quiet whelping area</span>
+          </li>
+          <li class="flex items-center gap-1.5">
+            <span class="text-[#10B981] font-bold">&check;</span>
+            <span>Keep vet contact handy</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 text-center">
+      <a href="{{ url_for('blog.index') }}"
+         class="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-[#19C48A] text-[#10B981] hover:bg-[#ECFDF5] text-xs font-bold transition-colors">
+        View Full 9-Week Guide
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. Editorial Split: "How Long Are Dogs Pregnant?" + "When To Contact A Vet" -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+      <!-- Left Column: How Long Are Dogs Pregnant? + Pro Tip + Vet & Dog Photo -->
+      <div class="lg:col-span-6 space-y-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B1120]">
+            How Long Are Dogs Pregnant?
+          </h2>
+          <p class="mt-3 text-xs sm:text-[13.5px] leading-relaxed text-[#6B7280]">
+            The average canine gestation period is roughly <strong class="font-bold text-[#111827]">63 days</strong> (about 9 weeks), though healthy pregnancies commonly range from <strong class="font-bold text-[#111827]">58 to 68 days</strong> from mating.
+          </p>
+          <p class="mt-3 text-xs sm:text-[13.5px] leading-relaxed text-[#6B7280]">
+            Timing can vary slightly depending on breed size and litter size. Small breeds sometimes whelp a day or two earlier, while larger litters or giant breeds may sit closer to the full term.
+          </p>
+        </div>
+
