@@ -313,6 +313,79 @@
             </button>
           {% endif %}
         </div>
+        
+        <!-- Top 3 Breed Cards -->
+        <div class="mt-7 space-y-5">
+          {% for breed in quiz_result.top_3 %}
+            <article class="rounded-2xl p-5 sm:p-6 transition-all {{ 'bg-[#F8FCFA] border-2 border-[#19C48A]/60 shadow-[0_8px_24px_-10px_rgba(25,196,138,0.18)]' if loop.first else 'bg-[#FAFBFD] border border-[#E5E7EB]' }}">
+
+              <!-- Top Row: Rank, Specs & Match Score -->
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#6B7280]">
+                    <span class="px-2 py-0.5 rounded-md font-extrabold {{ 'bg-[#19C48A] text-white' if loop.first else 'bg-[#E5E7EB] text-[#111827]' }}">
+                      Rank 0{{ loop.index }}
+                    </span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>{{ breed.size }}</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>{{ breed.weight_range }}</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>Lifespan {{ breed.lifespan }}</span>
+                  </div>
+
+                  <h3 class="mt-2 text-xl sm:text-2xl font-extrabold tracking-tight text-[#111827]">
+                    {{ breed.name }}
+                  </h3>
+                </div>
+
+                <div class="flex sm:flex-col items-baseline sm:items-end justify-between sm:justify-start gap-2 shrink-0">
+                  <span class="text-2xl sm:text-3xl font-extrabold tabular-nums {{ 'text-[#10B981]' if loop.first else 'text-[#0B1120]' }}">
+                    {{ breed.score }}%
+                  </span>
+                  <span class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#9CA3AF]">
+                    Match Score
+                  </span>
+                </div>
+              </div>
+
+              <!-- Match Score Bar -->
+              <div class="mt-3.5 w-full h-1.5 rounded-full bg-[#E5E7EB] overflow-hidden">
+                <div
+                  class="h-full rounded-full {{ 'bg-[#19C48A]' if loop.first else 'bg-[#374151]' }}"
+                  style="width: {{ breed.score }}%;"
+                ></div>
+              </div>
+
+              <!-- Why It Matches -->
+              <p class="mt-4 text-sm sm:text-[15px] font-semibold text-[#111827] leading-relaxed">
+                {{ breed.reason }}
+              </p>
+
+              <!-- Breed Overview -->
+              <p class="mt-1.5 text-xs sm:text-sm text-[#4B5563] leading-relaxed">
+                {{ breed.summary }}
+              </p>
+
+              <!-- Care Focus Pill/Box -->
+              <div class="mt-4 rounded-xl bg-white border border-[#EEF0F4] px-4 py-3 text-xs sm:text-[13px] text-[#374151]">
+                <strong class="font-bold text-[#111827]">Care focus:</strong> {{ breed.care_focus }}
+              </div>
+
+            </article>
+          {% endfor %}
+        </div>
+
+          {% if quiz_result.email_sent and report_preview %}
+          <div class="mt-7 rounded-2xl bg-[#F8FAFC] border border-[#E5E7EB] p-5 sm:p-6">
+            <p class="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#6B7280] mb-2.5">
+              Formatted Email Dispatch Preview
+            </p>
+            <pre class="whitespace-pre-wrap font-mono text-xs text-[#374151] leading-relaxed m-0 overflow-x-auto">{{ report_preview }}</pre>
+          </div>
+        {% endif %}
+
+
       </div>
     </div>
   </div>
