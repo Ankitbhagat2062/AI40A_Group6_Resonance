@@ -55,7 +55,8 @@
         <p class="mt-1 text-2xl font-extrabold text-[#0B1120] tabular-nums">{{ counts.total_messages }}</p>
       </div>
     </div>
-     <!-- Feature Cards -->
+
+    <!-- Feature Cards -->
     <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <a href="{{ url_for('users.analytics') }}" class="rounded-2xl bg-white border border-[#EEF0F4] p-5 hover:border-[#10B981] transition-colors">
         <h2 class="text-sm font-extrabold text-[#0B1120]">Analytics, Charts &amp; Messages</h2>
@@ -75,6 +76,28 @@
       </a>
     </div>
 
+    <!-- Latest Activity Snapshot -->
+    <div class="mt-8 rounded-3xl bg-white border border-[#EEF0F4] overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#F1F5F9] flex items-center justify-between">
+        <h2 class="text-sm font-extrabold text-[#0B1120]">Recent Activity</h2>
+        <a href="{{ url_for('users.analytics') }}" class="text-xs font-bold text-[#059669] hover:underline">Full analytics &rarr;</a>
+      </div>
+      <div class="divide-y divide-[#F1F5F9] text-xs">
+        {% for item in recent_logs %}
+          <div class="px-6 py-3 flex items-center justify-between gap-4">
+            <div>
+              <span class="font-bold text-[#0B1120]">{{ item.user_name }}</span>
+              <span class="text-[#6B7280]">used</span>
+              <span class="font-semibold text-[#111827]">{{ item.item_label }}</span>
+              <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ECFDF5] text-[#059669]">{{ item.activity_type }}</span>
+            </div>
+            <span class="text-[11px] text-[#6B7280] tabular-nums whitespace-nowrap">{{ item.created_at }}</span>
+          </div>
+        {% else %}
+          <div class="px-6 py-8 text-center text-[#6B7280]">No recent activity.</div>
+        {% endfor %}
+      </div>
+    </div>
   </section>
 </div>
 {% endblock %}
