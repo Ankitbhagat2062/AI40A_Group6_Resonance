@@ -376,6 +376,16 @@
           {% endfor %}
         </div>
 
+          {% if quiz_result.email_sent and report_preview %}
+          <div class="mt-7 rounded-2xl bg-[#F8FAFC] border border-[#E5E7EB] p-5 sm:p-6">
+            <p class="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#6B7280] mb-2.5">
+              Formatted Email Dispatch Preview
+            </p>
+            <pre class="whitespace-pre-wrap font-mono text-xs text-[#374151] leading-relaxed m-0 overflow-x-auto">{{ report_preview }}</pre>
+          </div>
+        {% endif %}
+
+
       </div>
     </div>
   </div>
