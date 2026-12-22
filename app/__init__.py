@@ -1,7 +1,10 @@
 from flask import Flask, abort
 from flask_wtf.csrf import CSRFProtect
 from config import Config
+from app.database import db
+from app.auth import load_current_user
 from app.controllers.base_controller import BaseController
+
 
 csrf = CSRFProtect()
 
@@ -16,8 +19,14 @@ def create_app(config_class=Config):
     app.config.from_object(config_class)
 
     csrf.init_app(app)
+    db.configure(app.config)
+    db.init_schema()
 
+    @app.before_request
+    def attach_user():
+        load_current_user()
 
+    
     # Custom error handlers (403, 404, 500)
     @app.errorhandler(403)
     def forbidden_error(error):

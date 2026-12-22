@@ -1,25 +1,45 @@
-import sys
-import unittest
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from app.services.calculators import (
-    calculate_dog_age,
-    
-)
+from functools import wraps
+from flask import session, redirect, url_for, request, flash, abort, g
+from app.models.user import UserModel
 
 
-class ResonanceLogicTests(unittest.TestCase):
-    def test_dog_age_scaling(self):
-        young = calculate_dog_age(1, 0, "medium")
-        self.assertEqual(young["human_years"], 15.0)
-        self.assertEqual(young["life_stage"], "Adolescence")
+def load_current_user():
+    """Load currently authenticated user into flask.g if session contains user_id."""
+    user_id = session.get("user_id")
+    if not user_id:
+        g.current_user = None
+        return None
+    user = UserModel.find_by_id(user_id)
+    if not user:
+        session.pop("user_id", None)
+        g.current_user = None
+        return None
+    g.current_user = user
+    return user
 
-        senior_giant = calculate_dog_age(7, 0, "giant")
-        senior_small = calculate_dog_age(7, 0, "small")
-        self.assertGreater(senior_giant["human_years"], senior_small["human_years"])
-        self.assertEqual(senior_giant["life_stage"], "Senior Years")
 
-if __name__ == "__main__":
-    unittest.main()
+def login_required(view_func):
+    """Protect routes so unauthenticated visitors are redirected to login."""
+    @wraps(view_func)
+    def wrapped(*args, **kwargs):
+        user = getattr(g, "current_user", None) or load_current_user()
+        if not user:
+            flash("Please sign in to access calculators, the breed quiz, articles, and your profile.", "info")
+            return redirect(url_for("auth.login", next=request.path))
+        return view_func(*args, **kwargs)
+
+    return wrapped
+
+
+def admin_required(view_func):
+    """Restrict access to administrator accounts; return custom 403 otherwise."""
+    @wraps(view_func)
+    def wrapped(*args, **kwargs):
+        user = getattr(g, "current_user", None) or load_current_user()
+        if not user:
+            return redirect(url_for("auth.login", next=request.path))
+        if user.get("role") != "admin":
+            abort(403)
+        return view_func(*args, **kwargs)
+
+    return wrapped
