@@ -5,10 +5,8 @@
 <!-- templates/quiz/start.html -->
 <section class="w-full min-h-[calc(100vh-5rem)] bg-[#FAFBFD] py-10 sm:py-14 lg:py-16">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
     <form id="breed-quiz-form" method="post" action="{{ url_for('quiz.start') }}" novalidate>
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-
       <!-- Progress Header -->
       <div class="max-w-3xl mx-auto mb-8 sm:mb-10">
         <div class="flex items-center justify-between gap-4 text-[11px] sm:text-xs font-bold tracking-[0.08em] uppercase mb-2.5">
@@ -28,7 +26,6 @@
           ></div>
         </div>
       </div>
-
       <!-- Questions -->
       {% for q in questions %}
         {% set q_num = loop.index %}
@@ -78,10 +75,7 @@
                 </span>
 
                 <!-- Center Circular Icon Badge -->
-                <div
-                  data-icon-badge
-                  class="w-11 h-11 rounded-full flex items-center justify-center mb-3.5 transition-colors duration-200 {{ 'bg-[#DDF7EE] text-[#10B981]' if is_checked else 'bg-[#F1F3F6] text-[#374151] group-hover:bg-[#E5E7EB]' }}"
-                >
+                <div data-icon-badge  class="w-11 h-11 rounded-full flex items-center justify-center mb-3.5 transition-colors duration-200 {{ 'bg-[#DDF7EE] text-[#10B981]' if is_checked else 'bg-[#F1F3F6] text-[#374151] group-hover:bg-[#E5E7EB]' }}">
                   {% if q.id == 'home_space' %}
                     {% if 'apartment' in opt_lower %}
                       <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
