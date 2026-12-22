@@ -1,0 +1,103 @@
+<!-- templates/calculators/doggrowth.html -->
+{% extends "base.html" %}
+{% block title %}Dog Growth Tracker — Resonance{% endblock %}
+
+{% block content %}
+{% set init_weeks = (inputs.age_weeks if inputs is defined and inputs.age_weeks is not none else 16) | int %}
+{% set init_lbs = (inputs.current_weight_lbs if inputs is defined and inputs.current_weight_lbs is not none else 24) | float %}
+{% set init_size = (inputs.size_class if inputs is defined and inputs.size_class else 'large') %}
+
+{% if result is defined and result %}
+  {% set disp_maturity = result.maturity_percent %}
+  {% set disp_adult_lbs = result.projected_adult_lbs %}
+  {% set disp_remaining_lbs = result.remaining_lbs %}
+  {% set disp_weeks_closure = result.weeks_to_closure %}
+  {% set disp_phase = result.phase %}
+  {% set disp_closure_wk = result.growth_plate_closure_weeks %}
+  {% set disp_size_label = result.size_label %}
+{% else %}
+  {% set size_cfg = {
+    'toy': {'closure': 40, 'label': 'Toy (< 12 lbs)', 'min_lbs': 4, 'max_lbs': 12},
+    'small': {'closure': 48, 'label': 'Small (12–25 lbs)', 'min_lbs': 12, 'max_lbs': 25},
+    'medium': {'closure': 56, 'label': 'Medium (26–55 lbs)', 'min_lbs': 26, 'max_lbs': 55},
+    'large': {'closure': 72, 'label': 'Large (56–90 lbs)', 'min_lbs': 56, 'max_lbs': 90},
+    'giant': {'closure': 96, 'label': 'Giant (90+ lbs)', 'min_lbs': 90, 'max_lbs': 150}
+  } %}
+  {% set cfg = size_cfg.get(init_size, size_cfg['large']) %}
+  {% set ratio = (init_weeks / cfg.closure) if (init_weeks / cfg.closure) < 1.0 else 1.0 %}
+  {% set mat_pct = ((ratio ** 0.72) * 100) | round(0) | int %}
+  {% set mat_pct = 5 if mat_pct < 5 else (100 if mat_pct > 100 else mat_pct) %}
+  {% set proj_lbs = (init_lbs / (mat_pct / 100.0)) | round(1) %}
+  {% set rem_lbs = (proj_lbs - init_lbs) if (proj_lbs - init_lbs) > 0 else 0.0 %}
+  {% set wk_left = (cfg.closure - init_weeks) if (cfg.closure - init_weeks) > 0 else 0 %}
+
+  {% set disp_maturity = mat_pct %}
+  {% set disp_adult_lbs = proj_lbs %}
+  {% set disp_remaining_lbs = rem_lbs | round(1) %}
+  {% set disp_weeks_closure = wk_left %}
+  {% set disp_phase = 'Puppyhood' if init_weeks < 24 else ('Adolescence' if init_weeks < cfg.closure else 'Mature Adult') %}
+  {% set disp_closure_wk = cfg.closure %}
+  {% set disp_size_label = cfg.label %}
+{% endif %}
+
+<div class="w-full bg-[#FAFBFD] text-[#111827] pb-16 sm:pb-24">
+
+  <!-- 1. Mint Hero Header + Puppy Photo + Floating Accuracy Card -->
+  <section class="relative w-full bg-gradient-to-b from-[#E6F8F0] via-[#EEFBF4] to-[#FAFBFD] pt-8 pb-24 sm:pt-12 sm:pb-28">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-5 flex items-center justify-between gap-4 text-xs">
+        <a href="{{ url_for('calculators.home') }}"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white text-[#111827] font-semibold border border-[#D1FAE5] transition-colors">
+          <span>&larr; All Calculators</span>
+        </a>
+        {% if calc is defined and calc.name %}
+          <span class="px-3 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] font-bold uppercase tracking-[0.08em] text-[10px]">
+            {{ calc.name }}
+          </span>
+        {% endif %}
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
+
+        <!-- Left Hero Copy + Avatar Social Proof -->
+        <div class="lg:col-span-6 text-left">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] text-[10px] font-bold uppercase tracking-[0.1em]">
+            PUPPY TOOLS
+          </span>
+
+          <h1 class="mt-3.5 text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.08] text-[#0B1120]">
+            Dog Growth<br />Calculator
+          </h1>
+
+          <p class="mt-4 text-xs sm:text-[15px] leading-relaxed text-[#4B5563] max-w-md">
+            Wondering how big your puppy will get? Estimate your puppy's future adult weight and size based on breed, age, and current weight using our vet-approved data models.
+          </p>
+
+          <div class="mt-6 flex items-center gap-3">
+            <div class="flex items-center -space-x-2">
+              <img src="{{ url_for('static', filename='images/about-profile1.png') }}"
+                   alt="Puppy owner profile 1"
+                   class="w-7 h-7 rounded-full object-cover object-top ring-2 ring-[#E6F8F0] bg-white" />
+              <img src="{{ url_for('static', filename='images/about-profile2.png') }}"
+                   alt="Puppy owner profile 2"
+                   class="w-7 h-7 rounded-full object-cover object-top ring-2 ring-[#E6F8F0] bg-white" />
+              <img src="{{ url_for('static', filename='images/about-profile1.png') }}"
+                   alt="Puppy owner profile 3"
+                   class="w-7 h-7 rounded-full object-cover object-top ring-2 ring-[#E6F8F0] bg-white" />
+            </div>
+            <span class="text-[11px] sm:text-xs text-[#4B5563] font-medium">
+              Trusted by 50,000+ new puppy owners weekly.
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Rounded Puppy Photo + Floating Accuracy Card -->
+        <div class="lg:col-span-6 relative">
+          <div class="rounded-3xl overflow-hidden shadow-[0_18px_40px_-14px_rgba(15,23,42,0.18)] border border-white/70 bg-[#14532D]">
+            <img
+              src="https://res.cloudinary.com/hei44wyw/image/upload/v1797044765/main-sample.png"
+              alt="Puppy sitting outdoors on green grass"
+              class="w-full h-56 sm:h-72 lg:h-[300px] object-cover object-center block"
+            />
+          </div>
