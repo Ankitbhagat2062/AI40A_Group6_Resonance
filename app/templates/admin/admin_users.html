@@ -48,6 +48,113 @@
     </div>
   </section>
 
+  <!-- Main Accounts Table Card -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-white border border-[#EEF0F4] shadow-[0_14px_35px_-12px_rgba(15,23,42,0.07)] overflow-hidden">
+
+      <!-- Table Toolbar -->
+      <div class="px-5 sm:px-7 py-4 border-b border-[#F1F5F9] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <h2 class="text-sm sm:text-base font-extrabold text-[#0B1120]">
+          Account Directory
+        </h2>
+        <div class="w-full sm:w-64">
+          <label for="user-search-input" class="sr-only">Filter accounts</label>
+          <input
+            id="user-search-input"
+            type="search"
+            placeholder="Search name, email, or breed..."
+            class="w-full px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#10B981] focus:ring-2 focus:ring-[#10B981]/25 text-xs text-[#111827] placeholder-[#9CA3AF] focus:outline-none transition-all"
+          />
+        </div>
+      </div>
+
+      <!-- Responsive Table Container -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#FAFBFD] border-b border-[#EEF0F4] text-[10.5px] font-bold uppercase tracking-[0.08em] text-[#6B7280]">
+              <th class="py-3.5 px-5 sm:px-6">ID</th>
+              <th class="py-3.5 px-4">Name</th>
+              <th class="py-3.5 px-4">Email</th>
+              <th class="py-3.5 px-4">Role</th>
+              <th class="py-3.5 px-4">Favorite Breed</th>
+              <th class="py-3.5 px-5 sm:px-6 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="users-table-body" class="divide-y divide-[#F1F5F9] text-xs sm:text-[13px] text-[#374151]">
+            {% for u in users %}
+              {% set role_lower = (u.role|lower) if u.role else 'member' %}
+              <tr data-user-row class="hover:bg-[#FAFBFD] transition-colors">
+                <td class="py-4 px-5 sm:px-6 font-bold text-[#6B7280] tabular-nums whitespace-nowrap">
+                  #{{ u.id }}
+                </td>
+
+                <td class="py-4 px-4 font-bold text-[#0B1120] whitespace-nowrap">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-7 h-7 rounded-full bg-[#ECFDF5] text-[#059669] font-extrabold text-[11px] inline-flex items-center justify-center shrink-0">
+                      {{ (u.name[0]|upper) if u.name else 'U' }}
+                    </span>
+                    <span>{{ u.name }}</span>
+                  </div>
+                </td>
+
+                <td class="py-4 px-4 text-[#4B5563] whitespace-nowrap">
+                  {{ u.email }}
+                </td>
+
+                <td class="py-4 px-4 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-bold {{ 'bg-[#EDE9FE] text-[#6D28D9]' if role_lower in ['admin', 'administrator'] else 'bg-[#ECFDF5] text-[#059669]' }}">
+                    {{ u.role }}
+                  </span>
+                </td>
+
+                <td class="py-4 px-4 text-[#4B5563] whitespace-nowrap">
+                  {{ u.favorite_breed or '—' }}
+                </td>
+
+                <td class="py-4 px-5 sm:px-6 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center justify-end gap-2">
+                    <form method="post" action="{{ url_for('users.toggle_role', user_id=u.id) }}" class="inline">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                      <button
+                        type="submit"
+                        class="px-3 py-1.5 rounded-lg bg-white hover:bg-[#F1F5F9] text-[#111827] text-[11px] font-bold border border-[#E5E7EB] transition-colors cursor-pointer"
+                      >
+                        Toggle Role
+                      </button>
+                    </form>
+
+                    <form
+                      method="post"
+                      action="{{ url_for('users.delete_user', user_id=u.id) }}"
+                      class="inline"
+                      onsubmit="return confirm('Delete account for {{ u.name }}?');"
+                    >
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                      <button
+                        type="submit"
+                        class="px-3 py-1.5 rounded-lg bg-[#FFF1F2] hover:bg-[#FFE4E6] text-[#E11D48] text-[11px] font-bold border border-[#FECDD3] transition-colors cursor-pointer"
+                      >
+                        Delete
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="6" class="py-10 px-6 text-center text-xs sm:text-sm text-[#6B7280]">
+                  No registered accounts found.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
 </div>
 
 {% endblock %}
