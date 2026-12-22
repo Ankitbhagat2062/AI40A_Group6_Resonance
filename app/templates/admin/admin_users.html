@@ -1,0 +1,53 @@
+<!-- templates/users/index.html (or admin users directory template) -->
+{% extends "base.html" %}
+{% block title %}User Accounts Directory — Resonance Admin{% endblock %}
+
+{% block content %}
+<div class="w-full bg-gradient-to-b from-[#EBFBF3] via-[#F7FCFA] to-[#FAFBFD] text-[#111827] pb-16 sm:pb-24">
+
+  <!-- Header & Summary Bar -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#DCFCE7] text-[#15803D] text-[10px] font-bold uppercase tracking-[0.1em]">
+          ADMINISTRATOR DIRECTORY
+        </span>
+        <h1 class="mt-2.5 text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0B1120] leading-tight">
+          Registered <span class="text-[#10B981]">Accounts</span>
+        </h1>
+        <p class="mt-1.5 text-xs sm:text-sm text-[#6B7280]">
+          Manage member roles, review profile preferences, and maintain Resonance account access.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="{{ url_for('users.admin_home') }}"
+           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-[#F8FAFC] text-[#111827] text-xs font-bold border border-[#E5E7EB] shadow-2xs transition-colors">
+          <span>&larr; Back to Admin Dashboard</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick Directory Metrics -->
+    {% set total_users = users|length if users is defined else 0 %}
+    <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="rounded-2xl bg-white border border-[#EEF0F4] p-4 shadow-[0_6px_20px_-10px_rgba(15,23,42,0.06)]">
+        <p class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#9CA3AF]">TOTAL ACCOUNTS</p>
+        <p class="mt-1 text-2xl font-extrabold text-[#0B1120] tabular-nums">{{ total_users }}</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-[#EEF0F4] p-4 shadow-[0_6px_20px_-10px_rgba(15,23,42,0.06)]">
+        <p class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#9CA3AF]">ACCESS CONTROL</p>
+        <p class="mt-1 text-sm font-bold text-[#10B981]">Role &amp; Account Moderation</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-[#EEF0F4] p-4 shadow-[0_6px_20px_-10px_rgba(15,23,42,0.06)]">
+        <p class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#9CA3AF]">SECURITY</p>
+        <p class="mt-1 text-sm font-bold text-[#374151]">CSRF-Protected Actions</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+{% endblock %}
