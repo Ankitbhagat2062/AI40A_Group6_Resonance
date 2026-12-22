@@ -85,7 +85,6 @@ QUIZ_QUESTIONS = [
 ]
 
 
-
 BREED_PROFILES = [
     {
         "name": "Golden Retriever",
@@ -268,3 +267,106 @@ BREED_PROFILES = [
         "care_focus": "Structure daily mental work so high focus stays constructive.",
     },
 ]
+
+
+def evaluate_breed_quiz(answers: dict) -> dict:
+    """Score all breeds deterministically against user answers and return top 3 with explanations."""
+    scored = []
+    energy_order = ["light", "moderate", "active", "athlete"]
+
+    for breed in BREED_PROFILES:
+        score = 50
+        reasons = []
+
+        # Living space
+        home = answers.get("home_space", "townhouse")
+        if home in breed["space"]:
+            score += 13
+            reasons.append("well suited to your living space")
+        else:
+            score -= 6
+
+        # Daily exercise alignment
+        user_e = answers.get("exercise_daily", "moderate")
+        if user_e == breed["energy"]:
+            score += 16
+            reasons.append("matches your daily exercise cadence")
+        elif abs(energy_order.index(user_e) - energy_order.index(breed["energy"])) == 1:
+            score += 8
+            reasons.append("aligns closely with your activity schedule")
+        else:
+            score -= 8
+
+        # Experience
+        exp = answers.get("experience", "some")
+        if exp in breed["experience"]:
+            score += 9
+            reasons.append("fits your handling comfort level")
+        else:
+            score -= 7
+
+        # Size preference
+        size_pref = answers.get("size_pref", "flexible")
+        if size_pref == "flexible" or size_pref == breed["size"]:
+            score += 10
+            if size_pref != "flexible":
+                reasons.append(f"right in your preferred {size_pref} weight bracket")
+
+        # Grooming
+        groom = answers.get("grooming", "weekly")
+        if groom in breed["grooming"]:
+            score += 8
+            reasons.append("fits your grooming & shedding tolerance")
+
+        # Household
+        hh = answers.get("household", "solo_couple")
+        if hh in breed["household"]:
+            score += 9
+            reasons.append("harmonizes with your household members")
+
+        # Climate
+        clim = answers.get("climate", "temperate")
+        if clim in breed["climate"]:
+            score += 6
+
+        # Companionship dynamic
+        comp = answers.get("companionship", "playful_partner")
+        if comp in breed["companionship"]:
+            score += 9
+            reasons.append("shares your ideal companionship dynamic")
+
+        clamped_score = max(62, min(98, score))
+        reason_text = (
+            f"{breed['name']} scored {clamped_score}% because it is " + ", ".join(reasons[:3]) + "."
+            if reasons
+            else f"{breed['name']} offers a balanced temperament profile for your routine."
+        )
+
+        scored.append({
+            "name": breed["name"],
+            "score": clamped_score,
+            "size": breed["size"].title(),
+            "energy": breed["energy"].title(),
+            "lifespan": breed["lifespan"],
+            "weight_range": breed["weight_range"],
+            "summary": breed["summary"],
+            "care_focus": breed["care_focus"],
+            "reason": reason_text,
+        })
+
+    scored.sort(key=lambda b: (-b["score"], b["name"]))
+    top_3 = scored[:3]
+
+    top_breed = top_3[0]
+    report_summary = (
+        f"Based on your {answers.get('home_space', 'home').replace('_', ' ')} setting, "
+        f"{answers.get('exercise_daily', 'moderate')} daily exercise plan, and "
+        f"{answers.get('companionship', 'balanced').replace('_', ' ')} companionship style, "
+        f"{top_breed['name']} leads your profile at {top_breed['score']}% compatibility."
+    )
+
+    return {
+        "top_3": top_3,
+        "report_summary": report_summary,
+        "answers": answers,
+    }
