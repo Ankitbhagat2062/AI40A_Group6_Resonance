@@ -44,3 +44,31 @@ class ActivityModel(BaseModel):
                 results.append({**calc, "uses": 1})
         return results
 
+    @classmethod
+    def top_blogs_global(cls, limit: int = 3):
+        rows = db.fetch_all(
+            """
+            SELECT item_key, COUNT(*) AS reads
+            FROM activity_logs
+            WHERE activity_type = 'blog'
+            GROUP BY item_key
+            ORDER BY reads DESC
+            LIMIT %s
+            """,
+            (limit,),
+        )
+        results = []
+        seen = set()
+        blog_map = get_blog_map()
+        all_articles = get_all_blog_articles()
+        for row in rows:
+            art = blog_map.get(row["item_key"])
+            if art:
+                results.append({**art, "reads": int(row["reads"])})
+                seen.add(row["item_key"])
+        for art in all_articles:
+            if len(results) >= limit:
+                break
+            if art["id"] not in seen:
+                results.append({**art, "reads": 1})
+        return results
