@@ -136,4 +136,84 @@ class AuthController(BaseController):
             active_nav="profile",
         )
 
-   
+    @classmethod
+    def update_profile(cls):
+        user = g.current_user
+        form = ProfileUpdateForm()
+        if form.validate_on_submit():
+            new_email = form.email.data.strip().lower()
+            existing = UserModel.find_by_email(new_email)
+            if existing and existing["id"] != user["id"]:
+                flash("That email address is already linked to another account.", "error")
+            else:
+                UserModel.update_profile(
+                    user_id=user["id"],
+                    name=form.name.data,
+                    email=new_email,
+                    bio=form.bio.data or "",
+                    favorite_breed=form.favorite_breed.data or "",
+                )
+                flash("Account details updated.", "success")
+        else:
+            flash("Please provide a valid name and email address.", "error")
+        return redirect(url_for("auth.profile"))
+
+    @classmethod
+    def add_dog(cls):
+        user = g.current_user
+        form = DogRecordForm()
+        if form.validate_on_submit():
+            DogRecordModel.create(
+                user_id=user["id"],
+                dog_name=form.dog_name.data,
+                breed=form.breed.data,
+                age_months=form.age_months.data,
+                weight_lbs=form.weight_lbs.data,
+                notes=form.notes.data or "",
+            )
+            flash(f"Added {form.dog_name.data} to your companion records.", "success")
+        else:
+            flash("Please verify your dog's name, breed, age, and weight.", "error")
+        return redirect(url_for("auth.profile"))
+
+    @classmethod
+    def update_dog(cls, record_id: int):
+        user = g.current_user
+        form = DogRecordForm()
+        if form.validate_on_submit():
+            DogRecordModel.update_owned(
+                record_id=record_id,
+                user_id=user["id"],
+                dog_name=form.dog_name.data,
+                breed=form.breed.data,
+                age_months=form.age_months.data,
+                weight_lbs=form.weight_lbs.data,
+                notes=form.notes.data or "",
+            )
+            flash("Companion record updated.", "success")
+        else:
+            flash("Could not update companion record—check numeric age and weight fields.", "error")
+        return redirect(url_for("auth.profile"))
+
+    @classmethod
+    def delete_dog(cls, record_id: int):
+        user = g.current_user
+        DogRecordModel.delete_owned(record_id=record_id, user_id=user["id"])
+        flash("Companion record removed.", "info")
+        return redirect(url_for("auth.profile"))
+
+    @classmethod
+    def clear_activity(cls):
+        user = g.current_user
+        ActivityModel.clear_for_user(user["id"])
+        QuizResultModel.clear_for_user(user["id"])
+        flash("Your usage history and saved quiz records have been cleared.", "info")
+        return redirect(url_for("auth.profile"))
+
+    @classmethod
+    def delete_account(cls):
+        user = g.current_user
+        UserModel.delete_by_id(user["id"])
+        session.clear()
+        flash("Your Resonance account and all associated data have been permanently deleted.", "info")
+        return redirect(url_for("public.home"))
