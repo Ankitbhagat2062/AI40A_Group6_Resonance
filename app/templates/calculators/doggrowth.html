@@ -101,3 +101,104 @@
               class="w-full h-56 sm:h-72 lg:h-[300px] object-cover object-center block"
             />
           </div>
+
+           <!-- Floating Accuracy Badge -->
+          <div class="mt-3 sm:mt-0 sm:absolute sm:-bottom-5 sm:left-6 bg-white rounded-2xl px-4 py-3 shadow-[0_14px_30px_-8px_rgba(15,23,42,0.14)] border border-[#F1F5F9] flex items-center gap-3 w-full sm:w-auto">
+            <div class="w-8 h-8 rounded-full bg-[#DCFCE7] text-[#10B981] flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <p class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#9CA3AF]">
+                ACCURACY RATE
+              </p>
+              <p class="text-xs sm:text-sm font-extrabold text-[#111827] tabular-nums">
+                98.4% Reliable
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Overlapping Main Calculator Workspace: Input Details (Left) + Estimated Stats (Right) -->
+  <section class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 sm:-mt-16">
+    <div class="rounded-3xl bg-white border border-[#EEF0F4] shadow-[0_18px_45px_-14px_rgba(15,23,42,0.1)] p-6 sm:p-8 lg:p-9">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-9 items-start">
+
+        <!-- Left Form Column -->
+        <div class="lg:col-span-5">
+          <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-[#0B1120] leading-snug mb-4">
+            Input Puppy<br class="hidden sm:inline" /> Details
+          </h2>
+
+          <form id="dog-growth-form" method="post" action="{{ url_for('calculators.show', calculatorname='doggrowth') }}" class="space-y-4">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+            <!-- Dog Breed / Size Selector (Preserves backend "size_class" field) -->
+            <div>
+              <label for="size_class" class="block text-[11px] font-bold text-[#1F2937] mb-1.5">
+                Dog Breed &amp; Size Class
+              </label>
+              <select
+                id="size_class"
+                name="size_class"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs font-semibold text-[#111827] focus:outline-none transition-all"
+              >
+                <option value="toy" {% if init_size == 'toy' %}selected{% endif %}>Toy Breed (&lt; 12 lbs)</option>
+                <option value="small" {% if init_size == 'small' %}selected{% endif %}>Small Breed (12–25 lbs)</option>
+                <option value="medium" {% if init_size == 'medium' %}selected{% endif %}>Medium Breed (26–55 lbs)</option>
+                <option value="large" {% if init_size == 'large' %}selected{% endif %}>Golden Retriever / Large (56–90 lbs)</option>
+                <option value="giant" {% if init_size == 'giant' %}selected{% endif %}>Giant Breed (90+ lbs)</option>
+              </select>
+            </div>
+
+            <!-- Current Age (Weeks) + Current Weight -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="age_weeks" class="block text-[11px] font-bold text-[#1F2937] mb-1.5">
+                  Current Age
+                </label>
+                <div class="relative flex items-center">
+                  <input
+                    id="age_weeks"
+                    name="age_weeks"
+                    type="number"
+                    min="4"
+                    max="104"
+                    step="1"
+                    value="{{ init_weeks }}"
+                    required
+                    class="w-full pl-3.5 pr-12 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs sm:text-sm font-bold text-[#111827] focus:outline-none transition-all tabular-nums"
+                  />
+                  <span class="pointer-events-none absolute right-3 text-[11px] font-medium text-[#9CA3AF]">
+                    Weeks
+                  </span>
+                </div>
+              </div>
+
+              <div>
+                <label for="current_weight_lbs" class="block text-[11px] font-bold text-[#1F2937] mb-1.5">
+                  Current Weight
+                </label>
+                <div class="relative flex items-center">
+                  <input
+                    id="current_weight_lbs"
+                    name="current_weight_lbs"
+                    type="number"
+                    step="0.5"
+                    min="1"
+                    max="200"
+                    value="{{ init_lbs }}"
+                    required
+                    class="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#19C48A] focus:ring-2 focus:ring-[#19C48A]/25 text-xs sm:text-sm font-bold text-[#111827] focus:outline-none transition-all tabular-nums"
+                  />
+                  <span id="weight-unit-suffix" class="pointer-events-none absolute right-3 text-[11px] font-medium text-[#9CA3AF]">
+                    lbs
+                  </span>
+                </div>
+              </div>
+            </div>
