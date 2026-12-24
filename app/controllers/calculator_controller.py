@@ -110,3 +110,92 @@ class CalculatorController(BaseController):
                 result=result,
                 active_nav="calculators",
             )
+
+        if slug == "doggrowth":
+            inputs = {
+                "age_weeks": request.form.get("age_weeks", "18"),
+                "current_weight_lbs": request.form.get("current_weight_lbs", "24"),
+                "size_class": request.form.get("size_class", "medium"),
+            }
+            if request.method == "POST":
+                try:
+                    result = calculate_dog_growth(
+                        int(inputs["age_weeks"]),
+                        float(inputs["current_weight_lbs"]),
+                        inputs["size_class"],
+                    )
+                    ActivityModel.record(user_id, "calculator", slug, meta["name"], inputs)
+                except ValueError:
+                    flash("Please enter valid age in weeks and weight.", "error")
+            else:
+                result = calculate_dog_growth(18, 24, "medium")
+
+            return cls.render(
+                "calculators/doggrowth.html",
+                calc=meta,
+                inputs=inputs,
+                result=result,
+                active_nav="calculators",
+            )
+
+        if slug == "dogname":
+            inputs = {
+                "style": request.form.get("style", "all"),
+                "gender": request.form.get("gender", "all"),
+                "coat": request.form.get("coat", "any"),
+            }
+            result = generate_dog_names(inputs["style"], inputs["gender"], inputs["coat"], count=8)
+            if request.method == "POST":
+                ActivityModel.record(user_id, "calculator", slug, meta["name"], inputs)
+
+            return cls.render(
+                "calculators/dogname.html",
+                calc=meta,
+                inputs=inputs,
+                result=result,
+                active_nav="calculators",
+            )
+
+        if slug == "dogpregnancy":
+            default_date = (datetime.utcnow().date() - timedelta(days=24)).strftime("%Y-%m-%d")
+            inputs = {
+                "breeding_date": request.form.get("breeding_date", default_date),
+            }
+            result = calculate_dog_pregnancy(inputs["breeding_date"])
+            if request.method == "POST":
+                ActivityModel.record(user_id, "calculator", slug, meta["name"], inputs)
+
+            return cls.render(
+                "calculators/dogpregnancy.html",
+                calc=meta,
+                inputs=inputs,
+                result=result,
+                active_nav="calculators",
+            )
+
+        # puppyweight
+        inputs = {
+            "age_weeks": request.form.get("age_weeks", "14"),
+            "current_weight_lbs": request.form.get("current_weight_lbs", "18"),
+            "size_class": request.form.get("size_class", "large"),
+        }
+        if request.method == "POST":
+            try:
+                result = calculate_puppy_weight(
+                    int(inputs["age_weeks"]),
+                    float(inputs["current_weight_lbs"]),
+                    inputs["size_class"],
+                )
+                ActivityModel.record(user_id, "calculator", slug, meta["name"], inputs)
+            except ValueError:
+                flash("Please enter valid puppy age in weeks and current weight.", "error")
+        else:
+            result = calculate_puppy_weight(14, 18, "large")
+
+        return cls.render(
+            "calculators/puppyweight.html",
+            calc=meta,
+            inputs=inputs,
+            result=result,
+            active_nav="calculators",
+        )
