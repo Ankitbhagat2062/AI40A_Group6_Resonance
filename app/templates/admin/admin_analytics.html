@@ -64,6 +64,95 @@
       </div>
     </div>
 
+    <!-- 2. Blog / Article Reads by Category + Chart -->
+    <div class="rounded-3xl bg-white border border-[#EEF0F4] p-6 space-y-5">
+      <div>
+        <h2 class="text-base font-extrabold text-[#0B1120]">Blog &amp; Article Reads by Type</h2>
+        <p class="text-xs text-[#6B7280]">Total article reads: <strong>{{ total_blog_reads }}</strong></p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+        <div class="h-64">
+          <canvas id="blogCatChart"></canvas>
+        </div>
+        <div class="space-y-4">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#FAFBFD] border-b border-[#EEF0F4] text-[10.5px] font-bold uppercase text-[#6B7280]">
+                  <th class="py-2 px-3">Category</th>
+                  <th class="py-2 px-3 text-right">Readers</th>
+                  <th class="py-2 px-3 text-right">Reads</th>
+                  <th class="py-2 px-3 text-right">%</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#F1F5F9]">
+                {% for b in blog_category_stats %}
+                  <tr>
+                    <td class="py-2 px-3 font-bold text-[#0B1120]">{{ b.category }}</td>
+                    <td class="py-2 px-3 text-right tabular-nums">{{ b.unique_users }}</td>
+                    <td class="py-2 px-3 text-right font-bold tabular-nums">{{ b.reads }}</td>
+                    <td class="py-2 px-3 text-right font-bold text-[#059669] tabular-nums">{{ b.pct }}%</td>
+                  </tr>
+                {% else %}
+                  <tr><td colspan="4" class="py-4 text-center text-[#6B7280]">No blog reads logged yet.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#6B7280] mb-1.5">Top Articles</p>
+            <ul class="space-y-1 text-xs">
+              {% for art in top_articles %}
+                <li class="flex justify-between">
+                  <span class="text-[#111827] truncate pr-3">{{ art.title }}</span>
+                  <span class="font-bold tabular-nums shrink-0">{{ art.reads }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Quiz Analytics & Score Chart -->
+    <div class="rounded-3xl bg-white border border-[#EEF0F4] p-6 space-y-5">
+      <div>
+        <h2 class="text-base font-extrabold text-[#0B1120]">Breed Quiz Analytics &amp; Match Scores</h2>
+        <p class="text-xs text-[#6B7280]">
+          Total quiz attempts: <strong>{{ quiz_history|length }}</strong> &bull; Unique users who took quiz: <strong>{{ quiz_unique_users_count }}</strong>
+        </p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+        <div class="h-64">
+          <canvas id="quizScoreChart"></canvas>
+        </div>
+        <div class="overflow-x-auto max-h-64">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#FAFBFD] border-b border-[#EEF0F4] text-[10.5px] font-bold uppercase text-[#6B7280]">
+                <th class="py-2 px-3">User</th>
+                <th class="py-2 px-3">Top Breed</th>
+                <th class="py-2 px-3 text-right">Score</th>
+                <th class="py-2 px-3 text-right">Date</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#F1F5F9]">
+              {% for q in quiz_history %}
+                <tr>
+                  <td class="py-2 px-3 font-bold text-[#0B1120]">{{ q.user_name }}</td>
+                  <td class="py-2 px-3">{{ q.top_breed }}</td>
+                  <td class="py-2 px-3 text-right font-bold text-[#059669] tabular-nums">{{ q.score }}%</td>
+                  <td class="py-2 px-3 text-right text-[11px] text-[#6B7280] tabular-nums">{{ q.created_at }}</td>
+                </tr>
+              {% else %}
+                <tr><td colspan="4" class="py-4 text-center text-[#6B7280]">No quiz submissions yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
   </section>
 </div>
 
