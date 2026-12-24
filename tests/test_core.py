@@ -14,7 +14,6 @@ from app.services.calculators import (
 )
 from app.services.quiz_engine import evaluate_breed_quiz
 
-
 class ResonanceLogicTests(unittest.TestCase):
     def test_dog_age_scaling(self):
         young = calculate_dog_age(1, 0, "medium")
