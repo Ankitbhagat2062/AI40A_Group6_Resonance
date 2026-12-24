@@ -12,7 +12,7 @@ from app.services.calculators import (
     calculate_dog_pregnancy,
     generate_dog_names,
 )
-
+from app.services.quiz_engine import evaluate_breed_quiz
 
 class ResonanceLogicTests(unittest.TestCase):
     def test_dog_age_scaling(self):
@@ -51,6 +51,22 @@ class ResonanceLogicTests(unittest.TestCase):
         self.assertTrue(len(res["names"]) >= 1)
         for item in res["names"]:
             self.assertEqual(item["style"], "nature")
+
+    def test_quiz_engine_returns_top_3(self):
+        result = evaluate_breed_quiz({
+            "home_space": "apartment",
+            "exercise_daily": "light",
+            "experience": "first_time",
+            "size_pref": "small",
+            "grooming": "minimal",
+            "household": "solo_couple",
+            "climate": "temperate",
+            "companionship": "velcro",
+        })
+        self.assertEqual(len(result["top_3"]), 3)
+        self.assertGreaterEqual(result["top_3"][0]["score"], result["top_3"][1]["score"])
+        self.assertIn("French Bulldog", [b["name"] for b in result["top_3"]])
+
 
 if __name__ == "__main__":
     unittest.main()
