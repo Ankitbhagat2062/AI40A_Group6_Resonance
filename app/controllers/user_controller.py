@@ -294,3 +294,99 @@ class UserController(BaseController):
             blogs=blogs,
             active_nav="profile",
         )
+
+    @classmethod
+    def edit_page(cls, blog_id: str):
+        article = BlogArticleModel.get_by_id(blog_id)
+        if not article:
+            abort(404)
+        return cls.render(
+            "admin/admin_edit_blog.html",
+            article=article,
+            calculator_categories=CALCULATOR_CATEGORIES,
+            active_nav="profile",
+        )
+
+    @classmethod
+    def edit_submit(cls, blog_id: str):
+        article = BlogArticleModel.get_by_id(blog_id)
+        if not article:
+            abort(404)
+
+        title = request.form.get("title", "").strip()
+        if not title:
+            flash("Title is required.", "error")
+            return redirect(url_for("users.edit_page", blog_id=blog_id))
+
+        image_file = request.files.get("image_file")
+        uploaded_url = None
+        if image_file and image_file.filename:
+            try:
+                uploaded_url = _upload_blog_image_to_cloudinary(image_file)
+            except Exception as exc:
+                flash(f"Cloudinary upload failed: {exc}", "error")
+                return redirect(url_for("users.edit_page", blog_id=blog_id))
+
+            if not uploaded_url:
+                flash("Unsupported image format. Use PNG, JPG, JPEG, WEBP, or GIF.", "error")
+                return redirect(url_for("users.edit_page", blog_id=blog_id))
+
+        image_path = uploaded_url or request.form.get("image", "").strip() or article["image"]
+
+        headings = request.form.getlist("section_heading[]")
+        bodies = request.form.getlist("section_body[]")
+        sections = [
+            {"heading": h.strip(), "body": b.strip()}
+            for h, b in zip(headings, bodies)
+            if h.strip() and b.strip()
+        ]
+
+        questions = request.form.getlist("faq_q[]")
+        answers = request.form.getlist("faq_a[]")
+        faqs = [
+            {"q": q.strip(), "a": a.strip()}
+            for q, a in zip(questions, answers)
+            if q.strip() and a.strip()
+        ]
+
+        BlogArticleModel.update_article(
+            blog_id,
+            {
+                "title": title,
+                "subtitle": request.form.get("subtitle", ""),
+                "category": request.form.get("category", article["category"]),
+                "author": request.form.get("author", ""),
+                "published": request.form.get("published", ""),
+                "read_time": request.form.get("read_time", "6 min read"),
+                "image": image_path,
+                "image_alt": request.form.get("image_alt", ""),
+                "excerpt": request.form.get("excerpt", ""),
+                "pull_quote": request.form.get("pull_quote", ""),
+                "sections": sections,
+                "faqs": faqs,
+            },
+        )
+        flash(f"Blog '{title}' updated.", "success")
+        return redirect(url_for("users.blog_list"))
+
+    @classmethod
+    def delete_blog(cls, blog_id: str):
+        article = BlogArticleModel.get_by_id(blog_id)
+        if not article:
+            abort(404)
+        BlogArticleModel.delete_article(blog_id)
+        flash(f"Blog '{article['title']}' deleted.", "info")
+        return redirect(url_for("users.blog_list"))
+
+    @classmethod
+    def bulk_delete_blogs(cls):
+        selected_ids = request.form.getlist("blog_ids")
+        if not selected_ids:
+            flash("Please select at least one blog to delete.", "error")
+            return redirect(url_for("users.blog_list"))
+        deleted_count = BlogArticleModel.delete_articles(selected_ids)
+        flash(f"Deleted {deleted_count} selected blog(s).", "info")
+        return redirect(url_for("users.blog_list"))
+
+
+
