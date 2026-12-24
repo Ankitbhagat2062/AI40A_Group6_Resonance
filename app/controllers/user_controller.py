@@ -190,3 +190,107 @@ class UserController(BaseController):
             unique_emailers_count=len(unique_senders),
             active_nav="profile",
         )
+
+    @classmethod
+    def list_users(cls):
+        users = UserModel.list_all()
+        return cls.render("admin/admin_users.html", users=users, active_nav="profile")
+
+    @classmethod
+    def toggle_role(cls, user_id: int):
+        if user_id == g.current_user["id"]:
+            flash("You cannot change your own active admin role.", "error")
+            return redirect(url_for("users.list_users"))
+        target = UserModel.find_by_id(user_id)
+        if not target:
+            flash("User account not found.", "error")
+            return redirect(url_for("users.list_users"))
+        new_role = "user" if target["role"] == "admin" else "admin"
+        UserModel.update_role(user_id, new_role)
+        flash(f"Updated {target['name']} role to {new_role}.", "success")
+        return redirect(url_for("users.list_users"))
+
+    @classmethod
+    def delete_user(cls, user_id: int):
+        if user_id == g.current_user["id"]:
+            flash("Use Profile Settings to delete your own account.", "error")
+            return redirect(url_for("users.list_users"))
+        UserModel.delete_by_id(user_id)
+        flash("User account deleted.", "info")
+        return redirect(url_for("users.list_users"))
+
+    @classmethod
+    def create_page(cls):
+        return cls.render(
+            "admin/admin_create_blog.html",
+            calculator_categories=CALCULATOR_CATEGORIES,
+            active_nav="profile",
+        )
+   
+    @classmethod
+    def create_submit(cls):
+        title = request.form.get("title", "").strip()
+        if not title:
+            flash("Title is required.", "error")
+            return redirect(url_for("users.create_page"))
+
+        image_file = request.files.get("image_file")
+        uploaded_url = None
+        if image_file and image_file.filename:
+            try:
+                uploaded_url = _upload_blog_image_to_cloudinary(image_file)
+            except Exception as exc:
+                flash(f"Cloudinary upload failed: {exc}", "error")
+                return redirect(url_for("users.create_page"))
+
+            if not uploaded_url:
+                flash("Unsupported image format. Use PNG, JPG, JPEG, WEBP, or GIF.", "error")
+                return redirect(url_for("users.create_page"))
+
+        image_path = uploaded_url or request.form.get("image", "").strip() or "/static/images/blog_senior.jpg"
+
+        headings = request.form.getlist("section_heading[]")
+        bodies = request.form.getlist("section_body[]")
+        sections = [
+            {"heading": h.strip(), "body": b.strip()}
+            for h, b in zip(headings, bodies)
+            if h.strip() and b.strip()
+        ]
+
+        questions = request.form.getlist("faq_q[]")
+        answers = request.form.getlist("faq_a[]")
+        faqs = [
+            {"q": q.strip(), "a": a.strip()}
+            for q, a in zip(questions, answers)
+            if q.strip() and a.strip()
+        ]
+
+        article_id = BlogArticleModel.create_article(
+            {
+                "id": request.form.get("id", ""),
+                "title": title,
+                "subtitle": request.form.get("subtitle", ""),
+                "category": request.form.get("category", "Longevity Science"),
+                "author": request.form.get("author", ""),
+                "published": request.form.get("published", ""),
+                "read_time": request.form.get("read_time", "5 min read"),
+                "image": image_path,
+                "image_alt": request.form.get("image_alt", ""),
+                "excerpt": request.form.get("excerpt", ""),
+                "pull_quote": request.form.get("pull_quote", ""),
+                "sections": sections,
+                "faqs": faqs,
+            }
+        )
+        flash(f"Blog '{title}' created ({article_id}).", "success")
+        return redirect(url_for("blog.article", article_id=article_id))                            
+
+    #
+    @classmethod
+    def blog_list(cls):
+        blogs = BlogArticleModel.list_all_dicts()
+        return cls.render(
+            "admin/admin_blog_list.html",
+            blogs=blogs,
+            active_nav="profile",
+        )
