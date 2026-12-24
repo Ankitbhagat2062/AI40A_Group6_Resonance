@@ -153,7 +153,75 @@
       </div>
     </div>
 
+    <!-- 4. Contact Form Messages & How Many Emailed Us -->
+    <div class="rounded-3xl bg-white border border-[#EEF0F4] p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold text-[#0B1120]">Contact Us Messages</h2>
+          <p class="text-xs text-[#6B7280]">
+            Total messages: <strong>{{ contact_messages|length }}</strong> &bull; Unique senders who emailed: <strong>{{ unique_emailers_count }}</strong>
+          </p>
+        </div>
+      </div>
+      <div class="divide-y divide-[#F1F5F9]">
+        {% for msg in contact_messages %}
+          <div class="py-3.5 space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold text-[#0B1120]">{{ msg.subject }}</div>
+              <div class="text-[11px] text-[#6B7280] tabular-nums">{{ msg.created_at }}</div>
+            </div>
+            <div class="text-[11px] text-[#6B7280]">From <strong>{{ msg.name }}</strong> ({{ msg.email }})</div>
+            <p class="text-xs text-[#374151] whitespace-pre-line">{{ msg.message }}</p>
+          </div>
+        {% else %}
+          <div class="py-6 text-center text-xs text-[#6B7280]">No contact messages yet.</div>
+        {% endfor %}
+      </div>
+    </div>
+
   </section>
 </div>
 
+<script>
+  (function () {
+    const calcData = {{ calc_analytics | tojson }};
+    new Chart(document.getElementById('calcChart'), {
+      type: 'bar',
+      data: {
+        labels: calcData.map(d => d.name),
+        datasets: [
+          { label: 'Total Runs', data: calcData.map(d => d.runs), backgroundColor: '#10B981' },
+          { label: 'Unique Users', data: calcData.map(d => d.unique_users), backgroundColor: '#0B1120' }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    const blogCatData = {{ blog_category_stats | tojson }};
+    new Chart(document.getElementById('blogCatChart'), {
+      type: 'doughnut',
+      data: {
+        labels: blogCatData.map(d => d.category + ' (' + d.pct + '%)'),
+        datasets: [{
+          data: blogCatData.map(d => d.reads),
+          backgroundColor: ['#10B981', '#059669', '#34D399', '#0B1120', '#6B7280']
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    const breedData = {{ breed_avg_stats | tojson }};
+    new Chart(document.getElementById('quizScoreChart'), {
+      type: 'bar',
+      data: {
+        labels: breedData.map(d => d.breed),
+        datasets: [
+          { label: 'Avg Match Score (%)', data: breedData.map(d => d.avg_score), backgroundColor: '#10B981' },
+          { label: 'Attempts', data: breedData.map(d => d.attempts), backgroundColor: '#6B7280' }
+        ]
+      },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+  })();
+</script>
 {% endblock %}
