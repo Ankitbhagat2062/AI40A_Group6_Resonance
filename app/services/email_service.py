@@ -43,20 +43,19 @@ def send_quiz_report_email(recipient_name: str, recipient_email: str, report: di
     smtp_port = int(current_app.config.get("SMTP_PORT", 587))
     smtp_from = current_app.config.get("SMTP_FROM", "reports@resonance.pet")
 
-    if smtp_host and smtp_user and smtp_password:
-        try:
-            msg = EmailMessage()
-            msg["Subject"] = "Your Resonance Top 3 Dog Breed Match Report"
-            msg["From"] = smtp_from
-            msg["To"] = recipient_email
-            msg.set_content(body)
-            with smtplib.SMTP(smtp_host, smtp_port, timeout=10) as server:
-                server.starttls()
-                server.login(smtp_user, smtp_password)
-                server.send_message(msg)
-            return True, f"Sent via SMTP to {recipient_email}"
-        except Exception as exc:
-            return False, f"Report saved; SMTP delivery deferred ({exc.__class__.__name__})"
+    if not (smtp_host and smtp_user and smtp_password):
+        return False, "SMTP email delivery is not configured"
 
-    # Local preview / sandbox fallback: report is stored in DB and rendered as delivered preview
-    return True, f"Report delivered for {recipient_email} (full copy shown below)"
+    try:
+        msg = EmailMessage()
+        msg["Subject"] = "Your Resonance Top 3 Dog Breed Match Report"
+        msg["From"] = smtp_from
+        msg["To"] = recipient_email
+        msg.set_content(body)
+        with smtplib.SMTP(smtp_host, smtp_port, timeout=10) as server:
+            server.starttls()
+            server.login(smtp_user, smtp_password)
+            server.send_message(msg)
+        return True, f"Sent via SMTP to {recipient_email}"
+    except Exception as exc:
+        return False, f"Failed to send email ({exc.__class__.__name__})"
