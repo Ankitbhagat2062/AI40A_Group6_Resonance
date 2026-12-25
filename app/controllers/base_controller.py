@@ -1,5 +1,6 @@
 from urllib.parse import urlparse
 from flask import g, render_template
+from app.models.activity import ActivityModel
 
 
 GLOBAL_FAQS = [
@@ -39,5 +40,7 @@ class BaseController:
     @staticmethod
     def render(template_name: str, **context):
         context.setdefault("current_user", getattr(g, "current_user", None))
+        context.setdefault("most_used_calculators", ActivityModel.top_calculators_global(4))
+        context.setdefault("top_blog_articles", ActivityModel.top_blogs_global(3))
         context.setdefault("page_faqs", GLOBAL_FAQS)
         return render_template(template_name, **context)
