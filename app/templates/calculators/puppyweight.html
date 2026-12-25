@@ -344,3 +344,109 @@
             </div>
           {% endif %}
         </div>
+
+          <!-- Growth Curve Comparison Card -->
+        <div class="bg-white rounded-3xl border border-[#EEF0F4] shadow-[0_14px_35px_-12px_rgba(15,23,42,0.07)] p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-sm sm:text-base font-extrabold text-[#0B1120]">
+              Growth Curve Comparison
+            </h2>
+            <div class="flex items-center gap-4 text-[10.5px] font-medium text-[#6B7280]">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+                <span>Standard Curve</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#3B82F6]"></span>
+                <span>Your Puppy</span>
+              </span>
+            </div>
+          </div>
+
+          <svg viewBox="0 0 460 195" class="w-full h-auto overflow-visible" role="img" aria-label="Puppy growth curve comparison chart">
+            <line x1="34" y1="16" x2="445" y2="16" stroke="#F1F5F9" stroke-width="1" />
+            <text x="27" y="20" text-anchor="end" font-size="8.5" fill="#9CA3AF">35</text>
+
+            <line x1="34" y1="42" x2="445" y2="42" stroke="#F1F5F9" stroke-width="1" />
+            <text x="27" y="46" text-anchor="end" font-size="8.5" fill="#9CA3AF">30</text>
+
+            <line x1="34" y1="68" x2="445" y2="68" stroke="#F1F5F9" stroke-width="1" />
+            <text x="27" y="72" text-anchor="end" font-size="8.5" fill="#9CA3AF">25</text>
+
+            <line x1="34" y1="94" x2="445" y2="94" stroke="#F1F5F9" stroke-width="1" />
+            <text x="27" y="98" text-anchor="end" font-size="8.5" fill="#9CA3AF">20</text>
+
+            <line x1="34" y1="120" x2="445" y2="120" stroke="#F1F5F9" stroke-width="1" />
+            <text x="27" y="124" text-anchor="end" font-size="8.5" fill="#9CA3AF">15</text>
+
+            <line x1="34" y1="146" x2="445" y2="146" stroke="#F1F5F9" stroke-width="1" />
+            <text x="27" y="150" text-anchor="end" font-size="8.5" fill="#9CA3AF">10</text>
+
+            <line x1="34" y1="172" x2="445" y2="172" stroke="#E5E7EB" stroke-width="1" />
+            <text x="27" y="176" text-anchor="end" font-size="8.5" fill="#9CA3AF">0</text>
+
+            <!-- Standard Curve Fill & Line -->
+            <path d="M34,170 C75,160 105,146 135,126 C185,92 225,62 275,42 C325,24 385,18 445,16 L445,172 L34,172 Z"
+                  fill="#10B981" fill-opacity="0.06" />
+            <path d="M34,170 C75,160 105,146 135,126 C185,92 225,62 275,42 C325,24 385,18 445,16"
+                  fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" />
+
+            <!-- Puppy Trajectory Line -->
+            <polyline fill="none" stroke="#3B82F6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                      points="34,170 72,156 110,141 148,125" />
+            <circle cx="34" cy="170" r="2.8" fill="#3B82F6" />
+            <circle cx="72" cy="156" r="2.8" fill="#3B82F6" />
+            <circle cx="110" cy="141" r="2.8" fill="#3B82F6" />
+            <circle id="pw-plot-dot" cx="148" cy="125" r="3.6" fill="#3B82F6" />
+
+            <!-- X-Axis Month Labels -->
+            <text x="34" y="186" text-anchor="middle" font-size="8" fill="#9CA3AF">Birth</text>
+            <text x="72" y="186" text-anchor="middle" font-size="8" fill="#9CA3AF">1mo</text>
+            <text x="110" y="186" text-anchor="middle" font-size="8" fill="#9CA3AF">2mo</text>
+            <text x="148" y="186" text-anchor="middle" font-size="8" fill="#9CA3AF">3mo</text>
+            <text x="186" y="186" text-anchor="middle" font-size="8" fill="#9CA3AF">4mo</text>
+            <text x="224" y="186" text-anchor="middle" font-size="8" fill="#9CA3AF">5mo</text>
+            <text x="262" y="186" text-anchor="middle" font-size="8" fill="#9CA3AF">6mo</text>
+            <text x="300" y="186" text-anchor="middle" font-size="8" fill="#9CA3AF">8mo</text>
+            <text x="338" y="186" text-anchor="middle" font-size="8" fill="#9CA3AF">10mo</text>
+            <text x="376" y="186" text-anchor="middle" font-size="8" fill="#9CA3AF">12mo</text>
+            <text x="412" y="186" text-anchor="middle" font-size="8" fill="#9CA3AF">14mo</text>
+            <text x="444" y="186" text-anchor="middle" font-size="8" fill="#9CA3AF">18mo</text>
+          </svg>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Growth Support Recommendations (3 Cards Row) -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16">
+    <div class="text-center max-w-xl mx-auto mb-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B1120]">
+        Growth Support Recommendations
+      </h2>
+      <p class="mt-1.5 text-xs sm:text-sm text-[#6B7280]">
+        Expert-backed advice tailored to your puppy's current developmental stage.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-white rounded-2xl border border-[#EEF0F4] p-6 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.05)] flex flex-col justify-between">
+        <div>
+          <span class="w-9 h-9 rounded-xl bg-[#FFEDD5] text-[#EA580C] inline-flex items-center justify-center mb-4 text-base">
+            &#127858;
+          </span>
+          <h3 class="text-sm sm:text-[15px] font-extrabold text-[#0B1120]">
+            Optimal Feeding
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#6B7280]">
+            Feed age-appropriate puppy nutrition with balanced calcium and phosphorus levels to support steady skeletal growth without excess weight gain.
+          </p>
+        </div>
+        <a href="{{ url_for('blog.index') }}" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#10B981] hover:text-[#059669]">
+          <span>View Feeding Guide</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+
