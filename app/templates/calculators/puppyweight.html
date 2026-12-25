@@ -448,5 +448,87 @@
           <span>&rarr;</span>
         </a>
       </div>
+      
 
+
+      <div class="bg-white rounded-2xl border border-[#EEF0F4] p-6 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.05)] flex flex-col justify-between">
+        <div>
+          <span class="w-9 h-9 rounded-xl bg-[#DBEAFE] text-[#2563EB] inline-flex items-center justify-center mb-4 text-base">
+            &#129658;
+          </span>
+          <h3 class="text-sm sm:text-[15px] font-extrabold text-[#0B1120]">
+            Vet Check-ups
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#6B7280]">
+            Keep up with scheduled booster vaccinations, weight checks, and body condition evaluations as growth accelerates.
+          </p>
+        </div>
+        <a href="{{ url_for('calculators.show', calculatorname='doggrowth') }}" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#10B981] hover:text-[#059669]">
+          <span>Open Growth Tracker</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#EEF0F4] p-6 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.05)] flex flex-col justify-between">
+        <div>
+          <span class="w-9 h-9 rounded-xl bg-[#DCFCE7] text-[#16A34A] inline-flex items-center justify-center mb-4 text-base">
+            &#127939;
+          </span>
+          <h3 class="text-sm sm:text-[15px] font-extrabold text-[#0B1120]">
+            Exercise Limit
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#6B7280]">
+            Prioritize short, low-impact play sessions and sniff walks while avoiding repetitive jumping or hard pavement pounding on developing joints.
+          </p>
+        </div>
+        <a href="{{ url_for('calculators.show', calculatorname='dogage') }}" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#10B981] hover:text-[#059669]">
+          <span>Age &amp; Stage Guide</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Bottom Editorial Split: Left Guides & Table + Right Ad Slot & Dark Reminder Card -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Column (8 Cols): How It Works + Breed Size Table + When Puppies Stop Growing -->
+      <div class="lg:col-span-8 space-y-10">
+
+        <!-- How Puppy Weight Prediction Works -->
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B1120]">
+            How Puppy Weight Prediction Works
+          </h2>
+
+          <div class="mt-4 rounded-2xl bg-[#ECFDF5]/60 border border-[#D1FAE5] p-5 space-y-4">
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#10B981] text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0 mt-0.5">
+                1
+              </span>
+              <p class="text-xs leading-relaxed text-[#374151]">
+                <strong class="font-bold text-[#111827]">Breed Size Baseline:</strong> Maps expected growth velocity across Toy, Small, Medium, Large, and Giant categories.
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#10B981] text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0 mt-0.5">
+                2
+              </span>
+              <p class="text-xs leading-relaxed text-[#374151]">
+                <strong class="font-bold text-[#111827]">Growth Curve Analysis:</strong> Compares current weight and age in weeks against non-linear maturity percentages.
+              </p>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#10B981] text-white text-xs font-extrabold inline-flex items-center justify-center shrink-0 mt-0.5">
+                3
+              </span>
+              <p class="text-xs leading-relaxed text-[#374151]">
+                <strong class="font-bold text-[#111827]">Range &amp; Checkpoint Projection:</strong> Estimates an adult weight band plus checkpoint milestones in both pounds and kilograms.
+              </p>
+            </div>
+          </div>
+        </div>
 
