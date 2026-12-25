@@ -85,3 +85,56 @@ class QuizController(BaseController):
             selected_answers={},
             active_nav="quiz",
         )
+
+    @classmethod
+    def result(cls):
+        user = g.current_user
+        latest = QuizResultModel.latest_for_user(user["id"])
+        if not latest:
+            flash("Complete the 8-question assessment first to view your personalized report.", "info")
+            return redirect(url_for("quiz.start"))
+
+        form = QuizReportEmailForm(
+            recipient_name=latest.get("recipient_name") or user["name"],
+            recipient_email=latest.get("recipient_email") or user["email"],
+        )
+
+        if request.method == "POST":
+            if form.validate_on_submit():
+                report_payload = {
+                    "top_3": latest["top_3"],
+                    "report_summary": latest["report_summary"],
+                }
+                sent, status_msg = send_quiz_report_email(
+                    recipient_name=form.recipient_name.data,
+                    recipient_email=form.recipient_email.data,
+                    report=report_payload,
+                )
+                QuizResultModel.mark_emailed(
+                    result_id=latest["id"],
+                    user_id=user["id"],
+                    recipient_name=form.recipient_name.data,
+                    recipient_email=form.recipient_email.data,
+                    sent=sent,
+                    status_msg=status_msg,
+                )
+                latest = QuizResultModel.latest_for_user(user["id"])
+                if sent:
+                    flash(f"Full Breed Match Report sent to {form.recipient_email.data}.", "success")
+                else:
+                    flash(f"Could not send email to {form.recipient_email.data}: {status_msg}", "error")
+            else:
+                flash("Please enter a valid name and email address to receive your full report.", "error")
+
+        report_preview = build_quiz_report_text(
+            latest.get("recipient_name") or user["name"],
+            {"top_3": latest["top_3"], "report_summary": latest["report_summary"]},
+        )
+
+        return cls.render(
+            "quiz/email.html",
+            form=form,
+            quiz_result=latest,
+            report_preview=report_preview,
+            active_nav="quiz",
+        )
