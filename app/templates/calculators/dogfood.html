@@ -2,89 +2,214 @@
 {% block title %}Dog Food Calculator — Resonance{% endblock %}
 
 {% block content %}
-<section class="section">
-  <div class="container">
-    <div class="justify-between mb-4">
-      <div>
-        <p class="kicker">Nutrition Calculator</p>
-        <h1 class="display-hero">{{ calc.name }}</h1>
-      </div>
-      <a href="{{ url_for('calculators.home') }}" class="btn btn-secondary btn-sm">All Calculators</a>
+<!-- Hero -->
+<section class="bg-[#2ecc97] text-white">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-2 lg:py-24">
+    <div>
+      <h1 class="text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">Dog Food<br>Calculator</h1>
+      <p class="mt-6 max-w-md text-base leading-6 text-white/90">Calculate the perfect portion sizes based on your dog's weight, age, and activity level to ensure optimal health and longevity.</p>
+      <ul class="mt-8 flex flex-wrap gap-3 text-xs">
+        <li class="rounded-full border border-white/25 bg-white/15 px-4 py-2">✓&nbsp; Vet-Approved Formula</li>
+        <li class="rounded-full border border-white/25 bg-white/15 px-4 py-2">✓&nbsp; Precision Portions</li>
+      </ul>
     </div>
+    <img src="PUPPY_IMAGE_URL" alt="Puppy playing with a ball" class="mx-auto w-full max-w-sm">
+  </div>
+</section>
 
-    <div class="split-asymmetric mt-4">
-      <div class="card">
-        <h2 class="display-h3 mb-3">Daily Ration Parameters</h2>
-        <form method="post" action="{{ url_for('calculators.show', calculatorname='dogfood') }}" class="form-stack">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-          <div class="field">
-            <label for="weight_lbs">Body Weight (lbs)</label>
-            <input id="weight_lbs" name="weight_lbs" type="number" step="0.5" min="2" max="260" class="input" value="{{ inputs.weight_lbs }}" required />
-          </div>
-          <div class="field">
-            <label for="life_stage">Life Stage &amp; Neuter Status</label>
-            <select id="life_stage" name="life_stage" class="select">
-              <option value="puppy_young" {% if inputs.life_stage == 'puppy_young' %}selected{% endif %}>Puppy (&lt; 4 months)</option>
-              <option value="puppy_older" {% if inputs.life_stage == 'puppy_older' %}selected{% endif %}>Puppy (4–12 months)</option>
-              <option value="adult_neutered" {% if inputs.life_stage == 'adult_neutered' %}selected{% endif %}>Adult (Neutered / Spayed)</option>
-              <option value="adult_intact" {% if inputs.life_stage == 'adult_intact' %}selected{% endif %}>Adult (Intact)</option>
-              <option value="weight_loss" {% if inputs.life_stage == 'weight_loss' %}selected{% endif %}>Weight Management</option>
-              <option value="senior" {% if inputs.life_stage == 'senior' %}selected{% endif %}>Senior (7+ years)</option>
-              <option value="working" {% if inputs.life_stage == 'working' %}selected{% endif %}>Active Working / Sporting</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="activity_level">Daily Activity Level</label>
-            <select id="activity_level" name="activity_level" class="select">
-              <option value="low" {% if inputs.activity_level == 'low' %}selected{% endif %}>Low (&lt; 30 min walk)</option>
-              <option value="moderate" {% if inputs.activity_level == 'moderate' %}selected{% endif %}>Moderate (45–60 min daily)</option>
-              <option value="high" {% if inputs.activity_level == 'high' %}selected{% endif %}>High (90+ min active play)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="kcal_per_cup">Kibble Density (kcal per cup)</label>
-            <input id="kcal_per_cup" name="kcal_per_cup" type="number" min="200" max="650" class="input" value="{{ inputs.kcal_per_cup }}" required />
-          </div>
-          <button type="submit" class="btn btn-primary">Calculate Daily Ration</button>
-        </form>
+<div class="bg-gray-50 py-4 text-center text-xs uppercase tracking-widest text-gray-400">Advertisement Space</div>
+
+<!-- Calculator -->
+<section class="bg-gray-50 px-4 py-14">
+  <div class="mx-auto grid max-w-4xl items-start gap-10 rounded-3xl bg-white p-6 shadow-xl shadow-gray-200/60 sm:p-10 md:grid-cols-2">
+
+    <form id="dog-form" method="post" action="{{ url_for('calculators.show', calculatorname='dogfood') }}" class="min-w-0 space-y-5 text-gray-900">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <!-- Fields your view already reads; filled in by the script below -->
+      <input type="hidden" name="weight_lbs" id="weight_lbs" value="{{ inputs.weight_lbs }}">
+      <input type="hidden" name="life_stage" id="life_stage" value="{{ inputs.life_stage|default('adult_neutered') }}">
+      <input type="hidden" name="activity_level" id="activity_level" value="{{ inputs.activity_level|default('moderate') }}">
+
+      <h2 class="flex items-center gap-3 text-xl font-bold"><span class="grid size-9 place-items-center rounded-lg bg-green-100" aria-hidden="true">🧮</span>Details</h2>
+
+      <fieldset>
+        <legend class="mb-2 text-xs font-bold uppercase text-gray-600">Dog Weight</legend>
+        <div class="grid grid-cols-2 rounded-xl bg-gray-100 p-1 text-center text-xs font-semibold text-gray-500">
+          <label><input type="radio" name="unit" value="kg" class="peer sr-only" {% if request.form.get('unit') != 'lbs' %}checked{% endif %}><span class="block cursor-pointer rounded-lg py-2 peer-checked:bg-white peer-checked:text-gray-900 peer-checked:shadow peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500">kg</span></label>
+          <label><input type="radio" name="unit" value="lbs" class="peer sr-only" {% if request.form.get('unit') == 'lbs' %}checked{% endif %}><span class="block cursor-pointer rounded-lg py-2 peer-checked:bg-white peer-checked:text-gray-900 peer-checked:shadow peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500">lbs</span></label>
+        </div>
+        <input type="number" step="any" id="weight" name="weight" value="{{ request.form.get('weight', '') }}" required aria-label="Dog weight" placeholder="Enter weight (e.g. 25)" class="mt-2 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none">
+      </fieldset>
+
+      <fieldset>
+        <legend class="mb-2 text-xs font-bold uppercase text-gray-600">Age</legend>
+        <div class="grid grid-cols-2 gap-3">
+          <input type="number" min="0" max="30" id="age_years" name="age_years" value="{{ request.form.get('age_years', '') }}" aria-label="Age in years" placeholder="Years" class="w-full min-w-0 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none">
+          <input type="number" min="0" max="11" id="age_months" name="age_months" value="{{ request.form.get('age_months', '') }}" aria-label="Additional months" placeholder="Months" class="w-full min-w-0 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none">
+        </div>
+        <label class="mt-2 flex items-center gap-2 text-sm text-gray-600">
+          <input type="checkbox" id="neutered" name="neutered" class="accent-emerald-600" {% if (request.method != 'POST' and inputs.life_stage != 'adult_intact') or request.form.get('neutered') %}checked{% endif %}>
+          Neutered / spayed
+        </label>
+      </fieldset>
+
+      <div>
+        <label for="activity" class="mb-2 block text-xs font-bold uppercase text-gray-600">Activity Level</label>
+        <select id="activity" name="activity" class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm focus:border-emerald-500 focus:outline-none">
+          <option value="low" {% if request.form.get('activity') == 'low' %}selected{% endif %}>Low (Short Walks)</option>
+          <option value="moderate" {% if request.form.get('activity') == 'moderate' or not request.form.get('activity') %}selected{% endif %}>Moderate (Standard Walk)</option>
+          <option value="high" {% if request.form.get('activity') == 'high' %}selected{% endif %}>High (Active Play)</option>
+          <option value="working" {% if request.form.get('activity') == 'working' %}selected{% endif %}>Working / Sporting</option>
+        </select>
+      </div>
+
+      <fieldset>
+        <legend class="mb-2 text-xs font-bold uppercase text-gray-600">Body Condition</legend>
+        <div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold">
+          <label><input type="radio" name="condition" value="under" class="peer sr-only" {% if request.form.get('condition') == 'under' %}checked{% endif %}><span class="block cursor-pointer rounded-xl border border-gray-200 py-3 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500">Underweight</span></label>
+          <label><input type="radio" name="condition" value="ideal" class="peer sr-only" {% if request.form.get('condition') == 'ideal' or not request.form.get('condition') %}checked{% endif %}><span class="block cursor-pointer rounded-xl border border-gray-200 py-3 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500">Ideal</span></label>
+          <label><input type="radio" name="condition" value="over" class="peer sr-only" {% if request.form.get('condition') == 'over' %}checked{% endif %}><span class="block cursor-pointer rounded-xl border border-gray-200 py-3 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500">Overweight</span></label>
+        </div>
+      </fieldset>
+
+      <details class="text-sm text-gray-600">
+        <summary class="cursor-pointer">Food calories (optional)</summary>
+        <label for="kcal_per_cup" class="mt-2 block">kcal per cup</label>
+        <input type="number" min="200" max="650" id="kcal_per_cup" name="kcal_per_cup" value="{{ inputs.kcal_per_cup|default(350) }}" required class="mt-1 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
+      </details>
+
+      <button type="submit" class="w-full rounded-xl bg-gray-900 py-4 text-sm font-bold text-white shadow-lg transition hover:bg-gray-800">Calculate Daily Food</button>
+    </form>
+
+    <!-- Results -->
+    <div class="rounded-2xl border border-gray-100 bg-gray-50 p-6 text-gray-900" aria-live="polite">
+      <p class="text-center text-xs font-bold uppercase tracking-wider text-gray-500">Estimated Daily Intake</p>
+      <p class="text-center text-5xl font-extrabold tabular-nums">{{ result.daily_kcal|default('—') }}<span class="text-lg text-emerald-500">kcal</span></p>
+
+      <div class="mt-6 space-y-4">
+        <div class="flex items-center gap-4 rounded-xl border border-gray-100 bg-white p-3 shadow-sm">
+          <span class="grid size-10 place-items-center rounded-lg bg-yellow-100" aria-hidden="true">🥣</span>
+          <div><p class="text-[10px] font-bold uppercase text-gray-500">Estimated Cups</p><p class="font-bold">{% if result %}{{ result.cups_per_day }} Cups / Day{% else %}—{% endif %}</p></div>
+        </div>
+        <div class="flex items-center gap-4 rounded-xl border border-gray-100 bg-white p-3 shadow-sm">
+          <span class="grid size-10 place-items-center rounded-lg bg-blue-100" aria-hidden="true">🕒</span>
+          <div><p class="text-[10px] font-bold uppercase text-gray-500">Meal Frequency</p><p class="font-bold">{% if result %}Split into {{ result.meals_per_day }} meals{% else %}—{% endif %}</p></div>
+        </div>
       </div>
 
       {% if result %}
-        <div class="card">
-          <p class="kicker">Recommended Daily Intake</p>
-          <div class="kpi-strip">
-            <div class="kpi-cell">
-              <div class="kpi-value">{{ result.daily_kcal }}</div>
-              <div class="kpi-label">Daily Calories (kcal)</div>
-            </div>
-            <div class="kpi-cell">
-              <div class="kpi-value">{{ result.cups_per_day }}</div>
-              <div class="kpi-label">Dry Kibble Cups</div>
-            </div>
-            <div class="kpi-cell">
-              <div class="kpi-value">{{ result.kibble_grams }} g</div>
-              <div class="kpi-label">Dry Weight / Day</div>
-            </div>
-            <div class="kpi-cell">
-              <div class="kpi-value">{{ result.water_ml }} ml</div>
-              <div class="kpi-label">Daily Water Target</div>
-            </div>
-          </div>
-
-          <div class="table-wrap mt-4">
-            <table class="data-table">
-              <tbody>
-                <tr><th>Metabolic Weight</th><td class="tabular-nums">{{ result.weight_kg }} kg</td></tr>
-                <tr><th>Resting Energy (RER)</th><td class="tabular-nums">{{ result.rer_kcal }} kcal/day</td></tr>
-                <tr><th>Fresh Cooked Equivalent</th><td class="tabular-nums">{{ result.fresh_grams }} g/day</td></tr>
-                <tr><th>Suggested Meal Split</th><td class="tabular-nums">{{ result.meals_per_day }} meals/day</td></tr>
-                <tr><th>Profile Applied</th><td>{{ result.stage_label }} · {{ result.activity_label }}</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+        <details class="mt-4 text-sm">
+          <summary class="cursor-pointer font-semibold">More details</summary>
+          <dl class="mt-2 grid grid-cols-2 gap-y-1">
+            <dt class="text-gray-500">Weight</dt><dd>{{ result.weight_kg }} kg</dd>
+            <dt class="text-gray-500">Resting energy</dt><dd>{{ result.rer_kcal }} kcal/day</dd>
+            <dt class="text-gray-500">Dry food</dt><dd>{{ result.kibble_grams }} g/day</dd>
+            <dt class="text-gray-500">Fresh cooked</dt><dd>{{ result.fresh_grams }} g/day</dd>
+            <dt class="text-gray-500">Water</dt><dd>{{ result.water_ml }} ml/day</dd>
+            <dt class="text-gray-500">Profile</dt><dd>{{ result.stage_label }} · {{ result.activity_label }}</dd>
+          </dl>
+        </details>
       {% endif %}
+
+      <p class="mt-6 border-t border-gray-200 pt-5 text-xs italic leading-5 text-gray-500">Note: This is an estimate based on average dog food density. Always consult with your veterinarian before changing your dog's diet.</p>
     </div>
   </div>
 </section>
+
+<!-- Life stages -->
+<section class="bg-white px-6 py-16 text-gray-900">
+  <div class="mx-auto max-w-6xl">
+    <h2 class="text-center text-3xl font-bold">Feeding by Life Stage</h2>
+    <p class="mx-auto mt-3 max-w-md text-center text-sm text-gray-500">Different stages of a dog's life require varying nutrient levels. Find the right guide for your furry friend.</p>
+    <div class="mt-10 grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="rounded-2xl bg-purple-100 p-5">
+        <span class="grid size-10 place-items-center rounded-lg bg-white" aria-hidden="true">🍼</span>
+        <h3 class="mt-4 font-bold">Puppy Stage</h3>
+        <p class="mt-2 text-xs leading-5 text-gray-500">Puppies need high protein and fat for rapid growth and brain development.</p>
+        <a href="#" class="mt-4 inline-block text-xs font-bold text-purple-600">VIEW GUIDE →</a>
+      </article>
+      <article class="rounded-2xl bg-green-100 p-5">
+        <span class="grid size-10 place-items-center rounded-lg bg-white" aria-hidden="true">🐕</span>
+        <h3 class="mt-4 font-bold">Adult Maintain</h3>
+        <p class="mt-2 text-xs leading-5 text-gray-500">Balanced nutrients to maintain a healthy weight and shiny coat for adult dogs.</p>
+        <a href="#" class="mt-4 inline-block text-xs font-bold text-green-600">VIEW GUIDE →</a>
+      </article>
+      <article class="rounded-2xl bg-blue-100 p-5">
+        <span class="grid size-10 place-items-center rounded-lg bg-white" aria-hidden="true">💙</span>
+        <h3 class="mt-4 font-bold">Senior Care</h3>
+        <p class="mt-2 text-xs leading-5 text-gray-500">Lower calorie diets with joint support like glucosamine and chondroitin.</p>
+        <a href="#" class="mt-4 inline-block text-xs font-bold text-blue-600">VIEW GUIDE →</a>
+      </article>
+      <article class="rounded-2xl bg-yellow-100 p-5">
+        <span class="grid size-10 place-items-center rounded-lg bg-white" aria-hidden="true">⚡</span>
+        <h3 class="mt-4 font-bold">High Activity</h3>
+        <p class="mt-2 text-xs leading-5 text-gray-500">Increased caloric density for working, hunting, or highly active athletic dogs.</p>
+        <a href="#" class="mt-4 inline-block text-xs font-bold text-yellow-600">VIEW GUIDE →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Articles -->
+<section class="bg-gray-50 px-6 py-16 text-gray-900">
+  <div class="mx-auto max-w-4xl space-y-12">
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <div class="space-y-3 text-sm leading-6 text-gray-600">
+        <h2 class="text-2xl font-bold text-gray-900">How Much Should I Feed My Dog?</h2>
+        <p>The ideal amount depends on more than just weight. Breed size, metabolism, and even the ambient temperature play a role in caloric requirements.</p>
+        <p>A small 10kg Terrier might require proportionately more food than a 50kg Mastiff due to its higher metabolic rate. Our calculator uses the RER (Resting Energy Requirement) formula.</p>
+      </div>
+      <img src="{{ url_for('static', filename='images/Dog Food Dog2.png') }}" alt="Dog looking over a bowl of food" class="aspect-[3/2] w-full rounded-2xl object-cover">
+    </div>
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <div class="space-y-3 text-sm leading-6 text-gray-600">
+        <h2 class="text-2xl font-bold text-gray-900">Why Activity Level Matters</h2>
+        <p>A dog that sleeps 20 hours a day burns significantly fewer calories than a dog that spends 2 hours hiking. Sedentary dogs are at high risk for obesity.</p>
+        <ul class="space-y-1 text-xs">
+          <li>✓ Sedentary: Mainly indoor time, short potty walks.</li>
+          <li>✓ Moderate: 1 hour of active play or walking.</li>
+          <li>✓ Active: Intense exercise daily, agility, or running.</li>
+        </ul>
+      </div>
+      <img src="{{ url_for('static', filename='images/Dog Food Dog1.png') }}" class="aspect-[3/2] w-full rounded-2xl object-cover">
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const form = $("dog-form");
+
+  const isKg = () => form.elements.unit.value === "kg";
+
+  // Same 2–260 lb limits as before, shown in the selected unit
+  function setLimits() {
+    $("weight").min = isKg() ? 1 : 2;
+    $("weight").max = isKg() ? 117 : 260;
+  }
+  form.querySelectorAll('[name="unit"]').forEach((r) => r.addEventListener("change", setLimits));
+  setLimits();
+
+  form.addEventListener("submit", () => {
+    const w = parseFloat($("weight").value);
+    $("weight_lbs").value = (isKg() ? w * 2.20462 : w).toFixed(1);
+
+    const hasAge = $("age_years").value !== "" || $("age_months").value !== "";
+    const months = Number($("age_years").value) * 12 + Number($("age_months").value);
+    const activity = $("activity").value;
+    const adult = $("neutered").checked ? "adult_neutered" : "adult_intact";
+
+    let stage = adult;
+    if (hasAge && months < 4) stage = "puppy_young";
+    else if (hasAge && months < 12) stage = "puppy_older";
+    else if (form.elements.condition.value === "over") stage = "weight_loss";
+    else if (activity === "working") stage = "working";
+    else if (months >= 84) stage = "senior";
+
+    $("life_stage").value = stage;
+    $("activity_level").value = activity === "working" ? "high" : activity;
+  });
+})();
+</script>
 {% endblock %}

@@ -3,7 +3,7 @@
 {% block title %}Your Breed Match Report — Resonance{% endblock %}
 
 {% block content %}
-{% set has_sent_email = quiz_result.email_sent|bool %}
+{% set has_sent_email = quiz_result.email_sent|int == 1 %}
 {% set show_form_initially = (not has_sent_email) or (form.recipient_name.errors or form.recipient_email.errors) %}
 
 <section class="w-full min-h-[calc(100vh-20rem)] bg-[#FAFBFD] py-10 sm:py-14 lg:py-10">
