@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Create Blog — Resonance Admin{% endblock %}
+
+{% block content %}
+<div class="w-full bg-white text-[#111827] pb-20">
+
+  <!-- Top Admin Bar -->
+  <div class="border-b border-[#F1F5F9] bg-[#FAFBFD]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="{{ url_for('users.admin_home') }}" class="text-xs font-bold text-[#059669] hover:underline">
+        &larr; Back to Admin
+      </a>
+      <div class="flex items-center gap-2">
+        <label for="blog-slug-input" class="text-[11px] font-semibold text-[#6B7280]">Article Slug ID:</label>
+        <input
+          id="blog-slug-input"
+          form="create-blog-form"
+          name="id"
+          type="text"
+          placeholder="auto-generated-from-title"
+          class="w-48 sm:w-60 px-2.5 py-1 rounded-lg bg-white border border-[#E5E7EB] focus:border-[#10B981] focus:outline-none text-xs font-mono text-[#374151]"
+        />
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
