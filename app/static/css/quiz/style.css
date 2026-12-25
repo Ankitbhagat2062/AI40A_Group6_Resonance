@@ -1,0 +1,23 @@
+  .quiz-cta-card {
+    background: linear-gradient(135deg, #090E1A 0%, #0D1626 56%, #0B272B 100%);
+    box-shadow: 0 24px 50px -18px rgba(9, 14, 26, 0.35);
+  }
+  .quiz-cta-visual {
+    background:
+      radial-gradient(circle at 65% 32%, rgba(25, 196, 138, 0.22), transparent 55%),
+      linear-gradient(180deg, #0D2930 0%, #081A22 100%);
+  }
+  .quiz-cta-glass {
+    background: rgba(20, 38, 46, 0.68);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+  }
+  .quiz-cta-btn {
+    background-color: #19C68D;
+    box-shadow: 0 10px 24px -6px rgba(25, 198, 141, 0.55);
+  }
+  .quiz-cta-btn:hover {
+    background-color: #14B37E;
+  }

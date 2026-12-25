@@ -182,46 +182,12 @@
   </section>
 </div>
 
-<script>
-  (function () {
-    const calcData = {{ calc_analytics | tojson }};
-    new Chart(document.getElementById('calcChart'), {
-      type: 'bar',
-      data: {
-        labels: calcData.map(d => d.name),
-        datasets: [
-          { label: 'Total Runs', data: calcData.map(d => d.runs), backgroundColor: '#10B981' },
-          { label: 'Unique Users', data: calcData.map(d => d.unique_users), backgroundColor: '#0B1120' }
-        ]
-      },
-      options: { responsive: true, maintainAspectRatio: false }
-    });
-
-    const blogCatData = {{ blog_category_stats | tojson }};
-    new Chart(document.getElementById('blogCatChart'), {
-      type: 'doughnut',
-      data: {
-        labels: blogCatData.map(d => d.category + ' (' + d.pct + '%)'),
-        datasets: [{
-          data: blogCatData.map(d => d.reads),
-          backgroundColor: ['#10B981', '#059669', '#34D399', '#0B1120', '#6B7280']
-        }]
-      },
-      options: { responsive: true, maintainAspectRatio: false }
-    });
-
-    const breedData = {{ breed_avg_stats | tojson }};
-    new Chart(document.getElementById('quizScoreChart'), {
-      type: 'bar',
-      data: {
-        labels: breedData.map(d => d.breed),
-        datasets: [
-          { label: 'Avg Match Score (%)', data: breedData.map(d => d.avg_score), backgroundColor: '#10B981' },
-          { label: 'Attempts', data: breedData.map(d => d.attempts), backgroundColor: '#6B7280' }
-        ]
-      },
-      options: { responsive: true, maintainAspectRatio: false }
-    });
-  })();
+<script id="analytics-data" type="application/json">
+  {{ {
+    'calc_analytics': calc_analytics,
+    'blog_category_stats': blog_category_stats,
+    'breed_avg_stats': breed_avg_stats
+  } | tojson }}
 </script>
+<script src="{{ url_for('static', filename='js/admin/analytics.js') }}"></script>
 {% endblock %}
