@@ -532,3 +532,114 @@
           </div>
         </div>
 
+         <!-- Puppy Growth by Breed Size Table -->
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B1120] mb-4">
+            Puppy Growth by Breed Size
+          </h2>
+
+          <div class="overflow-x-auto rounded-2xl bg-white border border-[#EEF0F4] shadow-[0_6px_20px_-8px_rgba(15,23,42,0.05)]">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[#F1F5F9] text-[11px] font-bold text-[#111827]">
+                  <th class="py-3.5 px-4">Size Category</th>
+                  <th class="py-3.5 px-4">Adult Weight</th>
+                  <th class="py-3.5 px-4">Adult Height Range</th>
+                  <th class="py-3.5 px-4">Growth Stops</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#F8FAFC] text-[#4B5563]">
+                <tr>
+                  <td class="py-3 px-4">Small / Toy</td>
+                  <td class="py-3 px-4 font-bold text-[#111827]">2 – 10 kg</td>
+                  <td class="py-3 px-4">15 – 30 cm</td>
+                  <td class="py-3 px-4">9 – 12 Months</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4">Medium</td>
+                  <td class="py-3 px-4 font-bold text-[#111827]">11 – 25 kg</td>
+                  <td class="py-3 px-4">31 – 50 cm</td>
+                  <td class="py-3 px-4">12 – 15 Months</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4">Large</td>
+                  <td class="py-3 px-4 font-bold text-[#111827]">26 – 45 kg</td>
+                  <td class="py-3 px-4">51 – 70 cm</td>
+                  <td class="py-3 px-4">15 – 18 Months</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4">Giant</td>
+                  <td class="py-3 px-4 font-bold text-[#111827]">46+ kg</td>
+                  <td class="py-3 px-4">71+ cm</td>
+                  <td class="py-3 px-4">18 – 24 Months</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- When Do Puppies Stop Growing? -->
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B1120]">
+            When Do Puppies Stop Growing?
+          </h2>
+          <p class="mt-2.5 text-xs sm:text-[13.5px] leading-relaxed text-[#6B7280]">
+            The age at which a puppy reaches full size depends heavily on breed size. Smaller breeds reach adult stature sooner, whereas large and giant breeds grow taller first and continue filling out muscle and frame well into their second year.
+          </p>
+
+          <div class="mt-4 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] px-4 py-3.5 flex items-start gap-2.5">
+            <span class="text-[#D97706] font-extrabold text-sm shrink-0">&#9888;</span>
+            <p class="text-[11px] sm:text-xs leading-relaxed text-[#78350F]">
+              <strong class="font-bold">Note:</strong> Puppies generally reach adult height before reaching final adult weight. Growth plate closure typically occurs between 12 and 24 months depending on size.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Sidebar (4 Cols): Ad Slot + Dark "Track Growth Weekly" Card -->
+      <aside class="lg:col-span-4 space-y-6">
+        <div class="rounded-2xl border border-dashed border-[#D1D5DB] bg-[#F8FAFC] min-h-[210px] flex flex-col items-center justify-center p-6 text-center">
+          <span class="text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#9CA3AF]">
+            ADVERTISEMENT SPACE
+          </span>
+        </div>
+
+        <div class="rounded-3xl bg-[#0B1120] text-white p-6 shadow-[0_16px_36px_-12px_rgba(11,17,32,0.3)]">
+          <h3 class="text-base font-extrabold text-white">
+            Track Growth Weekly
+          </h3>
+          <p class="mt-1.5 text-[11px] leading-relaxed text-[#94A3B8]">
+            Join 15,000+ pet parents receiving milestone check-ins and growth reminders.
+          </p>
+
+          <form id="growth-reminder-form" class="mt-4 space-y-2.5">
+            <label for="reminder-email" class="sr-only">Email address</label>
+            <input
+              id="reminder-email"
+              type="email"
+              required
+              placeholder="Email address"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 focus:border-[#19C48A] text-xs text-white placeholder-[#94A3B8] focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="w-full py-2.5 px-4 rounded-xl bg-[#19C48A] hover:bg-[#14B37E] text-xs font-bold text-[#052E16] transition-colors cursor-pointer"
+            >
+              Get Tracking Reminders
+            </button>
+            <p id="reminder-status" class="text-[11px] text-[#34D399] hidden">
+              Reminder preference noted for this session.
+            </p>
+          </form>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+</div>
+
+ <script src="{{ url_for('static', filename='js/calculators/puppyweight.js') }}"></script>
+{% endblock %}
+
