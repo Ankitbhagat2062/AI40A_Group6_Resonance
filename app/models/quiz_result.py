@@ -72,3 +72,29 @@ class QuizResultModel(BaseModel):
         db.execute("DELETE FROM quiz_results WHERE user_id = %s", (user_id,))
 
 
+class ContactMessageModel(BaseModel):
+    """Stores public contact form inquiries."""
+
+    table_name = "contact_messages"
+
+    @classmethod
+    def create(cls, name: str, email: str, subject: str, message: str) -> int:
+        return db.execute(
+            "INSERT INTO contact_messages (name, email, subject, message) VALUES (%s, %s, %s, %s)",
+            (name.strip(), email.strip().lower(), subject.strip(), message.strip()),
+        )
+    
+    @classmethod
+    def count_all(cls) -> int:
+        row = db.fetch_one("SELECT COUNT(*) AS cnt FROM contact_messages")
+        return int(row["cnt"]) if row else 0
+
+    @classmethod
+    def list_all(cls):
+        return db.fetch_all(
+            """
+            SELECT id, name, email, subject, message, created_at
+            FROM contact_messages
+            ORDER BY created_at DESC, id DESC
+            """
+        ) or []
