@@ -1,65 +1,62 @@
-# import os
-# from flask import Flask, render_template, session, request, abort
+from flask import Flask, abort
+from flask_wtf.csrf import CSRFProtect
+from config import Config
+from app.database import db
+from app.auth import load_current_user
+from app.controllers.base_controller import BaseController
 
 
-# def create_app():
-#     # STEP 1: Create the Flask application
-#     app = Flask(__name__)
+csrf = CSRFProtect()
 
-#     @app.route('/')
-#     def home():
-#         return render_template('home.html')
-   
-#     @app.route('/privacy')
-#     def privacy():
-#         return render_template('privacy.html')
 
-#     @app.route('/terms')
-#     def terms():
-#         return render_template('terms.html')
+def create_app(config_class=Config):
+    """Flask application factory for Resonance."""
+    app = Flask(
+        __name__,
+        template_folder="templates",
+        static_folder="static",
+    )
+    app.config.from_object(config_class)
 
-#     @app.route('/contact')
-#     def contact():
-#         return render_template('contact.html')
+    csrf.init_app(app)
+    db.configure(app.config)
+    db.init_schema()
 
-#     @app.route('/about')
-#     def about():
-#         return render_template('about.html')
+    @app.before_request
+    def attach_user():
+        load_current_user()
 
-#     @app.errorhandler(403)
-#     def forbidden(e):
-#         return render_template("errors/403.html"), 403
+     # Register blueprints
+    from app.routes.public_routes import public_bp
+    from app.routes.auth_routes import auth_bp
+    from app.routes.user_routes import user_bp
+    from app.routes.calculator_routes import calculator_bp
+    from app.routes.quiz_routes import quiz_bp
+    from app.routes.blog_routes import blog_bp
 
-#     @app.errorhandler(404)
-#     def page_not_found(e):
-#         return render_template("errors/404.html"), 404
+    app.register_blueprint(public_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(user_bp)
+    app.register_blueprint(calculator_bp)
+    app.register_blueprint(quiz_bp)
+    app.register_blueprint(blog_bp)
 
-#     @app.errorhandler(500)
-#     def internal_error(e):
-#         return render_template("errors/500.html"), 500
+    # Custom error handlers (403, 404, 500)
+    @app.errorhandler(403)
+    def forbidden_error(error):
+        return BaseController.render("errors/403.html"), 403
 
-#     return app
-import os
-<<<<<<< HEAD
-from flask import Flask, render_template
+    @app.errorhandler(404)
+    def not_found_error(error):
+        return BaseController.render("errors/404.html"), 404
 
-=======
-from flask import Flask, render_template, session, request, abort
-from app.models.database import Database
-import config
-from app.routes.userroutes import UserRoutes   # NEW
->>>>>>> d3497f7b234b6fad00053749901d1bc3a8b8adcc
+    @app.errorhandler(500)
+    def internal_error(error):
+        return BaseController.render("errors/500.html"), 500
 
-def create_app():
-    # STEP 1: Create the Flask application
-    app = Flask(_name_)
-    app.secret_key = config.SECRET_KEY
-
-    # STEP 2: Initialize database tables
-    with app.app_context():
-        Database.create_tables()
-
-    userroutes = UserRoutes()                      # NEW
-    app.register_blueprint(userroutes.registerBlueprint())  # NEW
+    # Dedicated routes to inspect error templates cleanly if desired
+    @app.route("/test-403")
+    def trigger_403():
+        abort(403)
 
     return app
