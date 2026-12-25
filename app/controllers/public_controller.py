@@ -7,6 +7,13 @@ from app.models.quiz_result import ContactMessageModel
 from app.services.calculators import CALCULATOR_CATALOG
 
 
+class ContactForm(FlaskForm):
+    name = StringField("Full Name", validators=[DataRequired(), Length(min=2, max=120)])
+    email = StringField("Email Address", validators=[DataRequired(), Regexp(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", message="Enter a valid email address."), Length(max=190)])
+    subject = StringField("Subject", validators=[DataRequired(), Length(min=3, max=180)])
+    message = TextAreaField("Message", validators=[DataRequired(), Length(min=10, max=2000)])
+
+
 class PublicController(BaseController):
     """Handles the 5 publicly accessible pages: Home, About, Contact, Privacy, Terms."""
 
@@ -46,3 +53,58 @@ class PublicController(BaseController):
             },
         ]
         return cls.render("about.html", page_faqs=about_faqs, active_nav="about")
+
+    @classmethod
+    def contact(cls):
+        form = ContactForm()
+        contact_faqs = [
+            {
+                "q": "How quickly does the Resonance team respond to inquiries?",
+                "a": "Editorial and technical inquiries are reviewed within one to two business days.",
+            },
+            {
+                "q": "Can I suggest a new dog breed or calculator metric?",
+                "a": "Yes—use the contact form to propose breed profiles, feeding parameters, or veterinary topic requests.",
+            },
+        ]
+        if request.method == "POST":
+            if form.validate_on_submit():
+                ContactMessageModel.create(
+                    name=form.name.data,
+                    email=form.email.data,
+                    subject=form.subject.data,
+                    message=form.message.data,
+                )
+                flash("Your message has been received. Thank you for reaching out to Resonance.", "success")
+                return redirect(url_for("public.contact"))
+            flash("Please correct the highlighted fields before sending.", "error")
+
+        return cls.render("contact.html", form=form, page_faqs=contact_faqs, active_nav="contact")
+
+    @classmethod
+    def privacy(cls):
+        privacy_faqs = [
+            {
+                "q": "How does Resonance protect my email and dog profile data?",
+                "a": "Passwords are salted and hashed server-side, sensitive quiz report email recipients are encrypted with Fernet cryptography, and every SQL query is strictly parameterized.",
+            },
+            {
+                "q": "Can I delete my stored data at any time?",
+                "a": "Yes. Inside your Profile dashboard you can delete individual dog records, clear activity logs, or permanently delete your account.",
+            },
+        ]
+        return cls.render("privacy.html", page_faqs=privacy_faqs, active_nav="privacy")
+
+    @classmethod
+    def terms(cls):
+        terms_faqs = [
+            {
+                "q": "Does Resonance replace veterinary medical diagnosis?",
+                "a": "No. Resonance provides educational estimates for nutrition, age, growth, and gestation. Always consult a licensed veterinarian for clinical diagnosis or emergencies.",
+            },
+            {
+                "q": "Can I restart the breed quiz or modify my saved results?",
+                "a": "Yes. Signed-in members may restart the breed matching quiz at any time and update their profile records freely.",
+            },
+        ]
+        return cls.render("terms.html", page_faqs=terms_faqs, active_nav="terms")
