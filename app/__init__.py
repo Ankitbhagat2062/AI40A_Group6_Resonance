@@ -26,7 +26,21 @@ def create_app(config_class=Config):
     def attach_user():
         load_current_user()
 
-    
+     # Register blueprints
+    from app.routes.public_routes import public_bp
+    from app.routes.auth_routes import auth_bp
+    from app.routes.user_routes import user_bp
+    from app.routes.calculator_routes import calculator_bp
+    from app.routes.quiz_routes import quiz_bp
+    from app.routes.blog_routes import blog_bp
+
+    app.register_blueprint(public_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(user_bp)
+    app.register_blueprint(calculator_bp)
+    app.register_blueprint(quiz_bp)
+    app.register_blueprint(blog_bp)
+
     # Custom error handlers (403, 404, 500)
     @app.errorhandler(403)
     def forbidden_error(error):

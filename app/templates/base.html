@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}Resonance — Canine Health Calculators & Breed Match{% endblock %}</title>
     <meta name="description" content="Measure canine biological age, nutrition, growth, pregnancy, and puppy adult weight, match your ideal dog breed, and read veterinary care articles." />
-     <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/favicon-32x32.png') }}">
-<link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='images/favicon-16x16.png') }}">
-<link rel="manifest" href="{{ url_for('static', filename='images/site.webmanifest') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='images/favicon-16x16.png') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='images/site.webmanifest') }}">
     <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts (Inter) for clean typography -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&family=Newsreader:opsz,wght@6..72,500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter) for clean typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&family=Newsreader:opsz,wght@6..72,500;600;700&display=swap" rel="stylesheet" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -346,22 +346,31 @@
       </section>
       {% endif %}
       <!-- Shared Page FAQ Section -->
-      <section class="section section-border" aria-label="Frequently Asked Questions">
-        <div class="container">
-          <div class="split-asymmetric">
-            <div>
-              <p class="kicker">Questions &amp; Methodology</p>
-              <h2 class="display-h2">Frequently Asked Questions</h2>
-              <p class="lead mt-2">Clear answers covering veterinary equations, data privacy, and how Resonance recommends breeds.</p>
-            </div>
-            <div class="faq-list">
-              {% for faq in page_faqs %}
-                <details class="faq-item" {% if loop.first %}open{% endif %}>
-                  <summary>{{ faq.q }}</summary>
-                  <div class="faq-answer">{{ faq.a }}</div>
-                </details>
-              {% endfor %}
-            </div>
+      <section class="w-full bg-[#E8F6F2] border-t border-[#D6ECE6] py-14 sm:py-16 lg:py-20" aria-label="Frequently Asked Questions">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-10 sm:mb-12">
+            <h2 class="text-2xl sm:text-3xl lg:text-[32px] font-extrabold tracking-tight text-[#0F1E2E]">
+              Frequently Asked Questions
+            </h2>
+            <p class="mt-2.5 text-sm sm:text-[15px] text-[#4B6374] max-w-2xl mx-auto">
+              Clear answers covering veterinary equations, data privacy, and how Resonance recommends breeds.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            {% for faq in page_faqs %}
+              <details class="group rounded-2xl bg-white border border-[#E2ECE9] shadow-[0_4px_16px_-6px_rgba(15,30,46,0.06)] transition-all duration-200" {% if loop.first %}open{% endif %}>
+                <summary class="list-none flex items-center justify-between gap-4 px-6 py-4 sm:px-7 sm:py-5 cursor-pointer select-none text-sm sm:text-[15px] font-bold text-[#111827] hover:text-[#0F1E2E] [&::-webkit-details-marker]:hidden">
+                  <span>{{ faq.q }}</span>
+                  <span aria-hidden="true" class="text-[#14B88A] text-xl leading-none font-normal shrink-0 transition-transform duration-200 group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <div class="px-6 pb-5 sm:px-7 sm:pb-6 pt-0 text-xs sm:text-[14px] leading-relaxed text-[#6B7280]">
+                  {{ faq.a }}
+                </div>
+              </details>
+            {% endfor %}
           </div>
         </div>
       </section>
