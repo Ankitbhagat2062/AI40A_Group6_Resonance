@@ -24,6 +24,374 @@
     </div>
   </div>
 
+  <form
+    id="create-blog-form"
+    method="post"
+    action="{{ url_for('users.create_submit') }}"
+    enctype="multipart/form-data"
+    class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <input id="blog-image-file" name="image_file" type="file" accept="image/*" class="hidden" />
+
+    <!-- Centered Article Header -->
+    <header class="max-w-3xl mx-auto text-center space-y-4">
+      <!-- 6 Calculator-Mapped Categories Selector -->
+      <div class="flex flex-col items-center gap-1.5">
+        <label for="blog-category-select" class="text-[10px] font-bold uppercase tracking-[0.1em] text-[#6B7280]">
+          Calculator Category
+        </label>
+        <select
+          id="blog-category-select"
+          name="category"
+          class="px-4 py-1.5 rounded-full bg-[#DCFCE7] text-[#15803D] text-xs font-extrabold border border-[#BBF7D0] focus:border-[#10B981] focus:outline-none cursor-pointer"
+        >
+          {% for calc_slug, cat_label in calculator_categories %}
+            <option value="{{ cat_label }}">{{ cat_label }} ({{ calc_slug }})</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Article Title -->
+      <div>
+        <textarea
+          name="title"
+          rows="2"
+          required
+          placeholder="Write Article Title Here..."
+          aria-label="Article Title"
+          class="w-full text-center text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0B1120] leading-tight bg-transparent border border-dashed border-[#E5E7EB] hover:border-[#10B981] focus:border-solid focus:border-[#10B981] focus:bg-[#FAFBFD] rounded-2xl px-4 py-2 resize-none focus:outline-none"
+        ></textarea>
+      </div>
+
+      <!-- Article Subtitle -->
+      <div>
+        <textarea
+          name="subtitle"
+          rows="2"
+          placeholder="Write article subtitle / summary deck shown right below the headline..."
+          aria-label="Article Subtitle"
+          class="w-full text-center text-sm sm:text-base text-[#4B5563] leading-relaxed bg-transparent border border-dashed border-[#E5E7EB] hover:border-[#10B981] focus:border-solid focus:border-[#10B981] focus:bg-[#FAFBFD] rounded-xl px-4 py-2 resize-none focus:outline-none"
+        ></textarea>
+      </div>
+
+      <!-- Author • Published Date • Read Time Row -->
+      <div class="pt-1 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs text-[#4B5563]">
+        <span class="inline-flex items-center gap-1.5 font-bold text-[#0B1120]">
+          <span class="w-6 h-6 rounded-full bg-[#DCFCE7] text-[#15803D] inline-flex items-center justify-center text-[10px] font-extrabold">Dr</span>
+          <input
+            name="author"
+            type="text"
+            placeholder="Author Name (e.g. Dr. Hannah Lindqvist, DVM)"
+            aria-label="Author"
+            class="w-52 px-2 py-1 rounded-lg bg-[#FAFBFD] border border-dashed border-[#D1D5DB] focus:border-solid focus:border-[#10B981] focus:outline-none text-xs font-bold text-[#0B1120]"
+          />
+        </span>
+        <span class="text-[#9CA3AF]">&bull;</span>
+        <input
+          name="published"
+          type="text"
+          placeholder="December 2026"
+          aria-label="Published Date"
+          class="w-32 px-2 py-1 rounded-lg bg-[#FAFBFD] border border-dashed border-[#D1D5DB] focus:border-solid focus:border-[#10B981] focus:outline-none text-xs text-center text-[#6B7280]"
+        />
+        <span class="text-[#9CA3AF]">&bull;</span>
+        <input
+          name="read_time"
+          type="text"
+          value="6 min read"
+          aria-label="Read Time"
+          class="w-24 px-2 py-1 rounded-lg bg-[#FAFBFD] border border-dashed border-[#D1D5DB] focus:border-solid focus:border-[#10B981] focus:outline-none text-xs text-center text-[#6B7280]"
+        />
+      </div>
+    </header>
+
+    <!-- Interactive Cover Image Preview (Click or Drag & Drop to Upload to images/blog/) -->
+    <figure class="mt-8 sm:mt-10">
+      <div class="rounded-3xl overflow-hidden bg-[#0F172A] border border-[#E5E7EB] shadow-md">
+        <div
+          id="cover-dropzone"
+          role="button"
+          tabindex="0"
+          title="Click or drag and drop an image here"
+          class="relative group cursor-pointer select-none"
+        >
+          <img
+            id="cover-preview-img"
+            src="/static/images/blog_senior.jpg"
+            alt="Article cover preview"
+            class="w-full h-64 sm:h-96 object-cover opacity-90 group-hover:opacity-75 transition-opacity"
+          />
+          <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <span class="px-4 py-2 rounded-full bg-black/70 text-white text-xs font-bold backdrop-blur-xs">
+              Click or drag &amp; drop image to upload (images/blog/)
+            </span>
+          </div>
+        </div>
+
+        <div class="bg-white/95 border-t border-[#EEF0F4] px-4 sm:px-6 py-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-[0.08em] text-[#6B7280] mb-1">
+              Saved Image Path (images/blog/filename)
+            </label>
+            <input
+              id="blog-image-input"
+              name="image"
+              type="text"
+              value="/static/images/blog_senior.jpg"
+              placeholder="/static/images/blog/your-image.jpg"
+              class="w-full px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#10B981] focus:outline-none text-xs text-[#111827]"
+            />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-[0.08em] text-[#6B7280] mb-1">
+              Image Alt Description
+            </label>
+            <input
+              name="image_alt"
+              type="text"
+              placeholder="Describe the cover image for accessibility..."
+              class="w-full px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E5E7EB] focus:border-[#10B981] focus:outline-none text-xs text-[#111827]"
+            />
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <!-- Two-Column Article Body -->
+    <div class="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+      <!-- Left Sidebar: Live Table of Contents Preview -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-6 space-y-4">
+        <div class="rounded-2xl bg-[#FAFBFD] border border-[#EEF0F4] p-5">
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#6B7280] mb-3">
+            TABLE OF CONTENTS
+          </p>
+          <ul id="live-toc-list" class="space-y-2 text-xs text-[#4B5563]">
+            <li class="font-bold text-[#0B1120]">Section 1 (type heading to update)</li>
+            <li class="text-[#6B7280]">Frequently Asked Questions</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Right Column: Excerpt, Sections, Pull Quote, FAQs -->
+      <div class="lg:col-span-8 space-y-8">
+
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-[0.08em] text-[#9CA3AF] mb-1">
+            Opening Lead / Excerpt
+          </label>
+          <textarea
+            name="excerpt"
+            rows="3"
+            placeholder="Write the italic opening lead paragraph that introduces the article..."
+            class="w-full italic text-sm sm:text-[15px] text-[#374151] leading-relaxed bg-transparent border border-dashed border-[#D1D5DB] hover:border-[#10B981] focus:border-solid focus:border-[#10B981] focus:bg-[#FAFBFD] rounded-xl px-4 py-2.5 focus:outline-none"
+          ></textarea>
+        </div>
+
+        <div class="space-y-6">
+          <div id="sections-box" class="space-y-6">
+            <div class="space-y-2">
+              <input
+                name="section_heading[]"
+                type="text"
+                placeholder="Section Heading"
+                class="section-heading-input w-full text-lg sm:text-xl font-extrabold text-[#0B1120] bg-transparent border border-dashed border-[#D1D5DB] hover:border-[#10B981] focus:border-solid focus:border-[#10B981] focus:bg-[#FAFBFD] rounded-xl px-3.5 py-2 focus:outline-none"
+              />
+              <textarea
+                name="section_body[]"
+                rows="4"
+                placeholder="Write the body paragraph for this section..."
+                class="w-full text-sm text-[#374151] leading-relaxed bg-transparent border border-dashed border-[#D1D5DB] hover:border-[#10B981] focus:border-solid focus:border-[#10B981] focus:bg-[#FAFBFD] rounded-xl px-3.5 py-2.5 focus:outline-none"
+              ></textarea>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="add-section"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[#059669] text-xs font-bold transition-colors cursor-pointer"
+          >
+            + Add Another Section
+          </button>
+        </div>
+
+        <!-- Pull Quote -->
+        <div class="rounded-2xl bg-[#0F172A] text-white p-6 sm:p-7 space-y-2">
+          <div class="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#34D399]">
+            KEY TAKEAWAY / PULL QUOTE
+          </div>
+          <textarea
+            name="pull_quote"
+            rows="2"
+            placeholder="Write the highlighted key takeaway quote shown inside the article..."
+            class="w-full bg-white/5 border border-dashed border-white/25 focus:border-solid focus:border-[#34D399] rounded-xl px-3.5 py-2 text-sm sm:text-base font-semibold text-white placeholder-white/40 focus:outline-none"
+          ></textarea>
+        </div>
+
+        <!-- FAQs -->
+        <div class="pt-4 border-t border-[#F1F5F9] space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#0B1120]">Frequently Asked Questions</h2>
+            <button
+              type="button"
+              id="add-faq"
+              class="px-3.5 py-1.5 rounded-xl bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[#059669] text-xs font-bold transition-colors cursor-pointer"
+            >
+              + Add FAQ
+            </button>
+          </div>
+
+          <div id="faqs-box" class="space-y-3">
+            <div class="rounded-2xl bg-[#FAFBFD] border border-[#EEF0F4] p-4 space-y-2">
+              <input
+                name="faq_q[]"
+                type="text"
+                placeholder="Question..."
+                class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] focus:border-[#10B981] focus:outline-none text-xs sm:text-sm font-bold text-[#0B1120]"
+              />
+              <textarea
+                name="faq_a[]"
+                rows="2"
+                placeholder="Answer..."
+                class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] focus:border-[#10B981] focus:outline-none text-xs sm:text-sm text-[#374151]"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-[#F1F5F9] flex items-center justify-between gap-4">
+          <a href="{{ url_for('users.admin_home') }}" class="text-xs font-bold text-[#6B7280] hover:text-[#111827]">
+            Discard Draft
+          </a>
+          <button
+            type="submit"
+            class="px-6 py-3 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors cursor-pointer"
+          >
+            Publish Blog Article
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </form>
 </div>
 
+<script>
+  (function () {
+    const sectionsBox = document.getElementById("sections-box");
+    const tocList = document.getElementById("live-toc-list");
+
+    function refreshToc() {
+      const headings = Array.from(document.querySelectorAll(".section-heading-input"))
+        .map(el => el.value.trim())
+        .filter(Boolean);
+
+      tocList.innerHTML = "";
+      if (headings.length === 0) {
+        tocList.innerHTML = '<li class="font-bold text-[#0B1120]">Section 1 (type heading to update)</li>';
+      } else {
+        headings.forEach((h, idx) => {
+          const li = document.createElement("li");
+          li.className = idx === 0 ? "font-bold text-[#0B1120]" : "text-[#4B5563]";
+          li.textContent = h;
+          tocList.appendChild(li);
+        });
+      }
+      const faqLi = document.createElement("li");
+      faqLi.className = "text-[#6B7280] pt-1";
+      faqLi.textContent = "Frequently Asked Questions";
+      tocList.appendChild(faqLi);
+    }
+
+    sectionsBox.addEventListener("input", refreshToc);
+
+    document.getElementById("add-section").addEventListener("click", function () {
+      const card = document.createElement("div");
+      card.className = "space-y-2";
+      card.innerHTML = `
+        <input name="section_heading[]" type="text" placeholder="Next Section Heading..."
+               class="section-heading-input w-full text-lg sm:text-xl font-extrabold text-[#0B1120] bg-transparent border border-dashed border-[#D1D5DB] hover:border-[#10B981] focus:border-solid focus:border-[#10B981] focus:bg-[#FAFBFD] rounded-xl px-3.5 py-2 focus:outline-none" />
+        <textarea name="section_body[]" rows="4" placeholder="Write the body paragraph for this section..."
+                  class="w-full text-sm text-[#374151] leading-relaxed bg-transparent border border-dashed border-[#D1D5DB] hover:border-[#10B981] focus:border-solid focus:border-[#10B981] focus:bg-[#FAFBFD] rounded-xl px-3.5 py-2.5 focus:outline-none"></textarea>
+      `;
+      sectionsBox.appendChild(card);
+      refreshToc();
+    });
+
+    document.getElementById("add-faq").addEventListener("click", function () {
+      const row = document.createElement("div");
+      row.className = "rounded-2xl bg-[#FAFBFD] border border-[#EEF0F4] p-4 space-y-2";
+      row.innerHTML = `
+        <input name="faq_q[]" type="text" placeholder="Question..."
+               class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] focus:border-[#10B981] focus:outline-none text-xs sm:text-sm font-bold text-[#0B1120]" />
+        <textarea name="faq_a[]" rows="2" placeholder="Answer..."
+                  class="w-full px-3 py-1.5 rounded-lg bg-white border border-[#E5E7EB] focus:border-[#10B981] focus:outline-none text-xs sm:text-sm text-[#374151]"></textarea>
+      `;
+      document.getElementById("faqs-box").appendChild(row);
+    });
+
+    const dropzone = document.getElementById("cover-dropzone");
+    const fileInput = document.getElementById("blog-image-file");
+    const imgInput = document.getElementById("blog-image-input");
+    const previewImg = document.getElementById("cover-preview-img");
+
+    function handleSelectedFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        previewImg.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+
+      const cleanName = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-").replace(/^-+|-+$/g, "");
+      imgInput.value = "/static/images/blog/" + (cleanName || "upload.jpg");
+    }
+
+    dropzone.addEventListener("click", function () {
+      fileInput.click();
+    });
+
+    dropzone.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+
+    fileInput.addEventListener("change", function () {
+      if (this.files && this.files[0]) {
+        handleSelectedFile(this.files[0]);
+      }
+    });
+
+    ["dragenter", "dragover"].forEach(evt => {
+      dropzone.addEventListener(evt, function (e) {
+        e.preventDefault();
+        dropzone.classList.add("ring-2", "ring-[#10B981]");
+      });
+    });
+
+    ["dragleave", "drop"].forEach(evt => {
+      dropzone.addEventListener(evt, function (e) {
+        e.preventDefault();
+        dropzone.classList.remove("ring-2", "ring-[#10B981]");
+      });
+    });
+
+    dropzone.addEventListener("drop", function (e) {
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files[0]) {
+        const dt = new DataTransfer();
+        dt.items.add(files[0]);
+        fileInput.files = dt.files;
+        handleSelectedFile(files[0]);
+      }
+    });
+
+    imgInput.addEventListener("input", function () {
+      const val = this.value.trim();
+      if (val) previewImg.src = val;
+    });
+  })();
+</script>
 {% endblock %}
