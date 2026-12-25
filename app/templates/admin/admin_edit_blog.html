@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Edit Blog — Resonance Admin{% endblock %}
+
+{% block content %}
+<div class="w-full bg-white text-[#111827] pb-20">
+
+  <div class="border-b border-[#F1F5F9] bg-[#FAFBFD]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="{{ url_for('users.blog_list') }}" class="text-xs font-bold text-[#059669] hover:underline">
+        &larr; Back to All Blogs
+      </a>
+      <span class="text-xs font-mono text-[#6B7280]">Slug ID: {{ article.id }}</span>
+    </div>
+  </div>
+
+ 
+</div>
+
+{% endblock %}
