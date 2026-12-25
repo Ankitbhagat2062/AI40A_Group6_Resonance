@@ -30,3 +30,15 @@ user_bp.add_url_rule(
     view_func=login_required(admin_required(UserController.edit_submit)),
     methods=["POST"],
 )
+user_bp.add_url_rule(
+    "/admin/blog/delete/<blog_id>",
+    endpoint="delete_blog",
+    view_func=login_required(admin_required(UserController.delete_blog)),
+    methods=["POST"],
+)
+user_bp.add_url_rule(
+    "/admin/blog/bulk-delete",
+    endpoint="bulk_delete_blogs",
+    view_func=login_required(admin_required(UserController.bulk_delete_blogs)),
+    methods=["POST"],
+)
