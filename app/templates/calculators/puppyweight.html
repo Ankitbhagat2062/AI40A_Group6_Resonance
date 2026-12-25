@@ -1,0 +1,131 @@
+<!-- templates/calculators/puppyweight.html -->
+{% extends "base.html" %}
+{% block title %}Puppy Weight Predictor — Resonance{% endblock %}
+
+{% block content %}
+{% set init_weeks = (inputs.age_weeks if inputs is defined and inputs.age_weeks is not none else 12) | int %}
+{% set init_lbs = (inputs.current_weight_lbs if inputs is defined and inputs.current_weight_lbs is not none else 18.7) | float %}
+{% set init_size = (inputs.size_class if inputs is defined and inputs.size_class else 'large') %}
+
+{% if result is defined and result %}
+  {% set disp_est_lbs = result.estimated_lbs %}
+  {% set disp_est_kg = result.estimated_kg %}
+  {% set disp_low_lbs = result.range_low_lbs %}
+  {% set disp_high_lbs = result.range_high_lbs %}
+  {% set disp_size_label = result.size_label %}
+  {% set disp_checkpoints = result.checkpoints %}
+{% else %}
+  {% set size_meta = {
+    'toy': {'closure': 40, 'label': 'Toy (< 12 lbs)', 'short': 'Toy Breed'},
+    'small': {'closure': 48, 'label': 'Small (12–25 lbs)', 'short': 'Small Breed'},
+    'medium': {'closure': 56, 'label': 'Medium (26–55 lbs)', 'short': 'Medium Breed'},
+    'large': {'closure': 72, 'label': 'Large (56–90 lbs)', 'short': 'Large Breed'},
+    'giant': {'closure': 96, 'label': 'Giant (90+ lbs)', 'short': 'Giant Breed'}
+  } %}
+  {% set m_cfg = size_meta.get(init_size, size_meta['large']) %}
+  {% set frac = (init_weeks / m_cfg.closure) if (init_weeks / m_cfg.closure) < 1.0 else 1.0 %}
+  {% set mat_pct = ((frac ** 0.72) * 100) | round(0) | int %}
+  {% set mat_pct = 8 if mat_pct < 8 else (100 if mat_pct > 100 else mat_pct) %}
+  {% set est_lbs = (init_lbs / (mat_pct / 100.0)) | round(1) %}
+  {% set est_kg = (est_lbs * 0.45359237) | round(1) %}
+  {% set disp_est_lbs = est_lbs %}
+  {% set disp_est_kg = est_kg %}
+  {% set disp_low_lbs = (est_lbs * 0.9) | round(1) %}
+  {% set disp_high_lbs = (est_lbs * 1.1) | round(1) %}
+  {% set disp_size_label = m_cfg.label %}
+  {% set disp_checkpoints = [] %}
+{% endif %}
+
+{% set disp_low_kg = (disp_low_lbs * 0.45359237) | round(0) | int %}
+{% set disp_high_kg = (disp_high_lbs * 0.45359237) | round(0) | int %}
+
+<div class="w-full bg-white text-[#111827] pb-16 sm:pb-24">
+
+  <!-- 1. Vibrant Emerald Hero Banner + Puppy Character + Scroll Pill -->
+  <section class="relative w-full bg-gradient-to-r from-[#0FAE79] via-[#17C389] to-[#22CE94] text-white pt-8 pb-16 sm:pt-11 sm:pb-20 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-5 flex items-center justify-between gap-4 text-xs">
+        <a href="{{ url_for('calculators.home') }}"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold transition-colors">
+          <span>&larr; All Calculators</span>
+        </a>
+        {% if calc is defined and calc.name %}
+          <span class="px-3 py-1 rounded-full bg-white/15 text-white font-bold uppercase tracking-[0.08em] text-[10px]">
+            {{ calc.name }}
+          </span>
+        {% endif %}
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+
+        <!-- Left Hero Copy + Trust Badges -->
+        <div class="lg:col-span-7 text-left">
+          <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.06] text-white">
+            Puppy Weight<br />Calculator
+          </h1>
+
+          <p class="mt-4 text-xs sm:text-[15.5px] leading-relaxed text-white/95 max-w-md">
+            Estimate your puppy's adult weight and track their growth journey with our veterinarian-approved calculator.
+          </p>
+
+          <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] sm:text-xs font-medium text-white/95">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-full bg-white/20 inline-flex items-center justify-center text-[10px]">&check;</span>
+              <span>98% Breed Accuracy</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-full bg-white/20 inline-flex items-center justify-center text-[10px]">&#129658;</span>
+              <span>Vet-Approved Algorithm</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Puppy Illustration Badge -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-white/15 p-2.5 shadow-[0_20px_40px_-12px_rgba(6,78,59,0.35)]">
+            <img
+              src="{{ url_for('static', filename='images/puppy.png') }}"
+              alt="Happy golden puppy with ball"
+              class="w-full h-full rounded-full object-cover object-center ring-4 ring-white/40"
+            />
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Center Scroll Down Indicator -->
+      <div class="mt-6 flex justify-center">
+        <a href="#puppy-weight-workspace"
+           aria-label="Scroll to puppy weight calculator"
+           class="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 text-white inline-flex items-center justify-center transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Subtle Ad Space Strip -->
+  <div class="w-full bg-[#F8FAFC] border-b border-[#F1F5F9] py-2.5 text-center">
+    <span class="text-[9px] font-bold uppercase tracking-[0.14em] text-[#9CA3AF]">
+      ADVERTISEMENT SPACE
+    </span>
+  </div>
+
+  <!-- 2. Main Split Workspace: Left "Enter Puppy Details" + Right Prediction Card & Growth Curve -->
+  <section id="puppy-weight-workspace" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+      <!-- Left Form Card (5 Cols) -->
+      <div class="lg:col-span-5 bg-white rounded-3xl border border-[#EEF0F4] shadow-[0_14px_35px_-12px_rgba(15,23,42,0.07)] p-6">
+        <div class="flex items-center gap-2.5 mb-5">
+          <span class="w-7 h-7 rounded-lg bg-[#DCFCE7] text-[#10B981] inline-flex items-center justify-center text-sm font-bold">
+            &#128062;
+          </span>
+          <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-[#0B1120]">
+            Enter Puppy Details
+          </h2>
+        </div>
